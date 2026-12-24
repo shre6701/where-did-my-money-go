@@ -13,16 +13,18 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the 10 practice statements when given the correct rows. Not yet scored on rows read by Document AI, or on the 20 test statements |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
-| Asking questions by voice | - | Not started |
+| Asking a question, typed or recorded, and hearing the answer in English or Hindi | Prism, Saaras, Bulbul | Written and tested against a stand-in server, not yet run on the real service |
+| A web page | - | Not started |
 
 ## How it works
 
 1. Document AI reads the rows of the statement.
 2. Python checks that every balance follows from the row before. If one doesn't, something was misread.
 3. Python finds the subscriptions, price rises and charges.
-4. Bulbul speaks the answer.
+4. You ask a question. Prism picks which of five topics it is about. If it is less than 60% sure, the app asks again instead of guessing.
+5. Python fills in the answer, and Bulbul speaks it.
 
-The AI reads and speaks. It never adds anything up, so a wrong total is a bug in this code and can be tested.
+The AI reads, picks a topic and speaks. It never adds anything up and never writes the answer, so a wrong amount in the text is a misread row or a bug in this code. Prism only sees the question, not the statement.
 
 ## Does the voice say the right amount?
 
@@ -49,6 +51,10 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Score the practice statements | `python score.py` |
 | Check `money.py` only, free | `python score.py --no-ai` |
 | Final score | `python score.py --test` |
+| Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
+| Ask in Hindi | add `--language hi` |
+| Ask with a recording | `python ask.py data/practice/statement_01.pdf --audio question.wav` |
+| Check that questions reach the right topic | `python check_questions.py` |
 | Say something | `python voice.py --language hi "आपने 14 नवंबर को ₹519 दिए।"` |
 | Check the voice, English and Hindi | `python check_voice.py` |
 | Try every language, 2 clips each | `python check_voice.py --language all --few` |
@@ -76,5 +82,6 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 - The rules in `money.py` find payments about a month apart. Yearly and weekly subscriptions are missed, and so is one that changed price after a single payment.
 - Rent, salary, loan and mutual fund payments are left out by words in the description. Rent paid to a landlord without the word "rent" would be listed as a subscription.
 - All 30 statements share one clean layout, made by the same script. A good score here does not show that it works on a real bank's statement, a scan or a photo.
+- Answers are in English and Hindi only. The voice can speak nine more languages, but the answers have not been written in them.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
 - The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.

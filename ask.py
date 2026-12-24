@@ -1,0 +1,54 @@
+"""Ask a question about a statement and hear the answer.
+
+    python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"
+    python ask.py data/practice/statement_01.pdf "बैंक ने कितना charge लिया?" --language hi
+    python ask.py data/practice/statement_01.pdf --audio question.wav        a spoken question, under 30 seconds
+
+Sarvam Prism picks which of five topics the question is about. It writes no text and only sees the question, never
+the statement. The answer itself comes from money.py.
+"""
+import argparse
+import sys
+
+from answers import answer
+from read_statement import read_statement
+from voice import AUDIO, connect, listen, speak
+
+TOPICS = {
+    "subscriptions": "Which subscriptions or repeating payments the person has, or what they cost each month",
+    "price_rises": "Which subscriptions got more expensive or changed price",
+    "stopped": "Which subscriptions have stopped, ended or were cancelled",
+    "charges": "Bank charges, fees or penalties, such as for a failed autopay or a low balance",
+    "other": "Anything else, such as salary, balance, shopping, advice or small talk",
+}
+SURE_ENOUGH = 0.6  # below this, ask again instead of answering the wrong question
+
+
+def choose_topic(question: str, client) -> tuple:
+    """(topic, probability)"""
+    reply = client.decisions.create(model="sarvam-prism", state=question, questions={
+        "topic": {"type": "choice", "instructions": "What does this person want to know about their bank statement?", "criteria": TOPICS}})
+    found = reply.answers["topic"]
+    return found.choice, found.probabilities[found.choice]
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("statement")
+    ap.add_argument("question", nargs="?")
+    ap.add_argument("--audio", help="a recording of the question")
+    ap.add_argument("--language", choices=["en", "hi"], default="en")
+    args = ap.parse_args()
+    if bool(args.question) == bool(args.audio):
+        ap.error("give either a question or --audio")
+    client = connect()
+    question = args.question or listen(args.audio, client, args.language)
+    topic, sure = choose_topic(question, client)
+    print(f"Question: {question}\nTopic:    {topic} ({sure:.0%} sure)")
+    text = answer(topic if sure >= SURE_ENOUGH else "other", read_statement(args.statement, client)["transactions"], args.language)
+    print(f"Answer:   {text}\nSaved     {speak(text, AUDIO / 'answer.wav', client, args.language)}")
+
+
+if __name__ == "__main__":
+    main()

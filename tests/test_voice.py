@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import check_voice as cv
 import voice
+from languages import LANGUAGES
 
 
 def fake_client(seen, transcript="You paid ₹519 on 14 November."):
@@ -48,29 +49,50 @@ def test_long_text_is_refused_before_it_costs_anything(tmp_path):
 
 
 def test_every_sentence_is_read_back_as_itself():
-    for language in ("en-IN", "hi-IN"):
+    for language in LANGUAGES:
         for case in cv.CASES:
-            assert cv.judge(*case, cv.sentence(*case, language)) == "correct", (case, language)
+            assert cv.judge(*case, cv.sentence(*case, language), language) == "correct", (case, language)
 
 
-@pytest.mark.parametrize("text, amounts, date", [
-    ("You paid 1,25,866.76 rupees on November 21st.", [125866.76], (21, 11)),
-    ("आपने 21 नवम्बर को 1 लाख 25 हज़ार 866 रुपये 76 पैसे दिए।", [125866.76], (21, 11)),
-    ("आपने १३ नवंबर को १७ रुपये ७० पैसे दिए।", [17.7], (13, 11)),
-    ("आपने 6 सितंबर को 15 हजार 500 रुपये दिए।", [15500], (6, 9)),
-    ("You paid 1 lakh rupees on the 1st of November.", [100000], (1, 11)),
-    ("You paid Rs. 519.", [519], None),
+def test_malayalam_and_odia_change_voice_on_another_model(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.delenv("VOICE_MODEL", raising=False)
+    voice.speak("a", tmp_path / "a.wav", fake_client(seen), "ml")
+    monkeypatch.setenv("VOICE_MODEL", "some-other-model")
+    voice.speak("a", tmp_path / "a.wav", fake_client(seen), "ml")
+    assert [json.loads(b)["speaker"] for _, b in seen] == ["sreejith_ml_customer", "aparna_hi_customer"]
+
+
+@pytest.mark.parametrize("case, language, text", [
+    # The first four are what Saaras really wrote on 24 December.
+    ((1499, 5, 11), "en", "You paid one thousand four hundred and ninety nine rupees on 5th November."),
+    ((17.7, 13, 11), "en", "You paid seventeen point seven rupees on thirteenth November."),
+    ((1499, 5, 11), "hi", "आपने 5 नवंबर को ₹1499 दिए।"),
+    ((17.7, 13, 11), "hi", "आपने 13 नवंबर को 17.7 रुपये दिए।"),
+    ((125866.76, 21, 11), "en", "You paid one lakh twenty-five thousand eight hundred and sixty-six rupees and seventy-six paise on twenty-first November."),
+    ((125866.76, 21, 11), "en", "You paid 1,25,866 rupees and 76 paise on November 21st."),
+    ((100000, 1, 11), "en", "You paid one lakh rupees on the first of November."),
+    ((15500, 6, 9), "en", "You paid fifteen thousand five hundred rupees on sixth September."),
+    ((99, 29, 9), "en", "You paid ninety nine rupees on twenty ninth September."),
+    ((1199, 30, 10), "en", "You paid one thousand one hundred ninety nine rupees on thirtieth October."),
+    ((125866.76, 21, 11), "hi", "आपने 21 नवम्बर को 1 लाख 25 हज़ार 866 रुपये 76 पैसे दिए।"),
+    ((17.7, 13, 11), "hi", "आपने १३ नवंबर को १७ रुपये ७० पैसे दिए।"),
+    ((15500, 6, 9), "ta", "நீங்கள் செப்டம்பர் 6 அன்று 15 ஆயிரத்து 500 ரூபாய் செலுத்தினீர்கள்."),
+    ((100000, 1, 11), "bn", "আপনি ১ নভেম্বর ১ লাখ টাকা দিয়েছেন।"),
 ])
-def test_understands_the_ways_an_amount_can_be_written(text, amounts, date):
-    assert cv.heard(text) == (amounts, date)
+def test_reads_the_ways_saaras_can_write_it(case, language, text):
+    assert cv.judge(*case, text, language) == "correct", cv.heard(text, language)
 
 
 @pytest.mark.parametrize("text, result", [
     ("You paid ₹590 on 14 November.", "wrong amount"),
     ("You paid ₹5 19 on 14 November.", "wrong amount"),
+    ("You paid five nineteen rupees on 14 November.", "wrong amount"),
+    ("You paid five hundred ninety rupees on 14 November.", "wrong amount"),
     ("You paid ₹519 on 15 November.", "wrong date"),
+    ("You paid five hundred nineteen rupees on fourteenth October.", "wrong date"),
     ("You paid ₹519.", "unclear"),
-    ("You paid five hundred nineteen rupees on 14 November.", "unclear"),
+    ("You paid some money on 14 November.", "unclear"),
 ])
 def test_mistakes_are_not_counted_as_correct(text, result):
-    assert cv.judge(519, 14, 11, text) == result
+    assert cv.judge(519, 14, 11, text, "en") == result

@@ -11,7 +11,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Fake statements with an answer key | Done |
 | Reading the PDF with Sarvam Document AI | Works. First real run read all 44 rows of one statement correctly. The other 29 are not scored yet |
 | Finding subscriptions and charges (`money.py`) | Not written yet |
-| Voice, and a check that it says amounts correctly | Written and tested against a stand-in server, not yet run on the real service |
+| Voice in 11 languages, and a check that it says amounts correctly | Works in English and Hindi on the first 4 clips. The other 9 languages have not been run yet |
 | Asking questions by voice | Not started |
 
 ## How it works
@@ -32,6 +32,8 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 
 ## Limits
 
+The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in any language but English, the result is "unclear", not wrong.
+
 All 30 statements share one clean layout, made by the same script. A good score here does not show that it works on a real bank's statement, a scan or a photo.
 
 ## Run it
@@ -46,7 +48,7 @@ python -m pytest
 python score.py --no-ai     # checks money.py only, free
 python score.py             # practice statements
 python score.py --test      # final score
-python check_voice.py --few # does the voice say amounts correctly? (4 clips)
+python check_voice.py --language hi ta --few   # does the voice say amounts correctly? "all" runs 11 languages
 ```
 
 Put your key in `.env`. That file is never uploaded to GitHub.

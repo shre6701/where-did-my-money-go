@@ -10,7 +10,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 |---|---|---|
 | Fake statements with an answer key | - | Done: 30 statements |
 | Reading the PDF | Document AI | Works. The first real run read all 44 rows of one statement correctly. The other 29 are not scored yet |
-| Finding subscriptions and charges (`money.py`) | none, plain Python | Not written yet |
+| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the 10 practice statements when given the correct rows. Not yet scored on rows read by Document AI, or on the 20 test statements |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking questions by voice | - | Not started |
@@ -54,8 +54,6 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Try every language, 2 clips each | `python check_voice.py --language all --few` |
 | Run the tests, free | `python -m pytest` |
 
-The three `score.py` commands need `money.py`, so they don't work yet.
-
 Languages: `en` English, `hi` Hindi, `bn` Bengali, `gu` Gujarati, `kn` Kannada, `ml` Malayalam, `mr` Marathi, `od` Odia, `pa` Punjabi, `ta` Tamil, `te` Telugu.
 
 ## What is saved on your computer
@@ -75,6 +73,8 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 
 ## Limits
 
+- The rules in `money.py` find payments about a month apart. Yearly and weekly subscriptions are missed, and so is one that changed price after a single payment.
+- Rent, salary, loan and mutual fund payments are left out by words in the description. Rent paid to a landlord without the word "rent" would be listed as a subscription.
 - All 30 statements share one clean layout, made by the same script. A good score here does not show that it works on a real bank's statement, a scan or a photo.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
 - The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.

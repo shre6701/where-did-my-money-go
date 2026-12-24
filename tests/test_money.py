@@ -1,4 +1,4 @@
-"""What money.py has to do. All of these fail until you write it."""
+"""What money.py has to do."""
 import sys
 from pathlib import Path
 
@@ -58,3 +58,38 @@ def test_finds_a_failed_autopay_charge_and_leaves_out_shopping():
     fee = pay("2026-10-12", "NACH RTN CHG 123456789 INCL GST", 295.0)
     [found] = money.find_fees(OTHER + [fee] + stream())
     assert (found["date"], found["amount"]) == ("2026-10-12", 295.0)
+
+
+def test_short_numbers_stay_because_they_can_be_part_of_the_name():
+    assert money.merchant("UPI/PETROL PUMP 7/620684370") == "UPI/PETROL PUMP 7"
+    assert money.merchant("UPI/PETROL PUMP 7/620684370") != money.merchant("UPI/PETROL PUMP 8/620684370")
+
+
+def test_monthly_shopping_at_changing_prices_is_not_a_subscription():
+    rows = [pay(d, "UPI/KIRANA KING/777777777", a) for d, a in [("2026-09-03", 340.0), ("2026-10-02", 95.0), ("2026-11-02", 610.0)]]
+    assert money.find_subscriptions(rows + OTHER) == []
+
+
+def test_a_price_cut_is_not_a_price_rise():
+    [sub] = money.find_subscriptions(stream((599.0, 499.0, 499.0)) + OTHER)
+    assert sub["price_rise"] is False
+
+
+def test_a_payment_that_is_not_due_yet_is_still_active():
+    early_end = [pay("2026-10-25", "UPI/CHAI POINT 24/555555555", 40.0)]
+    [sub] = money.find_subscriptions(stream()[:2] + early_end)
+    assert sub["still_active"] is True
+
+
+def test_refunds_and_shops_with_charge_in_the_name_are_not_bank_charges():
+    rows = [pay("2026-10-12", "NACH RTN CHG 123456789 REVERSAL", credit=295.0), pay("2026-10-13", "UPI/MOBILE CHARGE POINT/123456789", 50.0)]
+    assert money.find_fees(rows) == []
+
+
+def test_a_bank_charge_every_month_is_a_charge_and_not_a_subscription():
+    rows = [pay(f"2026-{m}-13", f"SMS ALERT CHG 1234567{m}", 17.7) for m in ("09", "10", "11")]
+    assert money.find_subscriptions(rows) == [] and len(money.find_fees(rows)) == 3
+
+
+def test_an_empty_statement():
+    assert money.find_subscriptions([]) == [] and money.find_fees([]) == []

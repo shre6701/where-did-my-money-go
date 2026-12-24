@@ -1,0 +1,133 @@
+"""The web page.
+
+    uvicorn app:app --port 8000        then open http://localhost:8000
+
+It only offers the ten invented practice statements. There is no upload, so nobody can send a real bank statement to a
+public demo. A limit on questions protects the credits behind the key.
+"""
+import base64
+import logging
+import tempfile
+import threading
+import time
+from collections import deque
+from functools import lru_cache
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+
+from answers import answer, spoken_name
+from ask import SURE_ENOUGH, choose_topic
+from money import find_subscriptions, is_charge, merchant
+from read_statement import read_statement
+from voice import connect, listen, speak
+
+HERE = Path(__file__).parent
+STATEMENTS = {p.stem[-2:]: p for p in sorted((HERE / "data" / "practice").glob("*.pdf"))}
+PER_MINUTE, PER_DAY = 15, 200
+MAX_AUDIO = 2_000_000  # bytes. 30 seconds of the page's recording is about 1 MB
+log = logging.getLogger("uvicorn.error")
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+client = lru_cache(maxsize=1)(connect)
+reading, counting, asked = threading.Lock(), threading.Lock(), deque()
+
+
+def allow_question():
+    now = time.time()
+    with counting:
+        while asked and now - asked[0] > 86400:
+            asked.popleft()
+        if len(asked) >= PER_DAY:
+            raise HTTPException(429, "This demo has reached its limit for today. Please try again tomorrow.")
+        if sum(now - t < 60 for t in asked) >= PER_MINUTE:
+            raise HTTPException(429, "Many people are asking right now. Please try again in a minute.")
+        asked.append(now)
+
+
+def rows_of(number: str) -> list:
+    if number not in STATEMENTS:
+        raise HTTPException(404, "There is no such statement.")
+    try:
+        with reading:  # two people opening the same statement must not pay for it twice
+            return read_statement(STATEMENTS[number], client())["transactions"]
+    except (Exception, SystemExit):
+        log.exception("reading statement %s", number)
+        raise HTTPException(502, "Sarvam couldn't read this statement just now. Please try again.") from None
+
+
+def mark(rows: list) -> list:
+    """Each row with the topics it belongs to, so the page can highlight the rows behind an answer."""
+    topics = {}
+    for s in find_subscriptions(rows):
+        found = ["subscriptions"] if s["still_active"] else ["stopped"]
+        if s["still_active"] and s["price_rise"]:
+            found.append("price_rises")
+        topics[s["merchant"]] = found
+    out = []
+    for r in rows:
+        name = merchant(r["description"])
+        found = ["charges"] if is_charge(r) else topics.get(name, []) if r["debit"] else []
+        out.append({**r, "topics": found, "name": spoken_name(name)})
+    return out
+
+
+@app.get("/")
+def page():
+    return FileResponse(HERE / "web" / "index.html")
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/statement/{number}.pdf")
+def pdf(number: str):
+    if number not in STATEMENTS:
+        raise HTTPException(404, "There is no such statement.")
+    return FileResponse(STATEMENTS[number], media_type="application/pdf", content_disposition_type="inline")
+
+
+@app.get("/api/statement/{number}")
+def statement(number: str):
+    return {"rows": mark(rows_of(number))}
+
+
+@app.post("/api/ask")
+def ask(statement: str = Form(), language: str = Form("en"), question: str = Form("", max_length=300), audio: UploadFile | None = File(None)):
+    if language not in ("en", "hi"):
+        raise HTTPException(422, "Choose English or Hindi.")
+    if not question.strip() and audio is None:
+        raise HTTPException(422, "Type or record a question first.")
+    if statement not in STATEMENTS:
+        raise HTTPException(404, "There is no such statement.")
+    recording = audio.file.read(MAX_AUDIO + 1) if audio else b""
+    if len(recording) > MAX_AUDIO:
+        raise HTTPException(413, "That recording is too long. Keep it under 30 seconds.")
+    allow_question()
+    rows = rows_of(statement)
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            if audio:
+                clip = Path(folder) / "question.wav"
+                clip.write_bytes(recording)
+                question = listen(clip, client(), language)
+                if not question.strip():
+                    raise HTTPException(422, "I couldn't hear a question. Please try again.")
+            topic, sure = choose_topic(question, client())
+            if sure < SURE_ENOUGH:
+                topic = "other"
+            text = answer(topic, rows, language)
+            sound = None
+            try:
+                sound = base64.b64encode(speak(text, Path(folder) / "answer.wav", client(), language).read_bytes()).decode()
+            except Exception:  # the written answer is still useful without the voice
+                log.exception("speaking the answer")
+    except HTTPException:
+        raise
+    except Exception:
+        log.exception("answering")
+        raise HTTPException(502, "Sarvam didn't answer just now. Please try again.") from None
+    return {"question": question, "topic": topic, "sure": round(sure, 2), "answer": text, "audio": sound}

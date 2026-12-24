@@ -4,17 +4,17 @@ Give it a bank statement PDF. It lists the subscriptions you are paying for, the
 
 Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
-**Status: started, not finished. There are no full scores yet.**
+**Status: the main feature works. The final score on the 20 test statements has not been run yet.**
 
 | Part | Sarvam product | State |
 |---|---|---|
 | Fake statements with an answer key | - | Done: 30 statements |
-| Reading the PDF | Document AI | Works. The first real run read all 44 rows of one statement correctly. The other 29 are not scored yet |
-| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the 10 practice statements when given the correct rows. Not yet scored on rows read by Document AI, or on the 20 test statements |
+| Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
+| Finding subscriptions and charges (`money.py`) | none, plain Python | Works. See the practice score below |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
-| Asking a question, typed or recorded, and hearing the answer in English or Hindi | Prism, Saaras, Bulbul | Written and tested against a stand-in server, not yet run on the real service |
-| A web page | - | Not started |
+| Asking a question, typed or recorded, and hearing the answer in English or Hindi | Prism, Saaras, Bulbul | Typed questions work in English. Hindi and recorded questions have not been run on the real service yet |
+| Web page | - | Works on a stand-in. Not online yet |
 
 ## How it works
 
@@ -25,6 +25,19 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 5. Python fills in the answer, and Bulbul speaks it.
 
 The AI reads, picks a topic and speaks. It never adds anything up and never writes the answer, so a wrong amount in the text is a misread row or a bug in this code. Prism only sees the question, not the statement.
+
+## Practice score
+
+Run on 24 December 2026, with Document AI reading the PDFs. These are the statements the code was built on, so expect the final score on the other 20 to be lower.
+
+| What | Correct | Missed | Wrongly added |
+|---|---|---|---|
+| Rows read from the PDF | 404 of 404 | 0 | 0 |
+| Subscriptions | 31 of 31 | 0 | 0 |
+| Bank charges | 14 of 14 | 0 | 0 |
+| Price rise and cancelled flags | 31 of 31 | 0 | - |
+
+A perfect score mostly shows that these statements are easy: they are clean PDFs with one layout. See Limits.
 
 ## Does the voice say the right amount?
 
@@ -51,6 +64,7 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Score the practice statements | `python score.py` |
 | Check `money.py` only, free | `python score.py --no-ai` |
 | Final score | `python score.py --test` |
+| Open the web page | `uvicorn app:app --port 8000`, then go to http://localhost:8000 |
 | Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
 | Ask in Hindi | add `--language hi` |
 | Ask with a recording | `python ask.py data/practice/statement_01.pdf --audio question.wav` |
@@ -70,6 +84,10 @@ Languages: `en` English, `hi` Hindi, `bn` Bengali, `gu` Gujarati, `kn` Kannada, 
 | `audio/` | Only the clips that failed the check, so you can listen to them. Clips that pass are deleted. Add `--keep` to keep them all |
 
 Neither folder goes to GitHub, and both can be deleted at any time. To make new clips, add `--again`.
+
+## The web page
+
+It offers the ten practice statements and has no upload, so nobody can send a real bank statement to a public demo. Questions are limited to 15 a minute and 200 a day to protect the credits. `render.yaml` holds the settings for hosting it on Render. The key is entered there, never in the code.
 
 ## The statements are invented
 

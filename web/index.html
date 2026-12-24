@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did my money go?</title>
+<meta name="description" content="Ask a bank statement about subscriptions, price rises and bank charges, and hear the answer in English or Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--page:#dfe9e4;--paper:#fbfdfb;--line:#c3d3cb;--ink:#15305b;--soft:#51668a;--marker:#ffe45c;--stamp:#b3202c;--stamp-bg:#fbdfe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 Mukta,"Nirmala UI","Noto Sans Devanagari",sans-serif}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 48px}
+h1{font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 24px;max-width:58ch;color:var(--soft);font-size:18px}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.askside{position:sticky;top:20px}}
+.bar{display:flex;gap:8px}
+#q{flex:1;min-width:0;background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:11px 14px}
+.go{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:4px;padding:0 20px;font-weight:700;cursor:pointer}
+.mic{background:var(--paper);border:2px solid var(--ink);border-radius:4px;width:100%;padding:10px;margin-top:8px;font-weight:700;cursor:pointer}
+.mic.on{background:var(--stamp);border-color:var(--stamp);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.try{list-style:none;margin:16px 0 0;padding:0}
+.try button{background:none;border:0;padding:6px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:4px;cursor:pointer}
+.answer{margin-top:22px;min-height:120px}
+.answer .you{color:var(--soft);margin:0 0 4px}
+.answer .say{font-size:clamp(22px,3vw,28px);line-height:1.35;font-weight:700;margin:0 0 12px}
+.answer .how{color:var(--soft);font-size:15px;margin:8px 0 0}
+.answer.bad .say{color:var(--stamp);font-size:20px}
+audio{width:100%}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.lang label{cursor:pointer}.lang input{position:absolute;opacity:0}
+.lang span{display:block;padding:4px 16px;font-weight:700}
+.lang input:checked+span{background:var(--ink);color:#fff}
+.lang input:focus-visible+span{outline:3px solid var(--marker);outline-offset:-5px}
+.book{background:var(--paper);border:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border-bottom:2px solid var(--ink)}
+.top select{background:var(--paper);border:1px solid var(--soft);border-radius:4px;padding:5px 8px;font-weight:700}
+.top a{color:inherit}.top .count{margin-left:auto;color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td:first-child,th:first-child{padding-left:16px;white-space:nowrap}
+td:last-child,th:last-child{padding-right:16px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td:nth-child(2){overflow-wrap:anywhere}
+tr.hit td{background:var(--marker);font-weight:700}
+tr.hit.fee td{background:var(--stamp-bg);color:var(--stamp)}
+.dim tr:not(.hit) td{color:#8b9ab3}
+.wait{padding:28px 16px;color:var(--soft)}
+.note{margin-top:28px;max-width:70ch;color:var(--soft);font-size:15px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Where did my money go?</h1>
+<p class="lead">Ask this bank statement about subscriptions, price rises and bank charges. You'll hear the answer, and see the rows it came from.</p>
+<div class="grid">
+<section class="askside" aria-label="Ask">
+  <div class="lang" role="radiogroup" aria-label="Language">
+    <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
+    <label><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
+  </div>
+  <form id="form" class="bar"><label class="vh" for="q">Your question</label>
+    <input id="q" maxlength="300" autocomplete="off"><button class="go" id="go">Ask</button></form>
+  <button class="mic" id="mic" type="button"></button>
+  <ul class="try" id="try"></ul>
+  <div class="answer" id="answer" aria-live="polite"></div>
+</section>
+<section class="book" aria-label="Bank statement">
+  <div class="top"><label class="vh" for="pick">Statement</label><select id="pick"></select><a id="pdf" target="_blank" rel="noopener">Open the PDF</a><span class="count" id="count"></span></div>
+  <div id="rows"></div>
+</section>
+</div>
+<p class="note">The bank, the companies and the people are invented. Sarvam reads the PDF, understands the question and speaks. Plain Python finds the subscriptions and adds up the amounts, so the AI never makes up a number. The voice is AI-generated. You can't upload your own statement to this demo.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id), T = {
+  en: {ph:"Type a question", ask:"Ask", mic:"Record your question", stop:"Stop and send", thinking:"Working it out…", you:"You asked: ",
+    how:"Prism matched this to a topic and was {p}% sure.", tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?"]},
+  hi: {ph:"अपना सवाल लिखें", ask:"पूछें", mic:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", thinking:"देख रहे हैं…", you:"आपका सवाल: ",
+    how:"Prism ने यह सवाल एक विषय से मिलाया, {p}% भरोसे के साथ।", tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?"]}};
+let lang = "en", busy = false, ready = false, loadId = 0, rec = null;
+const money = n => "₹" + n.toLocaleString("en-IN", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+function setBusy(b) { busy = b; $("go").disabled = $("pick").disabled = b || !ready; $("pick").disabled = b;
+  $("mic").disabled = (b || !ready) && !rec; for (const x of $("try").querySelectorAll("button")) x.disabled = b || !ready; }
+function words() {
+  const t = T[lang]; $("q").placeholder = t.ph; $("q").lang = lang; $("go").textContent = t.ask; $("mic").textContent = rec ? t.stop : t.mic;
+  $("try").replaceChildren(...t.tries.map(q => { const li = el("li"), b = el("button", q); b.type = "button"; b.lang = lang;
+    b.onclick = () => { $("q").value = q; send({question: q}); }; li.append(b); return li; }));
+  setBusy(busy);
+}
+function say(lines, bad) { $("answer").className = "answer" + (bad ? " bad" : ""); $("answer").replaceChildren(...lines); }
+async function reply(r) { let j = null; try { j = await r.json(); } catch {}
+  if (!r.ok) throw new Error(typeof j?.detail === "string" ? j.detail : "Something went wrong. Please try again."); return j; }
+
+async function load() {
+  const id = ++loadId, n = $("pick").value; ready = false; setBusy(false); say([]);
+  $("pdf").href = `/statement/${n}.pdf`; $("count").textContent = "";
+  $("rows").replaceChildren(el("p", "Sarvam is reading the PDF. The first time can take up to a minute.", "wait"));
+  try {
+    const {rows} = await reply(await fetch(`/api/statement/${n}`)); if (id !== loadId) return;
+    const table = el("table"), head = el("tr"), body = el("tbody");
+    for (const h of ["Date", "Description", "Amount"]) { const th = el("th", h); th.scope = "col"; head.append(th); }
+    for (const r of rows) { const tr = el("tr"); tr.dataset.topics = r.topics.join(" ");
+      const d = new Date(r.date + "T00:00"); tr.append(el("td", isNaN(d) ? r.date : d.toLocaleDateString("en-GB", {day: "numeric", month: "short"})),
+        el("td", r.description), el("td", r.credit ? "+" + money(r.credit) : money(r.debit))); body.append(tr); }
+    const thead = el("thead"); thead.append(head); table.append(thead, body);
+    $("rows").replaceChildren(table); $("count").textContent = `${rows.length} rows read`; ready = true;
+  } catch (e) { if (id !== loadId) return; const p = el("p", e.message + " ", "wait"), b = el("button", "Try again"); b.onclick = load; p.append(b); $("rows").replaceChildren(p); }
+  setBusy(false);
+}
+function highlight(topic) {
+  let first = null; const table = $("rows").querySelector("table"); if (!table) return;
+  for (const tr of table.tBodies[0].rows) { const hit = tr.dataset.topics.split(" ").includes(topic);
+    tr.className = hit ? "hit" + (topic === "charges" ? " fee" : "") : ""; if (hit && !first) first = tr; }
+  table.className = first ? "dim" : "";
+}
+async function send({question = "", audio = null}) {
+  if (busy || !ready || (!question.trim() && !audio)) return;
+  const t = T[lang], f = new FormData(); f.append("statement", $("pick").value); f.append("language", lang);
+  if (audio) f.append("audio", audio, "question.wav"); else f.append("question", question);
+  setBusy(true); highlight(null); say([el("p", t.thinking, "you")]);
+  try {
+    const a = await reply(await fetch("/api/ask", {method: "POST", body: f})), out = [el("p", t.you + a.question, "you"), el("p", a.answer, "say")];
+    out[1].lang = lang;
+    if (a.audio) { const s = el("audio"); s.controls = true; s.src = "data:audio/wav;base64," + a.audio; out.push(s); s.play().catch(() => {}); }
+    out.push(el("p", t.how.replace("{p}", Math.round(a.sure * 100)), "how")); say(out); highlight(a.topic);
+  } catch (e) { say([el("p", e.message, "say")], true); }
+  setBusy(false);
+}
+// Browsers record in different formats, so the clip is turned into a plain 16 kHz WAV before it is sent.
+async function toWav(blob) {
+  const ctx = new AudioContext(), sound = await ctx.decodeAudioData(await blob.arrayBuffer()); ctx.close();
+  const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(sound.duration * 16000)), 16000), src = off.createBufferSource();
+  src.buffer = sound; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const str = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  pcm.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Blob([v], {type: "audio/wav"});
+}
+$("mic").onclick = async () => {
+  if (rec) return rec.stop();
+  if (busy || !ready) return;
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch { return say([el("p", "The browser didn't allow the microphone. You can type your question instead.", "say")], true); }
+  const parts = []; rec = new MediaRecorder(stream); const timer = setTimeout(() => rec?.stop(), 25000);
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = async () => { clearTimeout(timer); stream.getTracks().forEach(t => t.stop()); const type = rec.mimeType; rec = null; $("mic").classList.remove("on"); setBusy(false); words();
+    try { await send({audio: await toWav(new Blob(parts, {type}))}); } catch { say([el("p", "That recording didn't work. Please try again.", "say")], true); } };
+  rec.start(); $("mic").classList.add("on"); setBusy(true); words();
+};
+$("form").onsubmit = e => { e.preventDefault(); send({question: $("q").value}); };
+for (const r of document.getElementsByName("lang")) r.onchange = () => { lang = r.value; $("q").value = ""; words(); };
+for (let i = 1; i <= 10; i++) { const o = el("option", "Statement " + i); o.value = String(i).padStart(2, "0"); $("pick").append(o); }
+$("pick").onchange = load; words(); load();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+import json
+import sys
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import app as web
+
+
+@pytest.fixture
+def site(monkeypatch):
+    key = json.loads((web.HERE / "data" / "practice" / "statement_01.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(web, "client", lambda: None)
+    monkeypatch.setattr(web, "read_statement", lambda path, c: key)
+    monkeypatch.setattr(web, "choose_topic", lambda q, c: ("price_rises", 0.95))
+    monkeypatch.setattr(web, "listen", lambda path, c, language: "What went up?")
+
+    def fake_speak(text, path, c, language):
+        path.write_bytes(b"clip")
+        return path
+    monkeypatch.setattr(web, "speak", fake_speak)
+    web.asked.clear()
+    return TestClient(web.app)
+
+
+def test_the_page_and_the_pdf_open(site):
+    assert "Where did my money go?" in site.get("/").text
+    assert site.get("/statement/01.pdf").content[:4] == b"%PDF"
+    assert site.get("/statement/99.pdf").status_code == 404 and site.get("/api/statement/..%2f..%2f.env").status_code == 404
+
+
+def test_rows_are_marked_with_their_topics(site):
+    rows = site.get("/api/statement/01").json()["rows"]
+    assert len(rows) == 44
+    count = lambda topic: sum(topic in r["topics"] for r in rows)
+    assert (count("subscriptions"), count("price_rises"), count("charges"), count("stopped")) == (9, 6, 2, 0)
+
+
+def test_a_typed_and_a_spoken_question(site):
+    typed = site.post("/api/ask", data={"statement": "01", "question": "What went up?"}).json()
+    spoken = site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
+    assert typed == spoken and "₹499 to ₹519" in typed["answer"] and typed["audio"]
+
+
+def test_an_unsure_topic_asks_again(site, monkeypatch):
+    monkeypatch.setattr(web, "choose_topic", lambda q, c: ("charges", 0.3))
+    assert site.post("/api/ask", data={"statement": "01", "question": "hm"}).json()["topic"] == "other"
+
+
+def test_bad_requests_are_refused(site):
+    ask = lambda **d: site.post("/api/ask", data={"statement": "01", "question": "a", **d}).status_code
+    assert (ask(question=" "), ask(language="xx"), ask(statement="99"), ask(question="a" * 301)) == (422, 422, 404, 422)
+    assert site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"0" * (web.MAX_AUDIO + 1))}).status_code == 413
+    assert len(web.asked) == 0
+
+
+def test_the_answer_is_shown_even_if_the_voice_fails(site, monkeypatch):
+    monkeypatch.setattr(web, "speak", lambda *a: 1 / 0)
+    got = site.post("/api/ask", data={"statement": "01", "question": "a"})
+    assert got.status_code == 200 and got.json()["audio"] is None and got.json()["answer"]
+
+
+def test_errors_do_not_show_details(site, monkeypatch):
+    def broken(q, c):
+        raise RuntimeError("secret-key-123")
+    monkeypatch.setattr(web, "choose_topic", broken)
+    got = site.post("/api/ask", data={"statement": "01", "question": "a"})
+    assert got.status_code == 502 and "secret" not in got.text
+
+
+def test_the_limit_on_questions(site):
+    codes = [site.post("/api/ask", data={"statement": "01", "question": "a"}).status_code for _ in range(web.PER_MINUTE + 1)]
+    assert codes == [200] * web.PER_MINUTE + [429]

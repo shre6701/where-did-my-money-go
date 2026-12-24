@@ -1,0 +1,332 @@
+{
+ "holder": "Rohan Pillai",
+ "account": "XXXXXX4452",
+ "opening_balance": 56899.11,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 286254227",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 119399.11
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/S BANERJEE/HOUSE RENT/751078628",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 101399.11
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D-TEZNET BROADBAND-568653550",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 100600.11
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-387475357",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 99600.11
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI/KAPDA BAZAAR/904194314",
+   "debit": 937.0,
+   "credit": 0.0,
+   "balance": 98663.11
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/METRO CARD TOPUP/731520667",
+   "debit": 1738.0,
+   "credit": 0.0,
+   "balance": 96925.11
+  },
+  {
+   "date": "2026-09-15",
+   "description": "UPI/KIRANA KING/136727707",
+   "debit": 2354.0,
+   "credit": 0.0,
+   "balance": 94571.11
+  },
+  {
+   "date": "2026-09-16",
+   "description": "UPI/METRO CARD TOPUP/631815137",
+   "debit": 755.0,
+   "credit": 0.0,
+   "balance": 93816.11
+  },
+  {
+   "date": "2026-09-22",
+   "description": "CARD/PADHOAPP LEARNING/565023422",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 93467.11
+  },
+  {
+   "date": "2026-09-25",
+   "description": "UPI/KAPDA BAZAAR/953061505",
+   "debit": 362.0,
+   "credit": 0.0,
+   "balance": 93105.11
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 794191279",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 155605.11
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/PETROL PUMP 7/585532126",
+   "debit": 1839.0,
+   "credit": 0.0,
+   "balance": 153766.11
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/S BANERJEE/HOUSE RENT/834738106",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 135766.11
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/METRO CARD TOPUP/433645205",
+   "debit": 1181.0,
+   "credit": 0.0,
+   "balance": 134585.11
+  },
+  {
+   "date": "2026-10-08",
+   "description": "SMS ALERT CHG 386240078",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 134567.41
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D-TEZNET BROADBAND-172953440",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 133768.41
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-596844137",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 132768.41
+  },
+  {
+   "date": "2026-10-16",
+   "description": "UPI/KAPDA BAZAAR/679429508",
+   "debit": 2328.0,
+   "credit": 0.0,
+   "balance": 130440.41
+  },
+  {
+   "date": "2026-10-19",
+   "description": "UPI/KIRANA KING/477332957",
+   "debit": 891.0,
+   "credit": 0.0,
+   "balance": 129549.41
+  },
+  {
+   "date": "2026-10-22",
+   "description": "CARD/PADHOAPP LEARNING/523852036",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 129200.41
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/METRO CARD TOPUP/857023049",
+   "debit": 83.0,
+   "credit": 0.0,
+   "balance": 129117.41
+  },
+  {
+   "date": "2026-10-27",
+   "description": "UPI/METRO CARD TOPUP/272936601",
+   "debit": 851.0,
+   "credit": 0.0,
+   "balance": 128266.41
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 276474006",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 190766.41
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/CHAI POINT 24/330473944",
+   "debit": 1360.0,
+   "credit": 0.0,
+   "balance": 189406.41
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/S BANERJEE/HOUSE RENT/536648369",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 171406.41
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/KIRANA KING/911328549",
+   "debit": 1001.0,
+   "credit": 0.0,
+   "balance": 170405.41
+  },
+  {
+   "date": "2026-11-06",
+   "description": "MIN BAL CHARGES 591724956",
+   "debit": 177.0,
+   "credit": 0.0,
+   "balance": 170228.41
+  },
+  {
+   "date": "2026-11-07",
+   "description": "UPI/METRO CARD TOPUP/840103402",
+   "debit": 85.0,
+   "credit": 0.0,
+   "balance": 170143.41
+  },
+  {
+   "date": "2026-11-08",
+   "description": "UPI/KAPDA BAZAAR/315586759",
+   "debit": 456.0,
+   "credit": 0.0,
+   "balance": 169687.41
+  },
+  {
+   "date": "2026-11-09",
+   "description": "UPI/DAWAI SHOP/586949020",
+   "debit": 1588.0,
+   "credit": 0.0,
+   "balance": 168099.41
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-817833644",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 167099.41
+  },
+  {
+   "date": "2026-11-10",
+   "description": "UPI/KIRANA KING/264925740",
+   "debit": 137.0,
+   "credit": 0.0,
+   "balance": 166962.41
+  },
+  {
+   "date": "2026-11-10",
+   "description": "UPI/BIRYANI HUB/355986643",
+   "debit": 289.0,
+   "credit": 0.0,
+   "balance": 166673.41
+  },
+  {
+   "date": "2026-11-11",
+   "description": "ACH D-TEZNET BROADBAND-235566849",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 165874.41
+  },
+  {
+   "date": "2026-11-11",
+   "description": "UPI/KAPDA BAZAAR/280172074",
+   "debit": 1054.0,
+   "credit": 0.0,
+   "balance": 164820.41
+  },
+  {
+   "date": "2026-11-15",
+   "description": "UPI/CHAI POINT 24/840453663",
+   "debit": 988.0,
+   "credit": 0.0,
+   "balance": 163832.41
+  },
+  {
+   "date": "2026-11-20",
+   "description": "UPI/DAWAI SHOP/249658201",
+   "debit": 228.0,
+   "credit": 0.0,
+   "balance": 163604.41
+  },
+  {
+   "date": "2026-11-21",
+   "description": "CARD/PADHOAPP LEARNING/601915931",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 163255.41
+  },
+  {
+   "date": "2026-11-26",
+   "description": "UPI/KIRANA KING/953604375",
+   "debit": 1157.0,
+   "credit": 0.0,
+   "balance": 162098.41
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "PadhoApp",
+   "payments": [
+    {
+     "date": "2026-09-22",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-10-22",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-11-21",
+     "amount": 349.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-09-10",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-10-10",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-11-11",
+     "amount": 799.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "SMS charge",
+   "date": "2026-10-08",
+   "amount": 17.7
+  },
+  {
+   "name": "Low balance charge",
+   "date": "2026-11-06",
+   "amount": 177.0
+  }
+ ]
+}

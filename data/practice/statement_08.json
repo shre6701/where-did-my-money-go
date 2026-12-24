@@ -1,0 +1,412 @@
+{
+ "holder": "Imran Shaikh",
+ "account": "XXXXXX4694",
+ "opening_balance": 53025.53,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 162335291",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 115525.53
+  },
+  {
+   "date": "2026-09-01",
+   "description": "UPI/KIRANA KING/465923347",
+   "debit": 1602.0,
+   "credit": 0.0,
+   "balance": 113923.53
+  },
+  {
+   "date": "2026-09-02",
+   "description": "UPI/SABZI MANDI/915375810",
+   "debit": 2395.0,
+   "credit": 0.0,
+   "balance": 111528.53
+  },
+  {
+   "date": "2026-09-03",
+   "description": "SI-GAANABOX MUSIC 879538642",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 111409.53
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/METRO CARD TOPUP/750045204",
+   "debit": 937.0,
+   "credit": 0.0,
+   "balance": 110472.53
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI/R KULKARNI/HOUSE RENT/351705689",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 92472.53
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI/PETROL PUMP 7/705587482",
+   "debit": 1847.0,
+   "credit": 0.0,
+   "balance": 90625.53
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/SABZI MANDI/316689966",
+   "debit": 678.0,
+   "credit": 0.0,
+   "balance": 89947.53
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/BIRYANI HUB/562816835",
+   "debit": 1828.0,
+   "credit": 0.0,
+   "balance": 88119.53
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D-FITGHAR GYM-324838994",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 86620.53
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-842278337",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 84620.53
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI/BIRYANI HUB/335999123",
+   "debit": 1112.0,
+   "credit": 0.0,
+   "balance": 83508.53
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/DAWAI SHOP/504721268",
+   "debit": 1242.0,
+   "credit": 0.0,
+   "balance": 82266.53
+  },
+  {
+   "date": "2026-09-16",
+   "description": "UPI/METRO CARD TOPUP/259136900",
+   "debit": 2391.0,
+   "credit": 0.0,
+   "balance": 79875.53
+  },
+  {
+   "date": "2026-09-17",
+   "description": "CARD/CLOUDDABBA/991765424",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 79745.53
+  },
+  {
+   "date": "2026-09-27",
+   "description": "MIN BAL CHARGES 606052507",
+   "debit": 177.0,
+   "credit": 0.0,
+   "balance": 79568.53
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 192400753",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 142068.53
+  },
+  {
+   "date": "2026-10-02",
+   "description": "SI-GAANABOX MUSIC 811850234",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 141949.53
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/SABZI MANDI/955147204",
+   "debit": 1578.0,
+   "credit": 0.0,
+   "balance": 140371.53
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/BIRYANI HUB/667708988",
+   "debit": 1184.0,
+   "credit": 0.0,
+   "balance": 139187.53
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/R KULKARNI/HOUSE RENT/797633002",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 121187.53
+  },
+  {
+   "date": "2026-10-09",
+   "description": "ACH D-FITGHAR GYM-789200987",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 119688.53
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-654921731",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 117688.53
+  },
+  {
+   "date": "2026-10-11",
+   "description": "UPI/BIRYANI HUB/103156998",
+   "debit": 2063.0,
+   "credit": 0.0,
+   "balance": 115625.53
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/CHAI POINT 24/731906431",
+   "debit": 306.0,
+   "credit": 0.0,
+   "balance": 115319.53
+  },
+  {
+   "date": "2026-10-18",
+   "description": "CARD/CLOUDDABBA/196170357",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 115189.53
+  },
+  {
+   "date": "2026-10-21",
+   "description": "SMS ALERT CHG 879025702",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 115171.83
+  },
+  {
+   "date": "2026-10-23",
+   "description": "UPI/CHAI POINT 24/136542777",
+   "debit": 369.0,
+   "credit": 0.0,
+   "balance": 114802.83
+  },
+  {
+   "date": "2026-10-23",
+   "description": "UPI/KIRANA KING/749016004",
+   "debit": 277.0,
+   "credit": 0.0,
+   "balance": 114525.83
+  },
+  {
+   "date": "2026-10-24",
+   "description": "UPI/KAPDA BAZAAR/406717820",
+   "debit": 2302.0,
+   "credit": 0.0,
+   "balance": 112223.83
+  },
+  {
+   "date": "2026-10-26",
+   "description": "UPI/KAPDA BAZAAR/948482033",
+   "debit": 652.0,
+   "credit": 0.0,
+   "balance": 111571.83
+  },
+  {
+   "date": "2026-10-27",
+   "description": "UPI/KIRANA KING/711094150",
+   "debit": 1804.0,
+   "credit": 0.0,
+   "balance": 109767.83
+  },
+  {
+   "date": "2026-10-28",
+   "description": "UPI/PETROL PUMP 7/244929094",
+   "debit": 668.0,
+   "credit": 0.0,
+   "balance": 109099.83
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 323248449",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 171599.83
+  },
+  {
+   "date": "2026-11-03",
+   "description": "SI-GAANABOX MUSIC 204332516",
+   "debit": 169.0,
+   "credit": 0.0,
+   "balance": 171430.83
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/R KULKARNI/HOUSE RENT/751456908",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 153430.83
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/BIRYANI HUB/853922903",
+   "debit": 1482.0,
+   "credit": 0.0,
+   "balance": 151948.83
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/BIRYANI HUB/264987283",
+   "debit": 2088.0,
+   "credit": 0.0,
+   "balance": 149860.83
+  },
+  {
+   "date": "2026-11-08",
+   "description": "ACH D-FITGHAR GYM-592991122",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 148361.83
+  },
+  {
+   "date": "2026-11-09",
+   "description": "NACH RTN CHG 872392262 INCL GST",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 148066.83
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-169120513",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 146066.83
+  },
+  {
+   "date": "2026-11-14",
+   "description": "UPI/KIRANA KING/805921602",
+   "debit": 1643.0,
+   "credit": 0.0,
+   "balance": 144423.83
+  },
+  {
+   "date": "2026-11-18",
+   "description": "CARD/CLOUDDABBA/351452037",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 144293.83
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI/METRO CARD TOPUP/469584546",
+   "debit": 1018.0,
+   "credit": 0.0,
+   "balance": 143275.83
+  },
+  {
+   "date": "2026-11-19",
+   "description": "UPI/CHAI POINT 24/898597566",
+   "debit": 1246.0,
+   "credit": 0.0,
+   "balance": 142029.83
+  },
+  {
+   "date": "2026-11-22",
+   "description": "UPI/CHAI POINT 24/967714438",
+   "debit": 2098.0,
+   "credit": 0.0,
+   "balance": 139931.83
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/KAPDA BAZAAR/640759360",
+   "debit": 829.0,
+   "credit": 0.0,
+   "balance": 139102.83
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "CloudDabba",
+   "payments": [
+    {
+     "date": "2026-09-17",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-11-18",
+     "amount": 130.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-10",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-09",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-08",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "GaanaBox",
+   "payments": [
+    {
+     "date": "2026-09-03",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-02",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-11-03",
+     "amount": 169.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "Low balance charge",
+   "date": "2026-09-27",
+   "amount": 177.0
+  },
+  {
+   "name": "SMS charge",
+   "date": "2026-10-21",
+   "amount": 17.7
+  },
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-11-09",
+   "amount": 295.0
+  }
+ ]
+}

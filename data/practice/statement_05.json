@@ -1,0 +1,361 @@
+{
+ "holder": "Rohan Pillai",
+ "account": "XXXXXX8119",
+ "opening_balance": 37725.25,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 511483093",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 85725.25
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/AUTOPAY/KHABARPLUS/241992542",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 85526.25
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI/P REDDY/HOUSE RENT/123160839",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 73526.25
+  },
+  {
+   "date": "2026-09-06",
+   "description": "ACH D-FITGHAR GYM-400091911",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 72027.25
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/AUTOPAY/STREAMKARO/313555786",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 71528.25
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/SABZI MANDI/905086272",
+   "debit": 1484.0,
+   "credit": 0.0,
+   "balance": 70044.25
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-487824738",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 65044.25
+  },
+  {
+   "date": "2026-09-16",
+   "description": "ACH D-TEZNET BROADBAND-499210079",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 64245.25
+  },
+  {
+   "date": "2026-09-16",
+   "description": "UPI/KAPDA BAZAAR/856632724",
+   "debit": 741.0,
+   "credit": 0.0,
+   "balance": 63504.25
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 545502692",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 111504.25
+  },
+  {
+   "date": "2026-10-01",
+   "description": "UPI/PETROL PUMP 7/493187586",
+   "debit": 1561.0,
+   "credit": 0.0,
+   "balance": 109943.25
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/METRO CARD TOPUP/895168624",
+   "debit": 1428.0,
+   "credit": 0.0,
+   "balance": 108515.25
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/METRO CARD TOPUP/465867366",
+   "debit": 2120.0,
+   "credit": 0.0,
+   "balance": 106395.25
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/AUTOPAY/KHABARPLUS/105704940",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 106196.25
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/P REDDY/HOUSE RENT/256446233",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 94196.25
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/BIRYANI HUB/417681344",
+   "debit": 170.0,
+   "credit": 0.0,
+   "balance": 94026.25
+  },
+  {
+   "date": "2026-10-05",
+   "description": "ACH D-FITGHAR GYM-922191441",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 92527.25
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/CHAI POINT 24/773027573",
+   "debit": 629.0,
+   "credit": 0.0,
+   "balance": 91898.25
+  },
+  {
+   "date": "2026-10-10",
+   "description": "UPI/AUTOPAY/STREAMKARO/827814929",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 91399.25
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-383265919",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 86399.25
+  },
+  {
+   "date": "2026-10-12",
+   "description": "UPI/BIRYANI HUB/663394292",
+   "debit": 1047.0,
+   "credit": 0.0,
+   "balance": 85352.25
+  },
+  {
+   "date": "2026-10-15",
+   "description": "UPI/PETROL PUMP 7/256367975",
+   "debit": 248.0,
+   "credit": 0.0,
+   "balance": 85104.25
+  },
+  {
+   "date": "2026-10-17",
+   "description": "ACH D-TEZNET BROADBAND-364755562",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 84305.25
+  },
+  {
+   "date": "2026-10-27",
+   "description": "UPI/DAWAI SHOP/616196209",
+   "debit": 1313.0,
+   "credit": 0.0,
+   "balance": 82992.25
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 169943232",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 130992.25
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI/CHAI POINT 24/744942178",
+   "debit": 2205.0,
+   "credit": 0.0,
+   "balance": 128787.25
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI/KAPDA BAZAAR/458828726",
+   "debit": 868.0,
+   "credit": 0.0,
+   "balance": 127919.25
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/AUTOPAY/KHABARPLUS/930639914",
+   "debit": 249.0,
+   "credit": 0.0,
+   "balance": 127670.25
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/P REDDY/HOUSE RENT/423581868",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 115670.25
+  },
+  {
+   "date": "2026-11-06",
+   "description": "ACH D-FITGHAR GYM-271373719",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 114171.25
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/METRO CARD TOPUP/227797349",
+   "debit": 1027.0,
+   "credit": 0.0,
+   "balance": 113144.25
+  },
+  {
+   "date": "2026-11-09",
+   "description": "SMS ALERT CHG 776886082",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 113126.55
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-977676897",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 108126.55
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI/KIRANA KING/465028764",
+   "debit": 1149.0,
+   "credit": 0.0,
+   "balance": 106977.55
+  },
+  {
+   "date": "2026-11-17",
+   "description": "ACH D-TEZNET BROADBAND-683858778",
+   "debit": 819.0,
+   "credit": 0.0,
+   "balance": 106158.55
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI/CHAI POINT 24/435491024",
+   "debit": 1317.0,
+   "credit": 0.0,
+   "balance": 104841.55
+  },
+  {
+   "date": "2026-11-22",
+   "description": "UPI/BIRYANI HUB/170891065",
+   "debit": 1289.0,
+   "credit": 0.0,
+   "balance": 103552.55
+  },
+  {
+   "date": "2026-11-23",
+   "description": "UPI/DAWAI SHOP/619469608",
+   "debit": 681.0,
+   "credit": 0.0,
+   "balance": 102871.55
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/SABZI MANDI/586214196",
+   "debit": 211.0,
+   "credit": 0.0,
+   "balance": 102660.55
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-06",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-05",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-06",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Plus",
+   "payments": [
+    {
+     "date": "2026-09-04",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-04",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-04",
+     "amount": 249.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-10",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-09-16",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-10-17",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-11-17",
+     "amount": 819.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "SMS charge",
+   "date": "2026-11-09",
+   "amount": 17.7
+  }
+ ]
+}

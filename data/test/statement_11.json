@@ -1,0 +1,368 @@
+{
+ "holder": "Kavya Nair",
+ "account": "XXXXXX2213",
+ "opening_balance": 34274.1,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 917433954",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 96774.1
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/P REDDY/HOUSE RENT/414754629",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 81274.1
+  },
+  {
+   "date": "2026-09-09",
+   "description": "CARD/CLOUDDABBA/398227849",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 81144.1
+  },
+  {
+   "date": "2026-09-13",
+   "description": "UPI/BIRYANI HUB/984512487",
+   "debit": 1757.0,
+   "credit": 0.0,
+   "balance": 79387.1
+  },
+  {
+   "date": "2026-09-13",
+   "description": "UPI/METRO CARD TOPUP/737038200",
+   "debit": 2319.0,
+   "credit": 0.0,
+   "balance": 77068.1
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/CHAI POINT 24/162054746",
+   "debit": 213.0,
+   "credit": 0.0,
+   "balance": 76855.1
+  },
+  {
+   "date": "2026-09-15",
+   "description": "SI-GAANABOX MUSIC 916483943",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 76736.1
+  },
+  {
+   "date": "2026-09-16",
+   "description": "NACH/FITGHAR GYM/307889483",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 75237.1
+  },
+  {
+   "date": "2026-09-16",
+   "description": "UPI/KAPDA BAZAAR/673598396",
+   "debit": 86.0,
+   "credit": 0.0,
+   "balance": 75151.1
+  },
+  {
+   "date": "2026-09-19",
+   "description": "UPI/PETROL PUMP 7/733942129",
+   "debit": 2334.0,
+   "credit": 0.0,
+   "balance": 72817.1
+  },
+  {
+   "date": "2026-09-19",
+   "description": "NACH RTN CHG 469465803 INCL GST",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 72522.1
+  },
+  {
+   "date": "2026-09-23",
+   "description": "UPI/SABZI MANDI/551612882",
+   "debit": 2080.0,
+   "credit": 0.0,
+   "balance": 70442.1
+  },
+  {
+   "date": "2026-09-27",
+   "description": "UPI/CHAI POINT 24/927026708",
+   "debit": 1980.0,
+   "credit": 0.0,
+   "balance": 68462.1
+  },
+  {
+   "date": "2026-09-27",
+   "description": "UPI/SABZI MANDI/428480657",
+   "debit": 745.0,
+   "credit": 0.0,
+   "balance": 67717.1
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 206620127",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 130217.1
+  },
+  {
+   "date": "2026-10-01",
+   "description": "UPI/METRO CARD TOPUP/238164535",
+   "debit": 607.0,
+   "credit": 0.0,
+   "balance": 129610.1
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/BIRYANI HUB/907936614",
+   "debit": 317.0,
+   "credit": 0.0,
+   "balance": 129293.1
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/SABZI MANDI/858449088",
+   "debit": 810.0,
+   "credit": 0.0,
+   "balance": 128483.1
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/P REDDY/HOUSE RENT/593965537",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 112983.1
+  },
+  {
+   "date": "2026-10-08",
+   "description": "CARD/CLOUDDABBA/337069928",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 112853.1
+  },
+  {
+   "date": "2026-10-09",
+   "description": "UPI/CHAI POINT 24/559557331",
+   "debit": 565.0,
+   "credit": 0.0,
+   "balance": 112288.1
+  },
+  {
+   "date": "2026-10-09",
+   "description": "UPI/SABZI MANDI/109749215",
+   "debit": 849.0,
+   "credit": 0.0,
+   "balance": 111439.1
+  },
+  {
+   "date": "2026-10-09",
+   "description": "UPI/METRO CARD TOPUP/200442114",
+   "debit": 1413.0,
+   "credit": 0.0,
+   "balance": 110026.1
+  },
+  {
+   "date": "2026-10-12",
+   "description": "UPI/DAWAI SHOP/764701692",
+   "debit": 2283.0,
+   "credit": 0.0,
+   "balance": 107743.1
+  },
+  {
+   "date": "2026-10-13",
+   "description": "UPI/METRO CARD TOPUP/791181150",
+   "debit": 517.0,
+   "credit": 0.0,
+   "balance": 107226.1
+  },
+  {
+   "date": "2026-10-15",
+   "description": "SI-GAANABOX MUSIC 356381694",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 107107.1
+  },
+  {
+   "date": "2026-10-16",
+   "description": "NACH/FITGHAR GYM/552737874",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 105608.1
+  },
+  {
+   "date": "2026-10-23",
+   "description": "UPI/METRO CARD TOPUP/576168570",
+   "debit": 622.0,
+   "credit": 0.0,
+   "balance": 104986.1
+  },
+  {
+   "date": "2026-10-28",
+   "description": "UPI/KAPDA BAZAAR/682779856",
+   "debit": 460.0,
+   "credit": 0.0,
+   "balance": 104526.1
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 331154657",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 167026.1
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/PETROL PUMP 7/489834698",
+   "debit": 936.0,
+   "credit": 0.0,
+   "balance": 166090.1
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/P REDDY/HOUSE RENT/355424321",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 150590.1
+  },
+  {
+   "date": "2026-11-07",
+   "description": "UPI/KAPDA BAZAAR/210172227",
+   "debit": 2151.0,
+   "credit": 0.0,
+   "balance": 148439.1
+  },
+  {
+   "date": "2026-11-09",
+   "description": "CARD/CLOUDDABBA/878086441",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 148309.1
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI/DAWAI SHOP/476356852",
+   "debit": 861.0,
+   "credit": 0.0,
+   "balance": 147448.1
+  },
+  {
+   "date": "2026-11-16",
+   "description": "NACH/FITGHAR GYM/346643318",
+   "debit": 1519.0,
+   "credit": 0.0,
+   "balance": 145929.1
+  },
+  {
+   "date": "2026-11-16",
+   "description": "UPI/CHAI POINT 24/850848583",
+   "debit": 2331.0,
+   "credit": 0.0,
+   "balance": 143598.1
+  },
+  {
+   "date": "2026-11-19",
+   "description": "UPI/DAWAI SHOP/495424127",
+   "debit": 213.0,
+   "credit": 0.0,
+   "balance": 143385.1
+  },
+  {
+   "date": "2026-11-22",
+   "description": "UPI/KIRANA KING/927230392",
+   "debit": 70.0,
+   "credit": 0.0,
+   "balance": 143315.1
+  },
+  {
+   "date": "2026-11-23",
+   "description": "UPI/DAWAI SHOP/894034613",
+   "debit": 2047.0,
+   "credit": 0.0,
+   "balance": 141268.1
+  },
+  {
+   "date": "2026-11-23",
+   "description": "SMS ALERT CHG 617685030",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 141250.4
+  },
+  {
+   "date": "2026-11-28",
+   "description": "UPI/DAWAI SHOP/438882345",
+   "debit": 747.0,
+   "credit": 0.0,
+   "balance": 140503.4
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "CloudDabba",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-10-08",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-11-09",
+     "amount": 130.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-16",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-16",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-16",
+     "amount": 1519.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "GaanaBox",
+   "payments": [
+    {
+     "date": "2026-09-15",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-15",
+     "amount": 119.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  }
+ ],
+ "fees": [
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-09-19",
+   "amount": 295.0
+  },
+  {
+   "name": "SMS charge",
+   "date": "2026-11-23",
+   "amount": 17.7
+  }
+ ]
+}

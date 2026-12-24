@@ -1,0 +1,332 @@
+{
+ "holder": "Rohan Pillai",
+ "account": "XXXXXX3006",
+ "opening_balance": 53132.7,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 684320280",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 138132.7
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/S BANERJEE/HOUSE RENT/194344983",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 120132.7
+  },
+  {
+   "date": "2026-09-08",
+   "description": "ACH D-TEZNET BROADBAND-237923747",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 119333.7
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI/AUTOPAY/KHABARPLUS/131716183",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 119134.7
+  },
+  {
+   "date": "2026-09-11",
+   "description": "UPI/SABZI MANDI/855478952",
+   "debit": 31.0,
+   "credit": 0.0,
+   "balance": 119103.7
+  },
+  {
+   "date": "2026-09-13",
+   "description": "UPI/PETROL PUMP 7/719218642",
+   "debit": 1350.0,
+   "credit": 0.0,
+   "balance": 117753.7
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/SABZI MANDI/753631946",
+   "debit": 610.0,
+   "credit": 0.0,
+   "balance": 117143.7
+  },
+  {
+   "date": "2026-09-18",
+   "description": "UPI/METRO CARD TOPUP/460109427",
+   "debit": 1372.0,
+   "credit": 0.0,
+   "balance": 115771.7
+  },
+  {
+   "date": "2026-09-20",
+   "description": "UPI/CHAI POINT 24/965483842",
+   "debit": 1034.0,
+   "credit": 0.0,
+   "balance": 114737.7
+  },
+  {
+   "date": "2026-09-23",
+   "description": "SI-GAANABOX MUSIC 369695969",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 114618.7
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 104387890",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 199618.7
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/S BANERJEE/HOUSE RENT/521792483",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 181618.7
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/KAPDA BAZAAR/132531700",
+   "debit": 461.0,
+   "credit": 0.0,
+   "balance": 181157.7
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/BIRYANI HUB/580565159",
+   "debit": 1251.0,
+   "credit": 0.0,
+   "balance": 179906.7
+  },
+  {
+   "date": "2026-10-08",
+   "description": "ACH D-TEZNET BROADBAND-407556059",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 179107.7
+  },
+  {
+   "date": "2026-10-08",
+   "description": "UPI/AUTOPAY/KHABARPLUS/104636072",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 178908.7
+  },
+  {
+   "date": "2026-10-09",
+   "description": "UPI/PETROL PUMP 7/397167221",
+   "debit": 2076.0,
+   "credit": 0.0,
+   "balance": 176832.7
+  },
+  {
+   "date": "2026-10-11",
+   "description": "UPI/METRO CARD TOPUP/618379490",
+   "debit": 868.0,
+   "credit": 0.0,
+   "balance": 175964.7
+  },
+  {
+   "date": "2026-10-22",
+   "description": "UPI/KIRANA KING/650988256",
+   "debit": 1213.0,
+   "credit": 0.0,
+   "balance": 174751.7
+  },
+  {
+   "date": "2026-10-25",
+   "description": "SI-GAANABOX MUSIC 444804699",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 174632.7
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/DAWAI SHOP/474108056",
+   "debit": 1764.0,
+   "credit": 0.0,
+   "balance": 172868.7
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 484341365",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 257868.7
+  },
+  {
+   "date": "2026-11-01",
+   "description": "UPI/KAPDA BAZAAR/594511308",
+   "debit": 1642.0,
+   "credit": 0.0,
+   "balance": 256226.7
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI/KIRANA KING/365031374",
+   "debit": 45.0,
+   "credit": 0.0,
+   "balance": 256181.7
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/S BANERJEE/HOUSE RENT/876135188",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 238181.7
+  },
+  {
+   "date": "2026-11-08",
+   "description": "ACH D-TEZNET BROADBAND-333583228",
+   "debit": 849.0,
+   "credit": 0.0,
+   "balance": 237332.7
+  },
+  {
+   "date": "2026-11-09",
+   "description": "UPI/AUTOPAY/KHABARPLUS/512551430",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 237133.7
+  },
+  {
+   "date": "2026-11-10",
+   "description": "UPI/CHAI POINT 24/509492555",
+   "debit": 1256.0,
+   "credit": 0.0,
+   "balance": 235877.7
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI/SABZI MANDI/447938857",
+   "debit": 2284.0,
+   "credit": 0.0,
+   "balance": 233593.7
+  },
+  {
+   "date": "2026-11-13",
+   "description": "UPI/SABZI MANDI/548383743",
+   "debit": 777.0,
+   "credit": 0.0,
+   "balance": 232816.7
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI/KIRANA KING/472364033",
+   "debit": 762.0,
+   "credit": 0.0,
+   "balance": 232054.7
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI/KIRANA KING/210547392",
+   "debit": 704.0,
+   "credit": 0.0,
+   "balance": 231350.7
+  },
+  {
+   "date": "2026-11-24",
+   "description": "SI-GAANABOX MUSIC 894020363",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 231231.7
+  },
+  {
+   "date": "2026-11-25",
+   "description": "UPI/DAWAI SHOP/265457018",
+   "debit": 2260.0,
+   "credit": 0.0,
+   "balance": 228971.7
+  },
+  {
+   "date": "2026-11-26",
+   "description": "UPI/CHAI POINT 24/107299805",
+   "debit": 1398.0,
+   "credit": 0.0,
+   "balance": 227573.7
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/METRO CARD TOPUP/261848463",
+   "debit": 2250.0,
+   "credit": 0.0,
+   "balance": 225323.7
+  },
+  {
+   "date": "2026-11-27",
+   "description": "SMS ALERT CHG 108524828",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 225306.0
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "GaanaBox",
+   "payments": [
+    {
+     "date": "2026-09-23",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-25",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-11-24",
+     "amount": 119.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Plus",
+   "payments": [
+    {
+     "date": "2026-09-10",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-08",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-09",
+     "amount": 199.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-09-08",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-10-08",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-11-08",
+     "amount": 849.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "SMS charge",
+   "date": "2026-11-27",
+   "amount": 17.7
+  }
+ ]
+}

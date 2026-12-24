@@ -1,0 +1,372 @@
+{
+ "holder": "Rohan Pillai",
+ "account": "XXXXXX9168",
+ "opening_balance": 55793.42,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 365560210",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 140793.42
+  },
+  {
+   "date": "2026-09-02",
+   "description": "UPI/KAPDA BAZAAR/772538987",
+   "debit": 1168.0,
+   "credit": 0.0,
+   "balance": 139625.42
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/S BANERJEE/HOUSE RENT/400645129",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 124125.42
+  },
+  {
+   "date": "2026-09-08",
+   "description": "UPI/DAWAI SHOP/378802584",
+   "debit": 197.0,
+   "credit": 0.0,
+   "balance": 123928.42
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-195934753",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 118928.42
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI/KAPDA BAZAAR/127569485",
+   "debit": 195.0,
+   "credit": 0.0,
+   "balance": 118733.42
+  },
+  {
+   "date": "2026-09-11",
+   "description": "CARD/CLOUDDABBA/773209924",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 118603.42
+  },
+  {
+   "date": "2026-09-11",
+   "description": "UPI/CHAI POINT 24/166153488",
+   "debit": 957.0,
+   "credit": 0.0,
+   "balance": 117646.42
+  },
+  {
+   "date": "2026-09-11",
+   "description": "UPI/DAWAI SHOP/445397099",
+   "debit": 646.0,
+   "credit": 0.0,
+   "balance": 117000.42
+  },
+  {
+   "date": "2026-09-18",
+   "description": "ACH D-FITGHAR GYM-689915737",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 115501.42
+  },
+  {
+   "date": "2026-09-18",
+   "description": "ACH D-STREAMKARO MEDIA-381019256",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 115002.42
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI/KAPDA BAZAAR/396680058",
+   "debit": 772.0,
+   "credit": 0.0,
+   "balance": 114230.42
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/METRO CARD TOPUP/171337767",
+   "debit": 1710.0,
+   "credit": 0.0,
+   "balance": 112520.42
+  },
+  {
+   "date": "2026-09-24",
+   "description": "UPI/KIRANA KING/739450656",
+   "debit": 632.0,
+   "credit": 0.0,
+   "balance": 111888.42
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 978195060",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 196888.42
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/KAPDA BAZAAR/282071227",
+   "debit": 1515.0,
+   "credit": 0.0,
+   "balance": 195373.42
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/CHAI POINT 24/996413845",
+   "debit": 2187.0,
+   "credit": 0.0,
+   "balance": 193186.42
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/S BANERJEE/HOUSE RENT/107743104",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 177686.42
+  },
+  {
+   "date": "2026-10-07",
+   "description": "UPI/CHAI POINT 24/163715329",
+   "debit": 274.0,
+   "credit": 0.0,
+   "balance": 177412.42
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-413469978",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 172412.42
+  },
+  {
+   "date": "2026-10-10",
+   "description": "UPI/KIRANA KING/368486325",
+   "debit": 1583.0,
+   "credit": 0.0,
+   "balance": 170829.42
+  },
+  {
+   "date": "2026-10-10",
+   "description": "UPI/CHAI POINT 24/571723527",
+   "debit": 868.0,
+   "credit": 0.0,
+   "balance": 169961.42
+  },
+  {
+   "date": "2026-10-11",
+   "description": "MIN BAL CHARGES 359697527",
+   "debit": 177.0,
+   "credit": 0.0,
+   "balance": 169784.42
+  },
+  {
+   "date": "2026-10-12",
+   "description": "CARD/CLOUDDABBA/499854044",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 169654.42
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/DAWAI SHOP/562828914",
+   "debit": 1868.0,
+   "credit": 0.0,
+   "balance": 167786.42
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/BIRYANI HUB/781216370",
+   "debit": 2307.0,
+   "credit": 0.0,
+   "balance": 165479.42
+  },
+  {
+   "date": "2026-10-18",
+   "description": "ACH D-FITGHAR GYM-959479167",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 163980.42
+  },
+  {
+   "date": "2026-10-18",
+   "description": "ACH D-STREAMKARO MEDIA-127530394",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 163481.42
+  },
+  {
+   "date": "2026-10-18",
+   "description": "NACH RTN CHG 628215114 INCL GST",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 163186.42
+  },
+  {
+   "date": "2026-10-23",
+   "description": "UPI/CHAI POINT 24/406753139",
+   "debit": 1359.0,
+   "credit": 0.0,
+   "balance": 161827.42
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/METRO CARD TOPUP/231152628",
+   "debit": 1376.0,
+   "credit": 0.0,
+   "balance": 160451.42
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 714574173",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 245451.42
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI/KAPDA BAZAAR/725631856",
+   "debit": 1040.0,
+   "credit": 0.0,
+   "balance": 244411.42
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/S BANERJEE/HOUSE RENT/921635620",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 228911.42
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/BIRYANI HUB/715350773",
+   "debit": 58.0,
+   "credit": 0.0,
+   "balance": 228853.42
+  },
+  {
+   "date": "2026-11-10",
+   "description": "CARD/CLOUDDABBA/750528509",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 228723.42
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH D-DHAN MUTUAL FUND SIP-645860680",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 223723.42
+  },
+  {
+   "date": "2026-11-14",
+   "description": "UPI/CHAI POINT 24/415046862",
+   "debit": 804.0,
+   "credit": 0.0,
+   "balance": 222919.42
+  },
+  {
+   "date": "2026-11-17",
+   "description": "ACH D-FITGHAR GYM-338293563",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 221420.42
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI/KAPDA BAZAAR/852562794",
+   "debit": 1424.0,
+   "credit": 0.0,
+   "balance": 219996.42
+  },
+  {
+   "date": "2026-11-20",
+   "description": "ACH D-STREAMKARO MEDIA-966136364",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 219497.42
+  },
+  {
+   "date": "2026-11-25",
+   "description": "UPI/REFUND/KAPDA BAZAAR/366917158",
+   "debit": 0.0,
+   "credit": 762.0,
+   "balance": 220259.42
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "CloudDabba",
+   "payments": [
+    {
+     "date": "2026-09-11",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-10-12",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-11-10",
+     "amount": 130.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-18",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-17",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-18",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-11-20",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "Low balance charge",
+   "date": "2026-10-11",
+   "amount": 177.0
+  },
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-10-18",
+   "amount": 295.0
+  }
+ ]
+}

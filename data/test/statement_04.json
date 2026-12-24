@@ -1,0 +1,258 @@
+{
+ "holder": "Rohan Pillai",
+ "account": "XXXXXX7387",
+ "opening_balance": 53227.72,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 539782556",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 115727.72
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/S BANERJEE/HOUSE RENT/600738094",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 97727.72
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/SABZI MANDI/238930621",
+   "debit": 1018.0,
+   "credit": 0.0,
+   "balance": 96709.72
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/KAPDA BAZAAR/766817080",
+   "debit": 2319.0,
+   "credit": 0.0,
+   "balance": 94390.72
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/AUTOPAY/GAANABOX/793102643",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 94271.72
+  },
+  {
+   "date": "2026-09-09",
+   "description": "CARD/PADHOAPP LEARNING/966197639",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 93922.72
+  },
+  {
+   "date": "2026-09-19",
+   "description": "UPI/CHAI POINT 24/973059829",
+   "debit": 1275.0,
+   "credit": 0.0,
+   "balance": 92647.72
+  },
+  {
+   "date": "2026-09-19",
+   "description": "UPI/KIRANA KING/783605284",
+   "debit": 321.0,
+   "credit": 0.0,
+   "balance": 92326.72
+  },
+  {
+   "date": "2026-09-20",
+   "description": "UPI/KAPDA BAZAAR/190715143",
+   "debit": 274.0,
+   "credit": 0.0,
+   "balance": 92052.72
+  },
+  {
+   "date": "2026-09-24",
+   "description": "UPI/KAPDA BAZAAR/964949646",
+   "debit": 2262.0,
+   "credit": 0.0,
+   "balance": 89790.72
+  },
+  {
+   "date": "2026-09-28",
+   "description": "UPI/KIRANA KING/142805369",
+   "debit": 2223.0,
+   "credit": 0.0,
+   "balance": 87567.72
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 578247302",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 150067.72
+  },
+  {
+   "date": "2026-10-01",
+   "description": "UPI/METRO CARD TOPUP/937214264",
+   "debit": 2004.0,
+   "credit": 0.0,
+   "balance": 148063.72
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/KIRANA KING/596247741",
+   "debit": 676.0,
+   "credit": 0.0,
+   "balance": 147387.72
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/S BANERJEE/HOUSE RENT/377395128",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 129387.72
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/CHAI POINT 24/306940205",
+   "debit": 2388.0,
+   "credit": 0.0,
+   "balance": 126999.72
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/AUTOPAY/GAANABOX/318041608",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 126880.72
+  },
+  {
+   "date": "2026-10-09",
+   "description": "CARD/PADHOAPP LEARNING/278986042",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 126531.72
+  },
+  {
+   "date": "2026-10-18",
+   "description": "UPI/PETROL PUMP 7/467079799",
+   "debit": 315.0,
+   "credit": 0.0,
+   "balance": 126216.72
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI/METRO CARD TOPUP/973421726",
+   "debit": 407.0,
+   "credit": 0.0,
+   "balance": 125809.72
+  },
+  {
+   "date": "2026-10-21",
+   "description": "UPI/KIRANA KING/335638102",
+   "debit": 628.0,
+   "credit": 0.0,
+   "balance": 125181.72
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 292963515",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 187681.72
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI/S BANERJEE/HOUSE RENT/207673223",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 169681.72
+  },
+  {
+   "date": "2026-11-07",
+   "description": "UPI/AUTOPAY/GAANABOX/375860201",
+   "debit": 169.0,
+   "credit": 0.0,
+   "balance": 169512.72
+  },
+  {
+   "date": "2026-11-09",
+   "description": "CARD/PADHOAPP LEARNING/257925716",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 169163.72
+  },
+  {
+   "date": "2026-11-14",
+   "description": "UPI/KAPDA BAZAAR/674005891",
+   "debit": 790.0,
+   "credit": 0.0,
+   "balance": 168373.72
+  },
+  {
+   "date": "2026-11-14",
+   "description": "UPI/DAWAI SHOP/127788310",
+   "debit": 122.0,
+   "credit": 0.0,
+   "balance": 168251.72
+  },
+  {
+   "date": "2026-11-24",
+   "description": "UPI/SABZI MANDI/721772469",
+   "debit": 134.0,
+   "credit": 0.0,
+   "balance": 168117.72
+  },
+  {
+   "date": "2026-11-26",
+   "description": "UPI/CHAI POINT 24/989130796",
+   "debit": 688.0,
+   "credit": 0.0,
+   "balance": 167429.72
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/KAPDA BAZAAR/657449607",
+   "debit": 2159.0,
+   "credit": 0.0,
+   "balance": 165270.72
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "GaanaBox",
+   "payments": [
+    {
+     "date": "2026-09-06",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-05",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-11-07",
+     "amount": 169.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "PadhoApp",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-10-09",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-11-09",
+     "amount": 349.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  }
+ ],
+ "fees": []
+}

@@ -1,0 +1,326 @@
+{
+ "holder": "Imran Shaikh",
+ "account": "XXXXXX6403",
+ "opening_balance": 48749.93,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 969699758",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 111249.93
+  },
+  {
+   "date": "2026-09-01",
+   "description": "UPI/DAWAI SHOP/639980337",
+   "debit": 2236.0,
+   "credit": 0.0,
+   "balance": 109013.93
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/P REDDY/HOUSE RENT/984189386",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 97013.93
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/KIRANA KING/644779723",
+   "debit": 1135.0,
+   "credit": 0.0,
+   "balance": 95878.93
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI/PETROL PUMP 7/711779886",
+   "debit": 327.0,
+   "credit": 0.0,
+   "balance": 95551.93
+  },
+  {
+   "date": "2026-09-15",
+   "description": "UPI/CHAI POINT 24/257009530",
+   "debit": 2340.0,
+   "credit": 0.0,
+   "balance": 93211.93
+  },
+  {
+   "date": "2026-09-15",
+   "description": "UPI/KIRANA KING/292234267",
+   "debit": 2398.0,
+   "credit": 0.0,
+   "balance": 90813.93
+  },
+  {
+   "date": "2026-09-17",
+   "description": "NACH/FITGHAR GYM/496838485",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 89314.93
+  },
+  {
+   "date": "2026-09-17",
+   "description": "UPI/KIRANA KING/207409898",
+   "debit": 1245.0,
+   "credit": 0.0,
+   "balance": 88069.93
+  },
+  {
+   "date": "2026-09-20",
+   "description": "UPI/KAPDA BAZAAR/140071863",
+   "debit": 77.0,
+   "credit": 0.0,
+   "balance": 87992.93
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI/AUTOPAY/STREAMKARO/858016710",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 87493.93
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/PETROL PUMP 7/654924829",
+   "debit": 1467.0,
+   "credit": 0.0,
+   "balance": 86026.93
+  },
+  {
+   "date": "2026-09-23",
+   "description": "UPI/AUTOPAY/KHABARPLUS/656911328",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 85827.93
+  },
+  {
+   "date": "2026-09-28",
+   "description": "UPI/KIRANA KING/151281400",
+   "debit": 1257.0,
+   "credit": 0.0,
+   "balance": 84570.93
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 459222455",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 147070.93
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/METRO CARD TOPUP/566426845",
+   "debit": 356.0,
+   "credit": 0.0,
+   "balance": 146714.93
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/KAPDA BAZAAR/651050453",
+   "debit": 305.0,
+   "credit": 0.0,
+   "balance": 146409.93
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/SABZI MANDI/980401453",
+   "debit": 1398.0,
+   "credit": 0.0,
+   "balance": 145011.93
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/SABZI MANDI/191528003",
+   "debit": 739.0,
+   "credit": 0.0,
+   "balance": 144272.93
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/P REDDY/HOUSE RENT/835591508",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 132272.93
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/DAWAI SHOP/382870331",
+   "debit": 2103.0,
+   "credit": 0.0,
+   "balance": 130169.93
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/METRO CARD TOPUP/614835667",
+   "debit": 1425.0,
+   "credit": 0.0,
+   "balance": 128744.93
+  },
+  {
+   "date": "2026-10-11",
+   "description": "UPI/CHAI POINT 24/334496895",
+   "debit": 985.0,
+   "credit": 0.0,
+   "balance": 127759.93
+  },
+  {
+   "date": "2026-10-12",
+   "description": "UPI/DAWAI SHOP/858427178",
+   "debit": 172.0,
+   "credit": 0.0,
+   "balance": 127587.93
+  },
+  {
+   "date": "2026-10-18",
+   "description": "NACH/FITGHAR GYM/905193824",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 126088.93
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI/AUTOPAY/STREAMKARO/992546234",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 125589.93
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI/KAPDA BAZAAR/869579850",
+   "debit": 1723.0,
+   "credit": 0.0,
+   "balance": 123866.93
+  },
+  {
+   "date": "2026-10-21",
+   "description": "UPI/PETROL PUMP 7/676614721",
+   "debit": 1713.0,
+   "credit": 0.0,
+   "balance": 122153.93
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/AUTOPAY/KHABARPLUS/824494179",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 121954.93
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/PETROL PUMP 7/477965487",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 120455.93
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 206451059",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 182955.93
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI/P REDDY/HOUSE RENT/243096334",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 170955.93
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/BIRYANI HUB/461646899",
+   "debit": 1449.0,
+   "credit": 0.0,
+   "balance": 169506.93
+  },
+  {
+   "date": "2026-11-15",
+   "description": "UPI/KAPDA BAZAAR/383738088",
+   "debit": 1407.0,
+   "credit": 0.0,
+   "balance": 168099.93
+  },
+  {
+   "date": "2026-11-18",
+   "description": "NACH/FITGHAR GYM/567393969",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 166600.93
+  },
+  {
+   "date": "2026-11-20",
+   "description": "UPI/AUTOPAY/STREAMKARO/955166538",
+   "debit": 549.0,
+   "credit": 0.0,
+   "balance": 166051.93
+  },
+  {
+   "date": "2026-11-25",
+   "description": "UPI/AUTOPAY/KHABARPLUS/415858751",
+   "debit": 219.0,
+   "credit": 0.0,
+   "balance": 165832.93
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-17",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-18",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Plus",
+   "payments": [
+    {
+     "date": "2026-09-23",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-25",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-25",
+     "amount": 219.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-21",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-20",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-11-20",
+     "amount": 549.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": []
+}

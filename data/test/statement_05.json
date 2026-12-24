@@ -1,0 +1,368 @@
+{
+ "holder": "Imran Shaikh",
+ "account": "XXXXXX3888",
+ "opening_balance": 33481.47,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 653517555",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 118481.47
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/KAPDA BAZAAR/955450409",
+   "debit": 704.0,
+   "credit": 0.0,
+   "balance": 117777.47
+  },
+  {
+   "date": "2026-09-05",
+   "description": "MIN BAL CHARGES 777016285",
+   "debit": 177.0,
+   "credit": 0.0,
+   "balance": 117600.47
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/P REDDY/HOUSE RENT/733564541",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 99600.47
+  },
+  {
+   "date": "2026-09-07",
+   "description": "UPI/BIRYANI HUB/790868400",
+   "debit": 1608.0,
+   "credit": 0.0,
+   "balance": 97992.47
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI/METRO CARD TOPUP/352657166",
+   "debit": 512.0,
+   "credit": 0.0,
+   "balance": 97480.47
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/AUTOPAY/STREAMKARO/991378576",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 96981.47
+  },
+  {
+   "date": "2026-09-18",
+   "description": "SI-KHABAR PLUS NEWS 906625066",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 96782.47
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/SABZI MANDI/180336630",
+   "debit": 333.0,
+   "credit": 0.0,
+   "balance": 96449.47
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/SABZI MANDI/703972386",
+   "debit": 380.0,
+   "credit": 0.0,
+   "balance": 96069.47
+  },
+  {
+   "date": "2026-09-23",
+   "description": "ACH D-FITGHAR GYM-299278404",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 94570.47
+  },
+  {
+   "date": "2026-09-25",
+   "description": "ACH D-TEZNET BROADBAND-433753165",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 93771.47
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 409897125",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 178771.47
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/P REDDY/HOUSE RENT/709266303",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 160771.47
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/DAWAI SHOP/170625633",
+   "debit": 899.0,
+   "credit": 0.0,
+   "balance": 159872.47
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/METRO CARD TOPUP/763056325",
+   "debit": 1126.0,
+   "credit": 0.0,
+   "balance": 158746.47
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/AUTOPAY/STREAMKARO/633402496",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 158247.47
+  },
+  {
+   "date": "2026-10-18",
+   "description": "SI-KHABAR PLUS NEWS 207365335",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 158048.47
+  },
+  {
+   "date": "2026-10-19",
+   "description": "UPI/DAWAI SHOP/387443575",
+   "debit": 1010.0,
+   "credit": 0.0,
+   "balance": 157038.47
+  },
+  {
+   "date": "2026-10-21",
+   "description": "UPI/CHAI POINT 24/349162750",
+   "debit": 1021.0,
+   "credit": 0.0,
+   "balance": 156017.47
+  },
+  {
+   "date": "2026-10-23",
+   "description": "ACH D-FITGHAR GYM-521390932",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 154518.47
+  },
+  {
+   "date": "2026-10-24",
+   "description": "UPI/CHAI POINT 24/832537464",
+   "debit": 1303.0,
+   "credit": 0.0,
+   "balance": 153215.47
+  },
+  {
+   "date": "2026-10-25",
+   "description": "ACH D-TEZNET BROADBAND-369333815",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 152416.47
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/PETROL PUMP 7/584484406",
+   "debit": 2089.0,
+   "credit": 0.0,
+   "balance": 150327.47
+  },
+  {
+   "date": "2026-10-28",
+   "description": "UPI/BIRYANI HUB/724889604",
+   "debit": 79.0,
+   "credit": 0.0,
+   "balance": 150248.47
+  },
+  {
+   "date": "2026-10-28",
+   "description": "UPI/BIRYANI HUB/193507486",
+   "debit": 1026.0,
+   "credit": 0.0,
+   "balance": 149222.47
+  },
+  {
+   "date": "2026-10-28",
+   "description": "UPI/CHAI POINT 24/623261807",
+   "debit": 2182.0,
+   "credit": 0.0,
+   "balance": 147040.47
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 549841021",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 232040.47
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/P REDDY/HOUSE RENT/412113107",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 214040.47
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/CHAI POINT 24/692872136",
+   "debit": 1990.0,
+   "credit": 0.0,
+   "balance": 212050.47
+  },
+  {
+   "date": "2026-11-05",
+   "description": "UPI/METRO CARD TOPUP/720320709",
+   "debit": 221.0,
+   "credit": 0.0,
+   "balance": 211829.47
+  },
+  {
+   "date": "2026-11-07",
+   "description": "UPI/METRO CARD TOPUP/161442812",
+   "debit": 780.0,
+   "credit": 0.0,
+   "balance": 211049.47
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI/PETROL PUMP 7/424913810",
+   "debit": 359.0,
+   "credit": 0.0,
+   "balance": 210690.47
+  },
+  {
+   "date": "2026-11-15",
+   "description": "UPI/KAPDA BAZAAR/605201079",
+   "debit": 1973.0,
+   "credit": 0.0,
+   "balance": 208717.47
+  },
+  {
+   "date": "2026-11-16",
+   "description": "UPI/SABZI MANDI/745052105",
+   "debit": 698.0,
+   "credit": 0.0,
+   "balance": 208019.47
+  },
+  {
+   "date": "2026-11-20",
+   "description": "SI-KHABAR PLUS NEWS 525211440",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 207820.47
+  },
+  {
+   "date": "2026-11-23",
+   "description": "ACH D-TEZNET BROADBAND-451453159",
+   "debit": 819.0,
+   "credit": 0.0,
+   "balance": 207001.47
+  },
+  {
+   "date": "2026-11-23",
+   "description": "ACH D-FITGHAR GYM-641933982",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 205502.47
+  },
+  {
+   "date": "2026-11-24",
+   "description": "UPI/KAPDA BAZAAR/445188078",
+   "debit": 983.0,
+   "credit": 0.0,
+   "balance": 204519.47
+  },
+  {
+   "date": "2026-11-25",
+   "description": "UPI/BIRYANI HUB/474018178",
+   "debit": 1503.0,
+   "credit": 0.0,
+   "balance": 203016.47
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-23",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-23",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-23",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Plus",
+   "payments": [
+    {
+     "date": "2026-09-18",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-20",
+     "amount": 199.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-14",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-14",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-09-25",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-10-25",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-11-23",
+     "amount": 819.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "Low balance charge",
+   "date": "2026-09-05",
+   "amount": 177.0
+  }
+ ]
+}

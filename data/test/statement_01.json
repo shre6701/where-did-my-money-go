@@ -1,0 +1,347 @@
+{
+ "holder": "Meena Joshi",
+ "account": "XXXXXX9407",
+ "opening_balance": 48115.24,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 387031117",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 133115.24
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/AUTOPAY/KHABARPLUS/843483256",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 132916.24
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI/CHAI POINT 24/256609404",
+   "debit": 1422.0,
+   "credit": 0.0,
+   "balance": 131494.24
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/P REDDY/HOUSE RENT/939995917",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 115994.24
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/KIRANA KING/137132447",
+   "debit": 1788.0,
+   "credit": 0.0,
+   "balance": 114206.24
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/CHAI POINT 24/919916932",
+   "debit": 637.0,
+   "credit": 0.0,
+   "balance": 113569.24
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/BIRYANI HUB/197312172",
+   "debit": 1167.0,
+   "credit": 0.0,
+   "balance": 112402.24
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/KAPDA BAZAAR/319513736",
+   "debit": 1760.0,
+   "credit": 0.0,
+   "balance": 110642.24
+  },
+  {
+   "date": "2026-09-12",
+   "description": "ACH D-FITGHAR GYM-493542461",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 109143.24
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI/SABZI MANDI/498255603",
+   "debit": 1492.0,
+   "credit": 0.0,
+   "balance": 107651.24
+  },
+  {
+   "date": "2026-09-17",
+   "description": "UPI/BIRYANI HUB/362366191",
+   "debit": 411.0,
+   "credit": 0.0,
+   "balance": 107240.24
+  },
+  {
+   "date": "2026-09-19",
+   "description": "UPI/BIRYANI HUB/673581540",
+   "debit": 1831.0,
+   "credit": 0.0,
+   "balance": 105409.24
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/KAPDA BAZAAR/950654961",
+   "debit": 594.0,
+   "credit": 0.0,
+   "balance": 104815.24
+  },
+  {
+   "date": "2026-09-23",
+   "description": "CARD/CLOUDDABBA/602206035",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 104685.24
+  },
+  {
+   "date": "2026-09-23",
+   "description": "UPI/SABZI MANDI/190260177",
+   "debit": 290.0,
+   "credit": 0.0,
+   "balance": 104395.24
+  },
+  {
+   "date": "2026-09-26",
+   "description": "UPI/BIRYANI HUB/356112176",
+   "debit": 1139.0,
+   "credit": 0.0,
+   "balance": 103256.24
+  },
+  {
+   "date": "2026-09-28",
+   "description": "UPI/KAPDA BAZAAR/332679900",
+   "debit": 2211.0,
+   "credit": 0.0,
+   "balance": 101045.24
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 507247014",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 186045.24
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/AUTOPAY/KHABARPLUS/453301313",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 185846.24
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/P REDDY/HOUSE RENT/554157395",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 170346.24
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/CHAI POINT 24/261045968",
+   "debit": 1297.0,
+   "credit": 0.0,
+   "balance": 169049.24
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/KAPDA BAZAAR/648076766",
+   "debit": 1295.0,
+   "credit": 0.0,
+   "balance": 167754.24
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D-FITGHAR GYM-606464972",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 166255.24
+  },
+  {
+   "date": "2026-10-11",
+   "description": "UPI/SABZI MANDI/243614670",
+   "debit": 1200.0,
+   "credit": 0.0,
+   "balance": 165055.24
+  },
+  {
+   "date": "2026-10-13",
+   "description": "UPI/CHAI POINT 24/163971908",
+   "debit": 2266.0,
+   "credit": 0.0,
+   "balance": 162789.24
+  },
+  {
+   "date": "2026-10-21",
+   "description": "UPI/KIRANA KING/113004303",
+   "debit": 77.0,
+   "credit": 0.0,
+   "balance": 162712.24
+  },
+  {
+   "date": "2026-10-22",
+   "description": "UPI/BIRYANI HUB/800497028",
+   "debit": 2350.0,
+   "credit": 0.0,
+   "balance": 160362.24
+  },
+  {
+   "date": "2026-10-22",
+   "description": "UPI/METRO CARD TOPUP/693067427",
+   "debit": 2212.0,
+   "credit": 0.0,
+   "balance": 158150.24
+  },
+  {
+   "date": "2026-10-22",
+   "description": "UPI/BIRYANI HUB/532977013",
+   "debit": 1661.0,
+   "credit": 0.0,
+   "balance": 156489.24
+  },
+  {
+   "date": "2026-10-23",
+   "description": "CARD/CLOUDDABBA/327362417",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 156359.24
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 182505000",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 241359.24
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI/METRO CARD TOPUP/654430350",
+   "debit": 291.0,
+   "credit": 0.0,
+   "balance": 241068.24
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/AUTOPAY/KHABARPLUS/175543625",
+   "debit": 249.0,
+   "credit": 0.0,
+   "balance": 240819.24
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/P REDDY/HOUSE RENT/899367514",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 225319.24
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/METRO CARD TOPUP/892654078",
+   "debit": 2261.0,
+   "credit": 0.0,
+   "balance": 223058.24
+  },
+  {
+   "date": "2026-11-11",
+   "description": "ACH D-FITGHAR GYM-356431368",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 221559.24
+  },
+  {
+   "date": "2026-11-13",
+   "description": "UPI/KAPDA BAZAAR/804310280",
+   "debit": 2352.0,
+   "credit": 0.0,
+   "balance": 219207.24
+  },
+  {
+   "date": "2026-11-22",
+   "description": "CARD/CLOUDDABBA/800377959",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 219077.24
+  },
+  {
+   "date": "2026-11-23",
+   "description": "UPI/BIRYANI HUB/597158617",
+   "debit": 255.0,
+   "credit": 0.0,
+   "balance": 218822.24
+  },
+  {
+   "date": "2026-11-26",
+   "description": "UPI/REFUND/METRO CARD TOPUP/826603146",
+   "debit": 0.0,
+   "credit": 787.0,
+   "balance": 219609.24
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "CloudDabba",
+   "payments": [
+    {
+     "date": "2026-09-23",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-10-23",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-11-22",
+     "amount": 130.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-12",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-10",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-11",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Plus",
+   "payments": [
+    {
+     "date": "2026-09-04",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-03",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-04",
+     "amount": 249.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": []
+}

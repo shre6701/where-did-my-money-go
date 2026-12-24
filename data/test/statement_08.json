@@ -1,0 +1,325 @@
+{
+ "holder": "Kavya Nair",
+ "account": "XXXXXX2941",
+ "opening_balance": 45170.16,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 626062762",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 93170.16
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/P REDDY/HOUSE RENT/124979745",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 81170.16
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/CHAI POINT 24/980998716",
+   "debit": 292.0,
+   "credit": 0.0,
+   "balance": 80878.16
+  },
+  {
+   "date": "2026-09-07",
+   "description": "UPI/KIRANA KING/533819727",
+   "debit": 992.0,
+   "credit": 0.0,
+   "balance": 79886.16
+  },
+  {
+   "date": "2026-09-09",
+   "description": "UPI/AUTOPAY/STREAMKARO/209689414",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 79387.16
+  },
+  {
+   "date": "2026-09-09",
+   "description": "SI-CLOUDDABBA STORAGE 136358427",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 79257.16
+  },
+  {
+   "date": "2026-09-11",
+   "description": "UPI/AUTOPAY/TEZNET/330670235",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 78458.16
+  },
+  {
+   "date": "2026-09-13",
+   "description": "UPI/SABZI MANDI/579091545",
+   "debit": 1666.0,
+   "credit": 0.0,
+   "balance": 76792.16
+  },
+  {
+   "date": "2026-09-13",
+   "description": "UPI/KAPDA BAZAAR/299201711",
+   "debit": 774.0,
+   "credit": 0.0,
+   "balance": 76018.16
+  },
+  {
+   "date": "2026-09-18",
+   "description": "SMS ALERT CHG 532809364",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 76000.46
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/PETROL PUMP 7/749074375",
+   "debit": 480.0,
+   "credit": 0.0,
+   "balance": 75520.46
+  },
+  {
+   "date": "2026-09-24",
+   "description": "UPI/KIRANA KING/708090452",
+   "debit": 578.0,
+   "credit": 0.0,
+   "balance": 74942.46
+  },
+  {
+   "date": "2026-09-26",
+   "description": "UPI/BIRYANI HUB/180715928",
+   "debit": 1226.0,
+   "credit": 0.0,
+   "balance": 73716.46
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 173832604",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 121716.46
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/DAWAI SHOP/637636589",
+   "debit": 1607.0,
+   "credit": 0.0,
+   "balance": 120109.46
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/P REDDY/HOUSE RENT/924992216",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 108109.46
+  },
+  {
+   "date": "2026-10-07",
+   "description": "UPI/CHAI POINT 24/670363319",
+   "debit": 637.0,
+   "credit": 0.0,
+   "balance": 107472.46
+  },
+  {
+   "date": "2026-10-08",
+   "description": "UPI/KAPDA BAZAAR/887348494",
+   "debit": 63.0,
+   "credit": 0.0,
+   "balance": 107409.46
+  },
+  {
+   "date": "2026-10-09",
+   "description": "SI-CLOUDDABBA STORAGE 967125901",
+   "debit": 130.0,
+   "credit": 0.0,
+   "balance": 107279.46
+  },
+  {
+   "date": "2026-10-09",
+   "description": "UPI/SABZI MANDI/177167405",
+   "debit": 1328.0,
+   "credit": 0.0,
+   "balance": 105951.46
+  },
+  {
+   "date": "2026-10-10",
+   "description": "UPI/AUTOPAY/TEZNET/316907365",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 105152.46
+  },
+  {
+   "date": "2026-10-10",
+   "description": "UPI/AUTOPAY/STREAMKARO/446602630",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 104653.46
+  },
+  {
+   "date": "2026-10-21",
+   "description": "UPI/BIRYANI HUB/208642585",
+   "debit": 682.0,
+   "credit": 0.0,
+   "balance": 103971.46
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/KAPDA BAZAAR/558915634",
+   "debit": 1793.0,
+   "credit": 0.0,
+   "balance": 102178.46
+  },
+  {
+   "date": "2026-10-26",
+   "description": "UPI/KIRANA KING/344634715",
+   "debit": 1506.0,
+   "credit": 0.0,
+   "balance": 100672.46
+  },
+  {
+   "date": "2026-10-26",
+   "description": "UPI/DAWAI SHOP/885440267",
+   "debit": 2234.0,
+   "credit": 0.0,
+   "balance": 98438.46
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 705414371",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 146438.46
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI/P REDDY/HOUSE RENT/535928515",
+   "debit": 12000.0,
+   "credit": 0.0,
+   "balance": 134438.46
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/SABZI MANDI/347197562",
+   "debit": 1996.0,
+   "credit": 0.0,
+   "balance": 132442.46
+  },
+  {
+   "date": "2026-11-07",
+   "description": "UPI/KIRANA KING/777072733",
+   "debit": 2124.0,
+   "credit": 0.0,
+   "balance": 130318.46
+  },
+  {
+   "date": "2026-11-10",
+   "description": "UPI/AUTOPAY/STREAMKARO/519334219",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 129819.46
+  },
+  {
+   "date": "2026-11-10",
+   "description": "SI-CLOUDDABBA STORAGE 456270085",
+   "debit": 230.0,
+   "credit": 0.0,
+   "balance": 129589.46
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI/AUTOPAY/TEZNET/441182847",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 128790.46
+  },
+  {
+   "date": "2026-11-13",
+   "description": "UPI/CHAI POINT 24/584186336",
+   "debit": 309.0,
+   "credit": 0.0,
+   "balance": 128481.46
+  },
+  {
+   "date": "2026-11-16",
+   "description": "UPI/CHAI POINT 24/191216025",
+   "debit": 2036.0,
+   "credit": 0.0,
+   "balance": 126445.46
+  },
+  {
+   "date": "2026-11-20",
+   "description": "UPI/PETROL PUMP 7/122789058",
+   "debit": 1958.0,
+   "credit": 0.0,
+   "balance": 124487.46
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "CloudDabba",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-10-09",
+     "amount": 130.0
+    },
+    {
+     "date": "2026-11-10",
+     "amount": 230.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-10",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-11-10",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-09-11",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-10-10",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-11-12",
+     "amount": 799.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "SMS charge",
+   "date": "2026-09-18",
+   "amount": 17.7
+  }
+ ]
+}

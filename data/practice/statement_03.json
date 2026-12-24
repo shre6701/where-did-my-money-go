@@ -1,0 +1,319 @@
+{
+ "holder": "Meena Joshi",
+ "account": "XXXXXX6776",
+ "opening_balance": 34633.13,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 516191547",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 97133.13
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/CHAI POINT 24/743990412",
+   "debit": 2213.0,
+   "credit": 0.0,
+   "balance": 94920.13
+  },
+  {
+   "date": "2026-09-06",
+   "description": "SI-GAANABOX MUSIC 271154377",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 94801.13
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/R KULKARNI/HOUSE RENT/524088724",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 79301.13
+  },
+  {
+   "date": "2026-09-07",
+   "description": "UPI/PETROL PUMP 7/413116430",
+   "debit": 1098.0,
+   "credit": 0.0,
+   "balance": 78203.13
+  },
+  {
+   "date": "2026-09-09",
+   "description": "CARD/PADHOAPP LEARNING/526420000",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 77854.13
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/KIRANA KING/121609436",
+   "debit": 1223.0,
+   "credit": 0.0,
+   "balance": 76631.13
+  },
+  {
+   "date": "2026-09-15",
+   "description": "SI-KHABAR PLUS NEWS 114139017",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 76432.13
+  },
+  {
+   "date": "2026-09-16",
+   "description": "UPI/KAPDA BAZAAR/195045582",
+   "debit": 1429.0,
+   "credit": 0.0,
+   "balance": 75003.13
+  },
+  {
+   "date": "2026-09-23",
+   "description": "UPI/SABZI MANDI/464872317",
+   "debit": 1305.0,
+   "credit": 0.0,
+   "balance": 73698.13
+  },
+  {
+   "date": "2026-09-26",
+   "description": "UPI/PETROL PUMP 7/722732905",
+   "debit": 1309.0,
+   "credit": 0.0,
+   "balance": 72389.13
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 881819308",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 134889.13
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI/PETROL PUMP 7/504533539",
+   "debit": 1905.0,
+   "credit": 0.0,
+   "balance": 132984.13
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/R KULKARNI/HOUSE RENT/244041511",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 117484.13
+  },
+  {
+   "date": "2026-10-07",
+   "description": "UPI/DAWAI SHOP/821598776",
+   "debit": 1806.0,
+   "credit": 0.0,
+   "balance": 115678.13
+  },
+  {
+   "date": "2026-10-08",
+   "description": "SI-GAANABOX MUSIC 145944372",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 115559.13
+  },
+  {
+   "date": "2026-10-10",
+   "description": "CARD/PADHOAPP LEARNING/261723153",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 115210.13
+  },
+  {
+   "date": "2026-10-14",
+   "description": "SI-KHABAR PLUS NEWS 378479249",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 115011.13
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/METRO CARD TOPUP/423289559",
+   "debit": 1811.0,
+   "credit": 0.0,
+   "balance": 113200.13
+  },
+  {
+   "date": "2026-10-17",
+   "description": "UPI/DAWAI SHOP/688872729",
+   "debit": 1408.0,
+   "credit": 0.0,
+   "balance": 111792.13
+  },
+  {
+   "date": "2026-10-19",
+   "description": "UPI/BIRYANI HUB/673488822",
+   "debit": 1689.0,
+   "credit": 0.0,
+   "balance": 110103.13
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI/KIRANA KING/850133079",
+   "debit": 1356.0,
+   "credit": 0.0,
+   "balance": 108747.13
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI/PETROL PUMP 7/227686402",
+   "debit": 201.0,
+   "credit": 0.0,
+   "balance": 108546.13
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 492473744",
+   "debit": 0.0,
+   "credit": 62500.0,
+   "balance": 171046.13
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI/R KULKARNI/HOUSE RENT/138532983",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 155546.13
+  },
+  {
+   "date": "2026-11-07",
+   "description": "SI-GAANABOX MUSIC 937600758",
+   "debit": 219.0,
+   "credit": 0.0,
+   "balance": 155327.13
+  },
+  {
+   "date": "2026-11-08",
+   "description": "CARD/PADHOAPP LEARNING/781676447",
+   "debit": 449.0,
+   "credit": 0.0,
+   "balance": 154878.13
+  },
+  {
+   "date": "2026-11-08",
+   "description": "UPI/BIRYANI HUB/832272740",
+   "debit": 137.0,
+   "credit": 0.0,
+   "balance": 154741.13
+  },
+  {
+   "date": "2026-11-09",
+   "description": "UPI/METRO CARD TOPUP/138668495",
+   "debit": 1288.0,
+   "credit": 0.0,
+   "balance": 153453.13
+  },
+  {
+   "date": "2026-11-13",
+   "description": "UPI/CHAI POINT 24/765855362",
+   "debit": 2096.0,
+   "credit": 0.0,
+   "balance": 151357.13
+  },
+  {
+   "date": "2026-11-15",
+   "description": "SI-KHABAR PLUS NEWS 351610956",
+   "debit": 219.0,
+   "credit": 0.0,
+   "balance": 151138.13
+  },
+  {
+   "date": "2026-11-16",
+   "description": "UPI/REFUND/SABZI MANDI/780250716",
+   "debit": 0.0,
+   "credit": 742.0,
+   "balance": 151880.13
+  },
+  {
+   "date": "2026-11-19",
+   "description": "UPI/CHAI POINT 24/866455187",
+   "debit": 884.0,
+   "credit": 0.0,
+   "balance": 150996.13
+  },
+  {
+   "date": "2026-11-20",
+   "description": "UPI/SABZI MANDI/505664778",
+   "debit": 1375.0,
+   "credit": 0.0,
+   "balance": 149621.13
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/DAWAI SHOP/405970747",
+   "debit": 529.0,
+   "credit": 0.0,
+   "balance": 149092.13
+  },
+  {
+   "date": "2026-11-28",
+   "description": "UPI/DAWAI SHOP/552204770",
+   "debit": 2097.0,
+   "credit": 0.0,
+   "balance": 146995.13
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "GaanaBox",
+   "payments": [
+    {
+     "date": "2026-09-06",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-08",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-11-07",
+     "amount": 219.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Plus",
+   "payments": [
+    {
+     "date": "2026-09-15",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-14",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-15",
+     "amount": 219.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "PadhoApp",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-10-10",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-11-08",
+     "amount": 449.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": []
+}

@@ -1,0 +1,399 @@
+{
+ "holder": "Asha Verma",
+ "account": "XXXXXX5367",
+ "opening_balance": 32989.33,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 851478564",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 80989.33
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI/SABZI MANDI/162716534",
+   "debit": 579.0,
+   "credit": 0.0,
+   "balance": 80410.33
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI/P REDDY/HOUSE RENT/463382391",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 64910.33
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI/AUTOPAY/TEZNET/632812830",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 64111.33
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI/SABZI MANDI/272940804",
+   "debit": 1320.0,
+   "credit": 0.0,
+   "balance": 62791.33
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI/KAPDA BAZAAR/536748681",
+   "debit": 754.0,
+   "credit": 0.0,
+   "balance": 62037.33
+  },
+  {
+   "date": "2026-09-15",
+   "description": "CARD/PADHOAPP LEARNING/259317499",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 61688.33
+  },
+  {
+   "date": "2026-09-17",
+   "description": "UPI/AUTOPAY/GAANABOX/861154180",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 61569.33
+  },
+  {
+   "date": "2026-09-18",
+   "description": "ACH D-STREAMKARO MEDIA-726577111",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 61070.33
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI/DAWAI SHOP/482344611",
+   "debit": 2201.0,
+   "credit": 0.0,
+   "balance": 58869.33
+  },
+  {
+   "date": "2026-09-22",
+   "description": "SMS ALERT CHG 646018098",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 58851.63
+  },
+  {
+   "date": "2026-09-23",
+   "description": "UPI/KAPDA BAZAAR/724584004",
+   "debit": 469.0,
+   "credit": 0.0,
+   "balance": 58382.63
+  },
+  {
+   "date": "2026-09-27",
+   "description": "UPI/KAPDA BAZAAR/500571347",
+   "debit": 1189.0,
+   "credit": 0.0,
+   "balance": 57193.63
+  },
+  {
+   "date": "2026-09-27",
+   "description": "UPI/BIRYANI HUB/618654617",
+   "debit": 2078.0,
+   "credit": 0.0,
+   "balance": 55115.63
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 897123658",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 103115.63
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/KAPDA BAZAAR/140727941",
+   "debit": 606.0,
+   "credit": 0.0,
+   "balance": 102509.63
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI/METRO CARD TOPUP/379615004",
+   "debit": 2353.0,
+   "credit": 0.0,
+   "balance": 100156.63
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI/P REDDY/HOUSE RENT/122115001",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 84656.63
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/AUTOPAY/TEZNET/695955470",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 83857.63
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/BIRYANI HUB/928922571",
+   "debit": 1827.0,
+   "credit": 0.0,
+   "balance": 82030.63
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/BIRYANI HUB/790913004",
+   "debit": 1746.0,
+   "credit": 0.0,
+   "balance": 80284.63
+  },
+  {
+   "date": "2026-10-08",
+   "description": "UPI/KAPDA BAZAAR/548991410",
+   "debit": 2315.0,
+   "credit": 0.0,
+   "balance": 77969.63
+  },
+  {
+   "date": "2026-10-10",
+   "description": "UPI/DAWAI SHOP/934715709",
+   "debit": 911.0,
+   "credit": 0.0,
+   "balance": 77058.63
+  },
+  {
+   "date": "2026-10-13",
+   "description": "UPI/SABZI MANDI/921048572",
+   "debit": 449.0,
+   "credit": 0.0,
+   "balance": 76609.63
+  },
+  {
+   "date": "2026-10-13",
+   "description": "UPI/SABZI MANDI/407818525",
+   "debit": 407.0,
+   "credit": 0.0,
+   "balance": 76202.63
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/SABZI MANDI/695887278",
+   "debit": 728.0,
+   "credit": 0.0,
+   "balance": 75474.63
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI/KAPDA BAZAAR/127383902",
+   "debit": 1658.0,
+   "credit": 0.0,
+   "balance": 73816.63
+  },
+  {
+   "date": "2026-10-15",
+   "description": "CARD/PADHOAPP LEARNING/695956047",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 73467.63
+  },
+  {
+   "date": "2026-10-17",
+   "description": "UPI/AUTOPAY/GAANABOX/534075182",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 73348.63
+  },
+  {
+   "date": "2026-10-17",
+   "description": "UPI/KAPDA BAZAAR/120111842",
+   "debit": 664.0,
+   "credit": 0.0,
+   "balance": 72684.63
+  },
+  {
+   "date": "2026-10-18",
+   "description": "ACH D-STREAMKARO MEDIA-715129081",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 72185.63
+  },
+  {
+   "date": "2026-10-22",
+   "description": "UPI/PETROL PUMP 7/650548639",
+   "debit": 1209.0,
+   "credit": 0.0,
+   "balance": 70976.63
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 844071703",
+   "debit": 0.0,
+   "credit": 48000.0,
+   "balance": 118976.63
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI/PETROL PUMP 7/631737643",
+   "debit": 1509.0,
+   "credit": 0.0,
+   "balance": 117467.63
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/AUTOPAY/TEZNET/212963101",
+   "debit": 799.0,
+   "credit": 0.0,
+   "balance": 116668.63
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI/P REDDY/HOUSE RENT/437282028",
+   "debit": 15500.0,
+   "credit": 0.0,
+   "balance": 101168.63
+  },
+  {
+   "date": "2026-11-08",
+   "description": "NACH RTN CHG 860348611 INCL GST",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 100873.63
+  },
+  {
+   "date": "2026-11-09",
+   "description": "MIN BAL CHARGES 346138066",
+   "debit": 177.0,
+   "credit": 0.0,
+   "balance": 100696.63
+  },
+  {
+   "date": "2026-11-14",
+   "description": "CARD/PADHOAPP LEARNING/650422661",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 100347.63
+  },
+  {
+   "date": "2026-11-16",
+   "description": "UPI/AUTOPAY/GAANABOX/553687123",
+   "debit": 219.0,
+   "credit": 0.0,
+   "balance": 100128.63
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI/REFUND/BIRYANI HUB/678583157",
+   "debit": 0.0,
+   "credit": 872.0,
+   "balance": 101000.63
+  },
+  {
+   "date": "2026-11-24",
+   "description": "UPI/PETROL PUMP 7/511417419",
+   "debit": 455.0,
+   "credit": 0.0,
+   "balance": 100545.63
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/DAWAI SHOP/897206937",
+   "debit": 179.0,
+   "credit": 0.0,
+   "balance": 100366.63
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "GaanaBox",
+   "payments": [
+    {
+     "date": "2026-09-17",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-17",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-11-16",
+     "amount": 219.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "PadhoApp",
+   "payments": [
+    {
+     "date": "2026-09-15",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-10-15",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-11-14",
+     "amount": 349.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-18",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-09-05",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-10-04",
+     "amount": 799.0
+    },
+    {
+     "date": "2026-11-06",
+     "amount": 799.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "SMS charge",
+   "date": "2026-09-22",
+   "amount": 17.7
+  },
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-11-08",
+   "amount": 295.0
+  },
+  {
+   "name": "Low balance charge",
+   "date": "2026-11-09",
+   "amount": 177.0
+  }
+ ]
+}

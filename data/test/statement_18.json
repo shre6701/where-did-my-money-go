@@ -1,0 +1,325 @@
+{
+ "holder": "Rohan Pillai",
+ "account": "XXXXXX8579",
+ "opening_balance": 25956.93,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 920934896",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 110956.93
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI/CHAI POINT 24/261696438",
+   "debit": 261.0,
+   "credit": 0.0,
+   "balance": 110695.93
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/R KULKARNI/HOUSE RENT/566158049",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 92695.93
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI/DAWAI SHOP/397182423",
+   "debit": 577.0,
+   "credit": 0.0,
+   "balance": 92118.93
+  },
+  {
+   "date": "2026-09-08",
+   "description": "UPI/SABZI MANDI/732337865",
+   "debit": 1197.0,
+   "credit": 0.0,
+   "balance": 90921.93
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI/SABZI MANDI/928233400",
+   "debit": 1993.0,
+   "credit": 0.0,
+   "balance": 88928.93
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI/PETROL PUMP 7/954565619",
+   "debit": 914.0,
+   "credit": 0.0,
+   "balance": 88014.93
+  },
+  {
+   "date": "2026-09-13",
+   "description": "ACH D-FITGHAR GYM-630539949",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 86515.93
+  },
+  {
+   "date": "2026-09-14",
+   "description": "UPI/KIRANA KING/721010018",
+   "debit": 785.0,
+   "credit": 0.0,
+   "balance": 85730.93
+  },
+  {
+   "date": "2026-09-15",
+   "description": "UPI/SABZI MANDI/171076549",
+   "debit": 596.0,
+   "credit": 0.0,
+   "balance": 85134.93
+  },
+  {
+   "date": "2026-09-20",
+   "description": "UPI/AUTOPAY/STREAMKARO/651874194",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 84635.93
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI/AUTOPAY/PADHOAPP/910697704",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 84286.93
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI/CHAI POINT 24/291266933",
+   "debit": 2138.0,
+   "credit": 0.0,
+   "balance": 82148.93
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI/DAWAI SHOP/270989762",
+   "debit": 563.0,
+   "credit": 0.0,
+   "balance": 81585.93
+  },
+  {
+   "date": "2026-09-22",
+   "description": "UPI/KAPDA BAZAAR/771130333",
+   "debit": 857.0,
+   "credit": 0.0,
+   "balance": 80728.93
+  },
+  {
+   "date": "2026-09-24",
+   "description": "UPI/PETROL PUMP 7/251984206",
+   "debit": 2379.0,
+   "credit": 0.0,
+   "balance": 78349.93
+  },
+  {
+   "date": "2026-09-28",
+   "description": "UPI/DAWAI SHOP/653051061",
+   "debit": 754.0,
+   "credit": 0.0,
+   "balance": 77595.93
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 192469757",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 162595.93
+  },
+  {
+   "date": "2026-10-01",
+   "description": "UPI/SABZI MANDI/256610822",
+   "debit": 2230.0,
+   "credit": 0.0,
+   "balance": 160365.93
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI/BIRYANI HUB/668006444",
+   "debit": 2153.0,
+   "credit": 0.0,
+   "balance": 158212.93
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI/R KULKARNI/HOUSE RENT/304306175",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 140212.93
+  },
+  {
+   "date": "2026-10-09",
+   "description": "UPI/KIRANA KING/734298244",
+   "debit": 1034.0,
+   "credit": 0.0,
+   "balance": 139178.93
+  },
+  {
+   "date": "2026-10-13",
+   "description": "ACH D-FITGHAR GYM-753030382",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 137679.93
+  },
+  {
+   "date": "2026-10-16",
+   "description": "UPI/PETROL PUMP 7/888484619",
+   "debit": 2314.0,
+   "credit": 0.0,
+   "balance": 135365.93
+  },
+  {
+   "date": "2026-10-18",
+   "description": "UPI/AUTOPAY/STREAMKARO/324642241",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 134866.93
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI/AUTOPAY/PADHOAPP/769108335",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 134517.93
+  },
+  {
+   "date": "2026-10-23",
+   "description": "UPI/BIRYANI HUB/455377153",
+   "debit": 1384.0,
+   "credit": 0.0,
+   "balance": 133133.93
+  },
+  {
+   "date": "2026-10-24",
+   "description": "UPI/PETROL PUMP 7/757070637",
+   "debit": 1412.0,
+   "credit": 0.0,
+   "balance": 131721.93
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 373958326",
+   "debit": 0.0,
+   "credit": 85000.0,
+   "balance": 216721.93
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI/R KULKARNI/HOUSE RENT/927746447",
+   "debit": 18000.0,
+   "credit": 0.0,
+   "balance": 198721.93
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI/KIRANA KING/138100175",
+   "debit": 1845.0,
+   "credit": 0.0,
+   "balance": 196876.93
+  },
+  {
+   "date": "2026-11-11",
+   "description": "UPI/KAPDA BAZAAR/238761739",
+   "debit": 1715.0,
+   "credit": 0.0,
+   "balance": 195161.93
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ACH D-FITGHAR GYM-711282724",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 193662.93
+  },
+  {
+   "date": "2026-11-13",
+   "description": "UPI/CHAI POINT 24/681188634",
+   "debit": 1512.0,
+   "credit": 0.0,
+   "balance": 192150.93
+  },
+  {
+   "date": "2026-11-15",
+   "description": "UPI/SABZI MANDI/260541893",
+   "debit": 2007.0,
+   "credit": 0.0,
+   "balance": 190143.93
+  },
+  {
+   "date": "2026-11-23",
+   "description": "UPI/PETROL PUMP 7/435863845",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 189844.93
+  },
+  {
+   "date": "2026-11-26",
+   "description": "UPI/PETROL PUMP 7/728236287",
+   "debit": 514.0,
+   "credit": 0.0,
+   "balance": 189330.93
+  },
+  {
+   "date": "2026-11-27",
+   "description": "UPI/CHAI POINT 24/947088345",
+   "debit": 2200.0,
+   "credit": 0.0,
+   "balance": 187130.93
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "FitGhar Gym",
+   "payments": [
+    {
+     "date": "2026-09-13",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-10-13",
+     "amount": 1499.0
+    },
+    {
+     "date": "2026-11-12",
+     "amount": 1499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "PadhoApp",
+   "payments": [
+    {
+     "date": "2026-09-21",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-10-20",
+     "amount": 349.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  },
+  {
+   "name": "StreamKaro",
+   "payments": [
+    {
+     "date": "2026-09-20",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-10-18",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  }
+ ],
+ "fees": []
+}

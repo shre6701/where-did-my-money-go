@@ -96,3 +96,43 @@ def test_reads_the_ways_saaras_can_write_it(case, language, text):
 ])
 def test_mistakes_are_not_counted_as_correct(text, result):
     assert cv.judge(519, 14, 11, text, "en") == result
+
+
+@pytest.fixture
+def folders(tmp_path, monkeypatch):
+    monkeypatch.setattr(cv, "AUDIO", tmp_path / "audio")
+    monkeypatch.setattr(cv, "SAVED", tmp_path / "cache")
+    monkeypatch.delenv("VOICE_MODEL", raising=False)
+    return tmp_path
+
+
+def test_a_clip_that_passes_is_deleted_and_the_next_run_is_free(folders):
+    seen = []
+    client = fake_client(seen)
+    for _ in range(2):
+        assert cv.check((519, 14, 11), "en", "english_01", client)[0] == "correct"
+    assert len(seen) == 2 and list(cv.AUDIO.iterdir()) == []
+
+
+def test_a_clip_that_fails_is_kept_and_not_paid_for_twice(folders):
+    seen = []
+    client = fake_client(seen, "You paid ₹590 on 14 November.")
+    for _ in range(2):
+        result, _, _, clip = cv.check((519, 14, 11), "en", "english_01", client)
+        assert result == "wrong amount" and clip.exists()
+    assert len(seen) == 2
+
+
+def test_keep_again_and_another_model_make_new_clips(folders, monkeypatch):
+    seen = []
+    client = fake_client(seen)
+    case = ((519, 14, 11), "en", "english_01", client)
+    cv.check(*case)
+    assert cv.check(*case, keep=True)[3].exists() and len(seen) == 4
+    cv.check(*case, keep=True)
+    assert len(seen) == 4
+    cv.check(*case, again=True)
+    assert len(seen) == 6
+    monkeypatch.setenv("VOICE_MODEL", "some-other-model")
+    cv.check(*case)
+    assert len(seen) == 8

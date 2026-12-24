@@ -4,7 +4,7 @@
     python voice.py --language ta "நீங்கள் நவம்பர் 14 அன்று ₹519 செலுத்தினீர்கள்."
 
 Languages: en hi bn gu kn ml mr od pa ta te. Write each language in its own script.
-The clip is saved in audio/. Set VOICE_MODEL in .env to try another Bulbul model.
+The clip is saved as audio/answer.wav and replaced each time. Set VOICE_MODEL in .env to try another Bulbul model.
 """
 import argparse
 import base64
@@ -27,18 +27,24 @@ def connect():
     return SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"].strip(), timeout=90)
 
 
+def settings(language: str) -> tuple:
+    """(model, voice)"""
+    other = os.environ.get("VOICE_MODEL", "").strip()
+    voice = FALLBACK_VOICE if other and language in DEFAULT_MODEL_ONLY else LANGUAGES[language]["voice"]
+    return other or "bulbul:v4-flash", voice
+
+
 def speak(text: str, path, client, language: str = "en") -> Path:
     """Save the text as a WAV clip."""
     if len(text) > MAX_CHARS:
         raise ValueError(f"The text has {len(text)} characters. Keep it under {MAX_CHARS}.")
-    other_model = os.environ.get("VOICE_MODEL", "").strip()
-    voice = FALLBACK_VOICE if other_model and language in DEFAULT_MODEL_ONLY else LANGUAGES[language]["voice"]
+    model, voice = settings(language)
     reply = client.text_to_speech.convert(
-        text=text, language_code=f"{language}-IN", speaker=voice, model=other_model or "bulbul:v4-flash",
+        text=text, language_code=f"{language}-IN", speaker=voice, model=model,
         enable_preprocessing=True,  # reads ₹1,499 as an amount, not as digits
     )
     path = Path(path)
-    path.parent.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(base64.b64decode(reply.audios[0]))
     return path
 

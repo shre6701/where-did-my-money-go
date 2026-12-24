@@ -1,28 +1,71 @@
 # Where did my money go?
 
-Give it a bank statement PDF. It lists the subscriptions you are paying for, the ones that got more expensive, and the bank charges you may have missed.
+Give it a bank statement PDF. It lists the subscriptions you are paying for, the ones that got more expensive, and the bank charges you may have missed. It is meant to tell you the answer out loud, in your language.
 
 Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
 **Status: started, not finished. There are no full scores yet.**
 
-| Part | State |
-|---|---|
-| Fake statements with an answer key | Done |
-| Reading the PDF with Sarvam Document AI | Works. First real run read all 44 rows of one statement correctly. The other 29 are not scored yet |
-| Finding subscriptions and charges (`money.py`) | Not written yet |
-| Voice in 11 languages, and a check that it says amounts correctly | Works in English and Hindi on the first 4 clips. The other 9 languages have not been run yet |
-| Asking questions by voice | Not started |
+| Part | Sarvam product | State |
+|---|---|---|
+| Fake statements with an answer key | - | Done: 30 statements |
+| Reading the PDF | Document AI | Works. The first real run read all 44 rows of one statement correctly. The other 29 are not scored yet |
+| Finding subscriptions and charges (`money.py`) | none, plain Python | Not written yet |
+| Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
+| Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
+| Asking questions by voice | - | Not started |
 
 ## How it works
 
-1. Sarvam Document AI reads the rows of the statement.
+1. Document AI reads the rows of the statement.
 2. Python checks that every balance follows from the row before. If one doesn't, something was misread.
 3. Python finds the subscriptions, price rises and charges.
-
-4. Bulbul speaks the answer. `check_voice.py` tests this part: Saaras writes down what Bulbul said, and the script compares the amount and the date with what it should have said.
+4. Bulbul speaks the answer.
 
 The AI reads and speaks. It never adds anything up, so a wrong total is a bug in this code and can be tested.
+
+## Does the voice say the right amount?
+
+A wrong amount spoken with confidence is worse than no voice at all, so there is a test for it. Bulbul says a sentence such as "You paid ₹17.70 on 13 November". Saaras writes down what it heard. The script compares the amount and the date with what it should have said.
+
+The first run marked both English clips "unclear". The voice was right: Saaras had written "seventeen point seven rupees" and the script could only read digits. It now reads English numbers written as words too.
+
+## Run it
+
+You need Python 3.10 or later and a Sarvam key from indus.sarvam.ai.
+
+```
+python -m venv .venv
+.venv\Scripts\activate          # on Mac or Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env          # on Mac or Linux: cp .env.example .env
+```
+
+Put your key in `.env`. That file is never uploaded to GitHub.
+
+| What | Command |
+|---|---|
+| Read one statement | `python read_statement.py data/practice/statement_01.pdf` |
+| Score the practice statements | `python score.py` |
+| Check `money.py` only, free | `python score.py --no-ai` |
+| Final score | `python score.py --test` |
+| Say something | `python voice.py --language hi "आपने 14 नवंबर को ₹519 दिए।"` |
+| Check the voice, English and Hindi | `python check_voice.py` |
+| Try every language, 2 clips each | `python check_voice.py --language all --few` |
+| Run the tests, free | `python -m pytest` |
+
+The three `score.py` commands need `money.py`, so they don't work yet.
+
+Languages: `en` English, `hi` Hindi, `bn` Bengali, `gu` Gujarati, `kn` Kannada, `ml` Malayalam, `mr` Marathi, `od` Odia, `pa` Punjabi, `ta` Tamil, `te` Telugu.
+
+## What is saved on your computer
+
+| Folder | What is in it |
+|---|---|
+| `cache/` | What Sarvam read and heard, as small text files. The same statement or clip is never paid for twice |
+| `audio/` | Only the clips that failed the check, so you can listen to them. Clips that pass are deleted. Add `--keep` to keep them all |
+
+Neither folder goes to GitHub, and both can be deleted at any time. To make new clips, add `--again`.
 
 ## The statements are invented
 
@@ -32,23 +75,6 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 
 ## Limits
 
-The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in any language but English, the result is "unclear", not wrong.
-
-All 30 statements share one clean layout, made by the same script. A good score here does not show that it works on a real bank's statement, a scan or a photo.
-
-## Run it
-
-You need Python 3.10 or later and a Sarvam key from indus.sarvam.ai.
-
-```
-pip install -r requirements.txt
-cp .env.example .env        # on Windows: copy .env.example .env
-python read_statement.py data/practice/statement_01.pdf
-python -m pytest
-python score.py --no-ai     # checks money.py only, free
-python score.py             # practice statements
-python score.py --test      # final score
-python check_voice.py --language hi ta --few   # does the voice say amounts correctly? "all" runs 11 languages
-```
-
-Put your key in `.env`. That file is never uploaded to GitHub.
+- All 30 statements share one clean layout, made by the same script. A good score here does not show that it works on a real bank's statement, a scan or a photo.
+- The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
+- The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.

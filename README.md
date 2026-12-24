@@ -4,13 +4,14 @@ Give it a bank statement PDF. It lists the subscriptions you are paying for, the
 
 Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
-**Status: started, not finished. There are no results yet.**
+**Status: started, not finished. There are no full scores yet.**
 
 | Part | State |
 |---|---|
 | Fake statements with an answer key | Done |
-| Reading the PDF with Sarvam Document AI | Written and tested against a stand-in server, not yet run on the real service |
+| Reading the PDF with Sarvam Document AI | Works. First real run read all 44 rows of one statement correctly. The other 29 are not scored yet |
 | Finding subscriptions and charges (`money.py`) | Not written yet |
+| Voice, and a check that it says amounts correctly | Written and tested against a stand-in server, not yet run on the real service |
 | Asking questions by voice | Not started |
 
 ## How it works
@@ -19,7 +20,9 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 2. Python checks that every balance follows from the row before. If one doesn't, something was misread.
 3. Python finds the subscriptions, price rises and charges.
 
-The AI reads. It never adds anything up, so a wrong total is a bug in this code and can be tested.
+4. Bulbul speaks the answer. `check_voice.py` tests this part: Saaras writes down what Bulbul said, and the script compares the amount and the date with what it should have said.
+
+The AI reads and speaks. It never adds anything up, so a wrong total is a bug in this code and can be tested.
 
 ## The statements are invented
 
@@ -43,6 +46,7 @@ python -m pytest
 python score.py --no-ai     # checks money.py only, free
 python score.py             # practice statements
 python score.py --test      # final score
+python check_voice.py --few # does the voice say amounts correctly? (4 clips)
 ```
 
 Put your key in `.env`. That file is never uploaded to GitHub.

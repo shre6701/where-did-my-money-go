@@ -12,6 +12,7 @@ import make_statements
 import voice
 from answers import MOST_SPOKEN, answer
 from money import find_subscriptions
+from phrases import PHRASES
 
 
 def pay(date, text, debit):
@@ -40,13 +41,13 @@ def test_answers_in_hindi():
     assert "6 अक्टूबर" in answer("stopped", ROWS, "hi") and "₹312.70" in answer("charges", ROWS, "hi")
 
 
-@pytest.mark.parametrize("language", ["en", "hi"])
+@pytest.mark.parametrize("language", PHRASES)
 def test_every_answer_is_short_enough_to_speak(language):
     many = [t for i in range(12) for t in monthly(f"A RATHER LONG COMPANY NAME {i}", 1111.0, 1111.0, 2222.0)] + END
     for rows in [many, [], *(make_statements.build(s)["transactions"] for s in range(1, 11))]:
         for topic in ask.TOPICS:
             assert 0 < len(answer(topic, rows, language)) <= voice.MAX_CHARS
-    assert len(find_subscriptions(many)) == 12 > MOST_SPOKEN and "8 " in answer("subscriptions", many, language)
+    assert len(find_subscriptions(many)) == 12 > MOST_SPOKEN and "8" in answer("subscriptions", many, language).split("₹2,222")[-1]
 
 
 def run(monkeypatch, tmp_path, capsys, choice, probability, *arguments):
@@ -89,3 +90,20 @@ def test_a_spoken_question_is_written_down_first(monkeypatch, tmp_path, capsys):
 def test_an_unsure_topic_asks_again_instead_of_guessing(monkeypatch, tmp_path, capsys):
     _, out = run(monkeypatch, tmp_path, capsys, "charges", 0.4, "hmm")
     assert "Which one?" in out and "₹312.70" not in out
+
+
+@pytest.mark.parametrize("language", PHRASES)
+def test_every_language_says_the_same_amounts_and_days(language):
+    import re
+    from languages import LANGUAGES
+    numbers = lambda text: sorted(re.findall(r"\d[\d,]*(?:\.\d+)?", text))
+    assert set(PHRASES) == set(LANGUAGES) and PHRASES[language].keys() == PHRASES["en"].keys()
+    assert len(PHRASES[language]["months"].split()) == 12 and len(PHRASES[language]["kinds"]) == 5
+    for topic in ask.TOPICS:
+        assert numbers(answer(topic, ROWS, language)) == numbers(answer(topic, ROWS, "en")), answer(topic, ROWS, language)
+    # the right alphabet, and nothing left unfilled
+    if language != "en":
+        script = {"hi": "ऀ-ॿ", "mr": "ऀ-ॿ", "bn": "ঀ-৿", "pa": "਀-੿", "gu": "઀-૿", "od": "଀-୿", "ta": "஀-௿", "te": "ఀ-౿", "kn": "ಀ-೿", "ml": "ഀ-ൿ"}[language]
+        for value in PHRASES[language].values():
+            text = value if isinstance(value, str) else " ".join(value)
+            assert re.fullmatch(rf"[ -~\u0964{script}\u200c\u200d]*", text), text

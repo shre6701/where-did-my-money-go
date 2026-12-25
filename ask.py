@@ -4,6 +4,8 @@
     python ask.py data/practice/statement_01.pdf "बैंक ने कितना charge लिया?" --language hi
     python ask.py data/practice/statement_01.pdf --audio question.wav        a spoken question, under 30 seconds
 
+Languages: en hi bn gu kn ml mr od pa ta te
+
 Sarvam Prism picks which of five topics the question is about. It writes no text and only sees the question, never
 the statement. The answer itself comes from money.py.
 """
@@ -11,6 +13,7 @@ import argparse
 import sys
 
 from answers import answer
+from phrases import PHRASES
 from read_statement import read_statement
 from voice import AUDIO, connect, listen, speak
 
@@ -38,7 +41,7 @@ def main():
     ap.add_argument("statement")
     ap.add_argument("question", nargs="?")
     ap.add_argument("--audio", help="a recording of the question")
-    ap.add_argument("--language", choices=["en", "hi"], default="en")
+    ap.add_argument("--language", choices=PHRASES, default="en")
     args = ap.parse_args()
     if bool(args.question) == bool(args.audio):
         ap.error("give either a question or --audio")

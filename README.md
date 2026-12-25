@@ -13,7 +13,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
-| Asking a question, typed or recorded, and hearing the answer in English or Hindi | Prism, Saaras, Bulbul | Typed questions work in English. Hindi and recorded questions have not been run on the real service yet |
+| Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | Typed questions work in English. Hindi and recorded questions have not been run on the real service yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
 ## How it works
@@ -90,7 +90,7 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Final score | `python score.py --test` and `python score.py --messy --test` |
 | Open the web page | `uvicorn app:app --port 8000`, then go to http://localhost:8000 |
 | Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
-| Ask in Hindi | add `--language hi` |
+| Ask in another language | add `--language ta`, for example |
 | Ask with a recording | `python ask.py data/practice/statement_01.pdf --audio question.wav` |
 | Check that questions reach the right topic | `python check_questions.py` |
 | Say something | `python voice.py --language hi "आपने 14 नवंबर को ₹519 दिए।"` |
@@ -125,6 +125,7 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 - A subscription you pay by hand each month, or by an ordinary card payment the bank doesn't mark as automatic, is missed.
 - An automatic payment that isn't a subscription, such as an insurance premium, would be listed as one.
 - All the statements were made by scripts, and the scans and photos are imitations. A good score here does not prove that it works on a real bank's statement.
-- Answers are in English and Hindi only. The voice can speak nine more languages, but the answers have not been written in them.
+- The answers and page text in Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu were written by AI. Nobody who speaks those languages has checked them yet. The wording is in `phrases.py` and `web/words.json`.
+- A few labels on the page stay in English in those nine languages.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
 - The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.

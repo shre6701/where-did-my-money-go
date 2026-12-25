@@ -1,15 +1,13 @@
-"""Turn the results of money.py into a short answer in English or Hindi. No AI: every amount is copied from the results."""
+"""Turn the results of money.py into a short answer. No AI: every amount is copied from the results.
+
+The wording for each language is in phrases.py."""
 from datetime import date
 
 from check_voice import indian
 from money import find_fees, find_subscriptions
+from phrases import PHRASES
 
-MONTHS = {
-    "en": "January February March April May June July August September October November December".split(),
-    "hi": "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(),
-}
-CHARGES = [("RTN", "a failed autopay", "autopay फेल होने"), ("MIN BAL", "a low balance", "कम balance"), ("AMB", "a low balance", "कम balance"),
-           ("DEBIT CARD", "the debit card", "debit card"), ("SMS", "SMS alerts", "SMS alerts")]
+KINDS = {"RTN": 0, "MIN BAL": 1, "AMB": 1, "DEBIT CARD": 2, "SMS": 3}  # how a charge is written -> its place in "kinds"
 MOST_SPOKEN = 4  # longer lists are hard to follow by ear
 
 
@@ -17,72 +15,39 @@ def rupees(amount: float) -> str:
     return "₹" + indian(amount)
 
 
-def day(iso: str, language: str) -> str:
+def day(iso: str, words: dict) -> str:
     d = date.fromisoformat(iso)
-    return f"{d.day} {MONTHS[language][d.month - 1]}"
+    return words["day"].format(d=d.day, m=words["months"].split()[d.month - 1])
 
 
 def spoken_name(merchant: str) -> str:
     return merchant.title()
 
 
-def spoken_charge(description: str, language: str) -> str:
-    for code, english, hindi in CHARGES:
-        if code in description.upper():
-            return english if language == "en" else hindi
-    return "another charge" if language == "en" else "दूसरे charge"
-
-
-def join(parts: list, language: str) -> str:
+def join(parts: list, words: dict) -> str:
     extra = len(parts) - MOST_SPOKEN
     if extra > 0:
-        parts = parts[:MOST_SPOKEN] + [f"{extra} more" if language == "en" else f"{extra} और"]
-    if len(parts) < 2:
-        return "".join(parts)
-    return ", ".join(parts[:-1]) + (" and " if language == "en" else " और ") + parts[-1]
+        parts = parts[:MOST_SPOKEN] + [words["more"].format(n=extra)]
+    return ", ".join(parts[:-1]) + words["and_"] + parts[-1] if len(parts) > 1 else "".join(parts)
 
 
 def answer(topic: str, transactions: list, language: str = "en") -> str:
-    en = language == "en"
-    subs = find_subscriptions(transactions)
-    price = lambda s: s["payments"][-1]["amount"]
-    active = sorted((s for s in subs if s["still_active"]), key=price, reverse=True)
+    words, subs = PHRASES[language], find_subscriptions(transactions)
+    first, last = (lambda s: s["payments"][0]["amount"]), (lambda s: s["payments"][-1]["amount"])
+    active = sorted((s for s in subs if s["still_active"]), key=last, reverse=True)
 
     if topic == "subscriptions":
-        if not active:
-            return "I found no active subscriptions." if en else "मुझे कोई चालू subscription नहीं मिला।"
-        items = join([f"{spoken_name(s['merchant'])} {rupees(price(s))}" for s in active], language)
-        total = rupees(sum(price(s) for s in active))
-        if en:
-            return f"You pay for {len(active)} subscription{'s' * (len(active) > 1)}, {total} a month: {items}."
-        return f"आप {len(active)} subscription के लिए हर महीने {total} देते हैं: {items}।"
-
+        items = join([f"{spoken_name(s['merchant'])} {rupees(last(s))}" for s in active], words)
+        return words["subs"].format(n=len(active), s="s" * (len(active) > 1), total=rupees(sum(map(last, active))), items=items) if active else words["no_subs"]
     if topic == "price_rises":
-        rises = [s for s in active if s["price_rise"]]
-        if not rises:
-            return "None of your subscriptions got more expensive." if en else "आपका कोई subscription महंगा नहीं हुआ।"
-        if en:
-            return " ".join(f"{spoken_name(s['merchant'])} went up from {rupees(s['payments'][0]['amount'])} to {rupees(price(s))}." for s in rises[:MOST_SPOKEN])
-        return " ".join(f"{spoken_name(s['merchant'])} {rupees(s['payments'][0]['amount'])} से बढ़कर {rupees(price(s))} हो गया।" for s in rises[:MOST_SPOKEN])
-
+        rises = [words["rise"].format(name=spoken_name(s["merchant"]), a=rupees(first(s)), b=rupees(last(s))) for s in active if s["price_rise"]]
+        return " ".join(rises[:MOST_SPOKEN]) or words["no_rise"]
     if topic == "stopped":
-        gone = [s for s in subs if not s["still_active"]]
-        if not gone:
-            return "No subscription has stopped charging you." if en else "कोई subscription बंद नहीं हुआ है।"
-        if en:
-            return " ".join(f"{spoken_name(s['merchant'])} last charged you on {day(s['payments'][-1]['date'], 'en')}, so it looks cancelled." for s in gone[:MOST_SPOKEN])
-        return " ".join(f"{spoken_name(s['merchant'])} ने आख़िरी बार {day(s['payments'][-1]['date'], 'hi')} को पैसे लिए थे, इसलिए यह बंद लगता है।" for s in gone[:MOST_SPOKEN])
-
+        gone = [words["gone"].format(name=spoken_name(s["merchant"]), day=day(s["payments"][-1]["date"], words)) for s in subs if not s["still_active"]]
+        return " ".join(gone[:MOST_SPOKEN]) or words["no_gone"]
     if topic == "charges":
         fees = find_fees(transactions)
-        if not fees:
-            return "The bank took no charges." if en else "बैंक ने कोई charge नहीं लिया।"
-        total = rupees(sum(f["amount"] for f in fees))
-        if en:
-            items = join([f"{rupees(f['amount'])} for {spoken_charge(f['description'], 'en')} on {day(f['date'], 'en')}" for f in fees], "en")
-            return f"The bank took {total} in charges: {items}."
-        items = join([f"{day(f['date'], 'hi')} को {spoken_charge(f['description'], 'hi')} के {rupees(f['amount'])}" for f in fees], "hi")
-        return f"बैंक ने कुल {total} के charge लिए: {items}।"
-
-    return ("I can tell you about your subscriptions, price rises, cancelled subscriptions and bank charges. Which one?" if en
-            else "मैं आपके subscription, बढ़ी हुई कीमत, बंद subscription और बैंक charge के बारे में बता सकती हूँ। आप क्या जानना चाहेंगे?")
+        kind = lambda f: words["kinds"][next((n for code, n in KINDS.items() if code in f["description"].upper()), 4)]
+        items = join([words["fee"].format(amount=rupees(f["amount"]), kind=kind(f), day=day(f["date"], words)) for f in fees], words)
+        return words["fees"].format(total=rupees(sum(f["amount"] for f in fees)), items=items) if fees else words["no_fees"]
+    return words["other"]

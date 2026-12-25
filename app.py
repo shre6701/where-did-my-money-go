@@ -6,6 +6,7 @@ It only offers invented practice statements: clean PDFs, scans and phone photos.
 public demo. A limit on questions protects the credits behind the key.
 """
 import base64
+import json
 import logging
 import secrets
 import tempfile
@@ -22,6 +23,7 @@ import lyrics
 from answers import answer, spoken_name
 from ask import SURE_ENOUGH, choose_topic
 from money import find_fees, find_subscriptions, is_charge, merchant
+from phrases import PHRASES
 from read_statement import read_statement
 from voice import connect, listen, listen_words, speak
 
@@ -88,6 +90,13 @@ def page():
     return FileResponse(HERE / "web" / "index.html")
 
 
+@app.get("/words.json")
+def page_words():
+    """The page's text in nine more languages, with the same month names the voice uses."""
+    words = json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8"))
+    return {code: {**w, "months": PHRASES[code]["months"].split()} for code, w in words.items()}
+
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -116,8 +125,8 @@ def statement(number: str):
 
 @app.post("/api/ask")
 def ask(statement: str = Form(), language: str = Form("en"), question: str = Form("", max_length=300), audio: UploadFile | None = File(None)):
-    if language not in ("en", "hi"):
-        raise HTTPException(422, "Choose English or Hindi.")
+    if language not in PHRASES:
+        raise HTTPException(422, "That language isn't available.")
     if not question.strip() and audio is None:
         raise HTTPException(422, "Type or record a question first.")
     if statement not in STATEMENTS:

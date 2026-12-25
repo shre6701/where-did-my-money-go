@@ -1,11 +1,12 @@
 """Does Prism send each question to the right topic?
 
-    python check_questions.py       20 questions, in English, Hindi and Hinglish. Costs well under one rupee
+    python check_questions.py       56 questions in 11 languages and Hinglish. Costs well under one rupee
 """
+import json
 import sys
 
 from ask import SURE_ENOUGH, choose_topic
-from voice import connect
+from voice import HERE, connect
 
 QUESTIONS = [
     ("What am I subscribed to?", "subscriptions"),
@@ -29,6 +30,10 @@ QUESTIONS = [
     ("मेरे खाते में कितना balance है?", "other"),
     ("kal mausam kaisa rahega", "other"),
 ]
+
+# The four suggested questions on the page, in the other nine languages
+for words in json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8")).values():
+    QUESTIONS += zip(words["tries"], ("price_rises", "charges", "subscriptions", "stopped"))
 
 
 def main():

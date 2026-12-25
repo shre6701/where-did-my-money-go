@@ -43,7 +43,7 @@ def guess(text: str, length: float) -> list:
 
 
 def _plain(word: str) -> str:
-    return re.sub(r"[^\w\u0900-\u097f]", "", unicodedata.normalize("NFC", word).lower())
+    return re.sub(r"[^\w\u0900-\u0d7f]", "", unicodedata.normalize("NFC", word).lower())
 
 
 def match(text: str, heard: list, length: float):

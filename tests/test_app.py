@@ -108,3 +108,19 @@ def test_every_statement_on_the_page_has_a_pdf_and_a_picture_and_none_is_from_a_
     for i in ids:
         assert site.get(f"/statement/{i}.pdf").status_code == 200 and site.get(f"/preview/{i}.jpg").status_code == 200
     assert all("test" not in str(p) for p in web.STATEMENTS.values()) and site.get("/preview/99.jpg").status_code == 404
+
+
+def test_the_page_words_are_complete(site):
+    from phrases import PHRASES
+    more = site.get("/words.json").json()
+    assert {"en", "hi", *more} == set(PHRASES)
+    for w in more.values():
+        assert len(w["months"]) == 12 and len(w["tries"]) == 4 and "{m}" in w["open"] and "{n}" in w["open"] and "{a}" in w["went"] and "{b}" in w["went"] and "{d}" in w["off"]
+        assert w.keys() == more["bn"].keys()
+
+
+def test_every_language_can_be_asked_for(site):
+    from phrases import PHRASES
+    for language in PHRASES:
+        assert site.post("/api/ask", data={"statement": "01", "question": "a", "language": language}).status_code == 200
+        web.asked.clear()

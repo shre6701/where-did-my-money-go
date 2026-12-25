@@ -15,8 +15,8 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
 | Trying again when a recorded question is unclear | Dictate | Built and tested with stand-ins. Not run on the real service yet |
-| Showing any answer in English | Sarvam Translate | Built and tested with stand-ins. Not run on the real service yet |
-| Writing a message to cancel a subscription | Sarvam 105B | Built and tested with stand-ins. Not run on the real service yet |
+| Turning questions into English before matching them, and showing any answer in English | Sarvam Translate | Works on the live site. See "Why questions are translated first" |
+| Writing a message to cancel a subscription | Sarvam 105B | Works on the live site. Tried in 8 languages on 25 December, each with the right company, amount and date. Speakers of the languages have not checked the wording |
 | Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | Script ready, not run yet |
 | Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
@@ -36,6 +36,10 @@ The AI reads, picks a topic and speaks. It never adds anything up and never writ
 ## Cancelling a subscription
 
 Each active subscription has a "Help me cancel" button. Sarvam 105B writes the message in your language, but it never sees the company, the amount or the date. It leaves gaps, and Python fills them from the statement. A message that misses a gap, adds a number of its own or uses the wrong alphabet is thrown away. Nothing is sent: you read it, copy it and send it yourself.
+
+## Why questions are translated first
+
+On 25 December three of the four suggested questions were tried on the live site in Hindi and the nine other Indian languages. Prism got 4 of those 30 wrong or was unsure: one each in Tamil and Kannada, and two in Malayalam. Now Sarvam Translate turns questions in those nine languages into English first. That fixed Malayalam. The Tamil and Kannada questions could also mean "which subscription is expensive?", so they were reworded, and the description of the price rise topic was made wider. After that, all four suggested questions reached the right topic in all nine languages. They were fixed on the same questions, so other wordings can still go wrong.
 
 ## Saaras or Dictate?
 

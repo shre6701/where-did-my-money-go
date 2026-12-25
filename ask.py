@@ -20,7 +20,7 @@ from voice import AUDIO, connect, listen, speak
 
 TOPICS = {
     "subscriptions": "Which subscriptions or repeating payments the person has, or what they cost each month",
-    "price_rises": "Which subscriptions got more expensive or changed price",
+    "price_rises": "Which subscriptions got more expensive, have a higher price now, or changed price",
     "stopped": "Which subscriptions have stopped, ended or were cancelled",
     "charges": "Bank charges, fees or penalties, such as for a failed autopay or a low balance",
     "other": "Anything else, such as salary, balance, shopping, advice or small talk",

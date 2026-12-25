@@ -27,7 +27,7 @@ before = set(Path("cache").glob("*")) if Path("cache").exists() else set()
 site = TestClient(web.app, base_url="http://localhost:8000")
 add = lambda content, password="", **kw: site.post("/api/mine", files={"file": ("ACCOUNT 1234.pdf", content)}, data={"password": password}, **kw)
 
-assert site.get("/health").json()["own"] is True
+assert site.get("/setup.json").json()["own"] is True
 got = add(path.read_bytes()).json()
 assert (got["read"], got["doubtful"], got["undated"]) == (44, 0, 0), got
 assert "ACCOUNT" not in str(sent[0]["file"][0][0]) and "DD/MM/YYYY" not in sent[0]["schema"]
@@ -65,7 +65,7 @@ def test_your_own_statement():
 
 
 def test_the_public_page_has_no_upload():
-    code = "import app; from fastapi.testclient import TestClient as T; s = T(app.app); print(s.post('/api/mine', files={'file': ('a', b'a')}).status_code, s.get('/health').json()['own'])"
+    code = "import app; from fastapi.testclient import TestClient as T; s = T(app.app); print(s.post('/api/mine', files={'file': ('a', b'a')}).status_code, s.get('/setup.json').json()['own'])"
     got = subprocess.run([sys.executable, "-c", code], cwd=HERE, capture_output=True, text=True)
     assert got.stdout.split() in (["404", "False"], ["405", "False"])
     assert "app:app" in (HERE / "render.yaml").read_text(encoding="utf-8") and "import mine" not in (HERE / "app.py").read_text(encoding="utf-8")

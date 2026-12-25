@@ -348,7 +348,7 @@ fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of 
   T[code] = {...T.en, ...w, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d})};
   const o = el("option", w.name); o.value = code; o.lang = code; $("lang").append(o); } }).catch(() => {});
 // Only when the page runs from mine.py, on someone's own computer.
-fetch("/health").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");
+fetch("/setup.json").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");
   T.en.foot = "This page runs on your own computer. Sarvam reads the statement, works out the question and speaks. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."; T.hi.foot = "यह page आपके अपने computer पर चल रहा है। Sarvam statement पढ़ता है, सवाल समझता है और बोलता है। जोड़ Python करता है। आवाज़ AI की है।"; for (const c in T) if (c !== "hi") T[c].foot = T.en.foot; $("foot").textContent = T[lang].foot; }).catch(() => {});
 $("own").onclick = () => $("mine").showModal(); $("mineno").onclick = () => $("mine").close();
 $("mineform").onsubmit = async e => {

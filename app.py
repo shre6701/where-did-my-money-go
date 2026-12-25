@@ -104,7 +104,12 @@ def page_words():
 
 @app.get("/health")
 def health():
-    return {"ok": True, "own": OWN_ALLOWED}
+    return {"ok": True}
+
+
+@app.get("/setup.json")
+def setup():
+    return {"own": OWN_ALLOWED}  # not in /health, which some ad blockers block
 
 
 @app.get("/statement/{number}.pdf")

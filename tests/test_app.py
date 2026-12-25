@@ -99,3 +99,12 @@ def test_the_page_keeps_its_guess_if_timing_fails(site, monkeypatch):
     clip = site.post("/api/ask", data={"statement": "01", "question": "a"}).json()["clip"]
     monkeypatch.setattr(web, "listen_words", lambda *a: 1 / 0)
     assert site.get(f"/api/times/{clip}").json() == {"times": None}
+
+
+def test_every_statement_on_the_page_has_a_pdf_and_a_picture_and_none_is_from_a_test_set(site):
+    import re
+    ids = re.findall(r'"(m?\d\d)"', re.search(r"const KINDS = .*", site.get("/").text).group())
+    assert len(ids) == 13
+    for i in ids:
+        assert site.get(f"/statement/{i}.pdf").status_code == 200 and site.get(f"/preview/{i}.jpg").status_code == 200
+    assert all("test" not in str(p) for p in web.STATEMENTS.values()) and site.get("/preview/99.jpg").status_code == 404

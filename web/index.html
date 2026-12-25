@@ -79,7 +79,7 @@ h1{font:800 22px/1.1 var(--display);margin:0;letter-spacing:-.01em}
 .bars i{position:absolute;bottom:0;border-radius:3px 3px 0 0;background:var(--quiet);transition:background-color .3s,opacity .3s;transition-delay:var(--d,0s)}
 .bars.on i{opacity:.55}.bars.on i.hit{background:var(--lit);opacity:1;z-index:1;min-width:4px}
 .months{display:grid;margin-top:8px;color:var(--soft)}
-.months span{border-left:2px solid var(--line);padding-left:8px;margin-top:-8px;padding-top:8px}
+.months span{min-width:0;overflow:hidden;white-space:nowrap;border-left:2px solid var(--line);padding-left:8px;margin-top:-8px;padding-top:8px}
 
 .cols{display:grid;gap:36px;margin-top:40px;grid-template-columns:minmax(0,1fr)}
 .subs{list-style:none;margin:14px 0 0;padding:0}
@@ -112,6 +112,14 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media(min-width:960px){.cols{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}}
 @media(max-width:480px){header .tools{width:100%}.tools select{flex:1;min-width:0}.lang span{padding:0 11px}.tools select{padding:0 30px 0 14px;background-position:right 12px center}.ask input{padding-left:14px}th,td{padding-top:9px;padding-bottom:9px}td:nth-child(2){font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lead{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.shot{color:var(--text);position:relative;display:block;overflow:hidden;border-radius:10px;height:min(38vh,300px);background:var(--panel)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot span{position:absolute;left:10px;bottom:10px;background:var(--night);border-radius:14px;padding:3px 13px;font-size:15px;font-weight:500}
+.shot.reading::after{content:"";position:absolute;inset:0 0 auto;height:34%;border-bottom:3px solid var(--gold);background:linear-gradient(#ffb93800,#ffb93840);animation:sweep 2.4s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateY(-100%)}to{transform:translateY(195%)}}
+@media(max-width:959px){.shot{order:-1}.shot:not(.reading){display:none}}
+@media(min-width:960px){.lead{grid-template-columns:minmax(0,1fr) 262px;gap:48px;align-items:start}.shot{height:350px}}
 </style>
 </head>
 <body>
@@ -127,6 +135,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   </div>
 </header>
 <main>
+<div class="lead"><div>
 <section class="stage" id="stage" aria-live="polite"></section>
 <form class="ask" id="form">
   <label class="vh" for="q">Your question</label><input id="q" maxlength="300" autocomplete="off" enterkeyhint="send">
@@ -134,6 +143,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   <button class="round send" id="go" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
 </form>
 <ul class="try" id="try"></ul>
+</div>
+<a class="shot" id="shot" target="_blank" rel="noopener"><img id="shotimg" alt=""><span id="shotname"></span></a>
+</div>
 <div id="found" class="hide">
   <section class="trail"><div class="traillabel"><h2 id="tTrail"></h2><p id="read"></p></div>
     <div class="bars" id="bars" aria-hidden="true"></div><div class="months" id="months" aria-hidden="true"></div></section>
@@ -150,17 +162,18 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 const $ = id => document.getElementById(id), T = {
   en: {ph:"Ask a question", rec:"Record your question", stop:"Stop and send", reading:"Sarvam is reading the statement.", wait:"The first time can take up to a minute.", thinking:"Checking the rows",
     listening:"Listening. Tap the microphone again to send.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", retry:"Try again", novoice:"The voice isn't available right now.",
-    open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", trail:"Three months of payments", hover:"Taller bars are bigger payments", subs:"What keeps charging you", rows:"The statement", pdf:"Open the PDF",
-    head:["Date","Description","Amount"], went:(a,b)=>`Went up from ${a} to ${b}`, same:"Same price every month", less:(a,b)=>`Went down from ${a} to ${b}`, off:d=>`No payment since ${d}`, fee:n=>`${n} bank charge${n>1?"s":""}`, feem:"Taken by the bank over three months", stmt:"Statement",
+    open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", trail:"Payments, month by month", kinds:{photo:"Phone photo", scan:"Scan", clean:"Clean PDF"}, see:"Open the original", hover:"Taller bars are bigger payments", subs:"What keeps charging you", rows:"The statement", pdf:"Open the PDF",
+    head:["Date","Description","Amount"], went:(a,b)=>`Went up from ${a} to ${b}`, same:"Same price every month", less:(a,b)=>`Went down from ${a} to ${b}`, off:d=>`No payment since ${d}`, fee:n=>`${n} bank charge${n>1?"s":""}`, feem:"Taken by the bank in this statement",
     tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?"],
     foot:"The bank, the companies and the people are invented, and you can't upload your own statement to this demo. Sarvam reads the PDF, works out the question and speaks. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."},
   hi: {ph:"सवाल पूछें", rec:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", reading:"Sarvam statement पढ़ रहा है।", wait:"पहली बार में एक मिनट तक लग सकता है।", thinking:"Statement देख रहे हैं",
     listening:"सुन रहे हैं। भेजने के लिए माइक फिर दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
-    open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", trail:"तीन महीने के भुगतान", hover:"जितनी ऊँची पट्टी, उतना बड़ा भुगतान", subs:"जो बार-बार पैसे लेते हैं", rows:"Bank statement", pdf:"PDF खोलें",
-    head:["तारीख","विवरण","राशि"], went:(a,b)=>`${a} से बढ़कर ${b}`, same:"हर महीने एक ही कीमत", less:(a,b)=>`${a} से घटकर ${b}`, off:d=>`${d} के बाद कोई भुगतान नहीं`, fee:n=>`${n} बैंक charge`, feem:"तीन महीने में बैंक ने लिए", stmt:"Statement",
+    open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", trail:"हर महीने के भुगतान", kinds:{photo:"फ़ोन की फ़ोटो", scan:"स्कैन", clean:"साफ़ PDF"}, see:"असली PDF खोलें", hover:"जितनी ऊँची पट्टी, उतना बड़ा भुगतान", subs:"जो बार-बार पैसे लेते हैं", rows:"Bank statement", pdf:"PDF खोलें",
+    head:["तारीख","विवरण","राशि"], went:(a,b)=>`${a} से बढ़कर ${b}`, same:"हर महीने एक ही कीमत", less:(a,b)=>`${a} से घटकर ${b}`, off:d=>`${d} के बाद कोई भुगतान नहीं`, fee:n=>`${n} बैंक charge`, feem:"इस statement में बैंक ने लिए",
     tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?"],
     foot:"बैंक, कंपनियाँ और लोग सब काल्पनिक हैं, और इस demo में आप अपना statement upload नहीं कर सकते। Sarvam PDF पढ़ता है, सवाल समझता है और बोलता है। जोड़ Python करता है, इसलिए AI कोई राशि अपने मन से नहीं बनाता। आवाज़ AI की है।"}};
 const COLOUR = {charges:"var(--coral)", stopped:"var(--sky)"};
+const KINDS = {photo:["m08","m07","m09"], scan:["m05","m04","m06"], clean:["01","02","03","04","05","m01","m02"]};
 let lang = "en", busy = false, data = null, loadId = 0, rec = null, topic = null, view = null, sound = null;
 const money = n => "₹" + n.toLocaleString("en-IN", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
 const day = iso => { const d = new Date(iso + "T00:00"); return isNaN(d) ? iso : d.toLocaleDateString(lang === "hi" ? "hi-IN" : "en-GB", {day:"numeric", month:"short"}); };
@@ -224,7 +237,9 @@ function words() {
   $("tTrail").textContent = t.trail; $("tSubs").textContent = t.subs; $("tRows").textContent = t.rows; $("pdf").textContent = t.pdf; $("read").textContent = t.hover; $("foot").textContent = t.foot;
   $("head").replaceChildren(...t.head.map(h => { const c = el("th", h); c.scope = "col"; return c; }));
   $("try").replaceChildren(...t.tries.map(q => { const li = el("li"), b = el("button", q); b.type = "button"; b.onclick = () => { $("q").value = ""; send({question: q}); }; li.append(b); return li; }));
-  if (data) draw(); setBusy(busy);
+  const chosen = $("pick").value || "m08";
+  $("pick").replaceChildren(...Object.entries(KINDS).flatMap(([kind, ids]) => ids.map((id, i) => { const o = el("option", `${t.kinds[kind]} ${i + 1}`); o.value = id; return o; })));
+  $("pick").value = chosen; label(); if (data) draw(); setBusy(busy);
 }
 function draw() {
   const t = T[lang], {rows, summary} = data;
@@ -235,7 +250,7 @@ function draw() {
   for (const r of paid) (perDay[r.date] ||= []).push(r);
   $("bars").replaceChildren(...paid.map(r => { const same = perDay[r.date], w = slot * .82 / same.length, b = el("i"), at = (r.t - from) / 864e5 * slot; b.dataset.i = r.i;
     b.style.cssText = `left:${at + same.indexOf(r) * w}%;width:${w * .9}%;height:${Math.max(5, Math.sqrt(r.debit) / top * 100)}%;--d:${(at / 100 * .5).toFixed(2)}s`; return b; }));
-  const months = []; for (let m = from; m < to;) { const d = new Date(m), next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); months.push([d.toLocaleDateString(lang === "hi" ? "hi-IN" : "en-GB", {month: "long", timeZone: "UTC"}), (next - m) / 864e5]); m = next; }
+  const months = []; for (let m = from; m < to;) { const d = new Date(m), next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); months.push([d.toLocaleDateString(lang === "hi" ? "hi-IN" : "en-GB", {month: innerWidth < 600 ? "short" : "long", timeZone: "UTC"}), (next - m) / 864e5]); m = next; }
   $("months").style.gridTemplateColumns = months.map(m => m[1] + "fr").join(" "); $("months").replaceChildren(...months.map(m => el("span", m[0])));
   const items = summary.subscriptions.map(s => { const li = el("li", null, s.active ? "" : "off"), a = s.amounts, z = a.at(-1), up = s.price_rise;
     li.append(el("span", s.name, "n"), el("span", money(z), "a"), el("span", !s.active ? t.off(day(s.last)) : up ? t.went(money(a[0]), money(z)) : z < a[0] ? t.less(money(a[0]), money(z)) : t.same, "m" + (up && s.active ? " up" : ""))); return li; });
@@ -253,11 +268,12 @@ function light(which, move = true) {
 async function reply(r) { let j = null; try { j = await r.json(); } catch {}
   if (!r.ok) throw new Error(typeof j?.detail === "string" ? j.detail : "Something went wrong. Please try again."); return j; }
 
+function label() { const n = $("pick").value; $("shotname").textContent = $("pick").selectedOptions[0].textContent; $("shot").href = `/statement/${n}.pdf`; $("shot").setAttribute("aria-label", T[lang].see); }
 async function load() {
-  const id = ++loadId, n = $("pick").value; data = null; topic = null; hush(); $("found").classList.add("hide"); $("pdf").href = `/statement/${n}.pdf`; stage({kind: "reading"}); setBusy(false);
+  const id = ++loadId, n = $("pick").value; data = null; topic = null; hush(); $("found").classList.add("hide"); $("pdf").href = `/statement/${n}.pdf`; $("shotimg").src = `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
   try { const got = await reply(await fetch(`/api/statement/${n}`)); if (id !== loadId) return;
-    data = got; topic = "subscriptions"; $("found").classList.remove("hide"); draw(); light("subscriptions"); stage({kind: "open"});
-  } catch (e) { if (id !== loadId) return; stage({kind: "error", text: e.message, retry: load}); }
+    data = got; topic = "subscriptions"; $("found").classList.remove("hide"); draw(); light("subscriptions"); $("shot").classList.remove("reading"); stage({kind: "open"});
+  } catch (e) { if (id !== loadId) return; $("shot").classList.remove("reading"); stage({kind: "error", text: e.message, retry: load}); }
   setBusy(false);
 }
 async function send({question = "", audio = null}) {
@@ -296,7 +312,6 @@ $("bars").onpointermove = $("bars").onpointerdown = e => { const i = e.target.da
 $("bars").onpointerleave = () => $("read").textContent = T[lang].hover;
 $("form").onsubmit = e => { e.preventDefault(); $("q").blur(); send({question: $("q").value}); };
 for (const r of document.getElementsByName("lang")) r.onchange = () => { lang = r.value; words(); if (view && view.kind !== "answer") stage(view); };
-for (let i = 1; i <= 10; i++) { const o = el("option", "Statement " + i); o.value = String(i).padStart(2, "0"); $("pick").append(o); }
 $("pick").onchange = load; words(); load();
 </script>
 </body>

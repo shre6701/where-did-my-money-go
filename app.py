@@ -2,7 +2,7 @@
 
     uvicorn app:app --port 8000        then open http://localhost:8000
 
-It only offers the ten invented practice statements. There is no upload, so nobody can send a real bank statement to a
+It only offers invented practice statements: clean PDFs, scans and phone photos. There is no upload, so nobody can send a real bank statement to a
 public demo. A limit on questions protects the credits behind the key.
 """
 import base64
@@ -26,7 +26,8 @@ from read_statement import read_statement
 from voice import connect, listen, listen_words, speak
 
 HERE = Path(__file__).parent
-STATEMENTS = {p.stem[-2:]: p for p in sorted((HERE / "data" / "practice").glob("*.pdf"))}
+# 01 to 10 are the easy ones, m01 to m09 the messy ones. The test sets are not here.
+STATEMENTS = {prefix + p.stem[-2:]: p for prefix, folder in (("", "practice"), ("m", "messy_practice")) for p in sorted((HERE / "data" / folder).glob("*.pdf"))}
 PER_MINUTE, PER_DAY = 15, 200
 MAX_AUDIO = 2_000_000  # bytes. 30 seconds of the page's recording is about 1 MB
 log = logging.getLogger("uvicorn.error")
@@ -97,6 +98,14 @@ def pdf(number: str):
     if number not in STATEMENTS:
         raise HTTPException(404, "There is no such statement.")
     return FileResponse(STATEMENTS[number], media_type="application/pdf", content_disposition_type="inline")
+
+
+@app.get("/preview/{number}.jpg")
+def preview(number: str):
+    picture = HERE / "web" / "previews" / f"{number}.jpg"
+    if number not in STATEMENTS or not picture.exists():
+        raise HTTPException(404, "There is no such picture.")
+    return FileResponse(picture, headers={"Cache-Control": "max-age=86400"})
 
 
 @app.get("/api/statement/{number}")

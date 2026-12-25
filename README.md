@@ -47,13 +47,14 @@ A perfect score mostly shows that these statements are easy: they are clean PDFs
 
 Document AI read all 474 rows of the practice set correctly, including the scans and photos. The rules in `money.py` were the problem.
 
-| Messy practice set, 25 December 2026 | First version | After the fix |
+| Messy practice set, read by Document AI, 25 December 2026 | First version | After the fix |
 |---|---|---|
+| Rows read | 474 of 474 | 474 of 474 |
 | Subscriptions found | 5 of 30 | 30 of 30 |
 | Listed as a subscription by mistake | 10 | 0 |
 | Bank charges found | 7 of 18 | 18 of 18 |
 
-The first column was measured on rows read by Document AI. The second used the correct rows, and still has to be repeated on the rows Document AI reads. It is also the set the fix was made with, so only the 9 messy statements kept back can show whether it really works. They have not been used yet.
+The fix was made with these 9 statements, so a perfect score on them proves little. Only the 9 messy statements kept back can show whether it really works. They have not been used yet.
 
 What changed:
 
@@ -110,7 +111,7 @@ Neither folder goes to GitHub, and both can be deleted at any time. To make new 
 
 ## The web page
 
-It offers the ten practice statements and has no upload, so nobody can send a real bank statement to a public demo. Questions are limited to 15 a minute and 200 a day to protect the credits. `render.yaml` holds the settings for hosting it on Render. The key is entered there, never in the code.
+It offers practice statements as phone photos, scans and clean PDFs. It has no upload, so nobody can send a real bank statement to a public demo. Questions are limited to 15 a minute and 200 a day to protect the credits. `render.yaml` holds the settings for hosting it on Render. The key is entered there, never in the code.
 
 ## The statements are invented
 

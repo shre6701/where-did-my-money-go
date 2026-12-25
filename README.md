@@ -14,6 +14,11 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
+| Trying again when a recorded question is unclear | Dictate | Built and tested with stand-ins. Not run on the real service yet |
+| Showing any answer in English | Sarvam Translate | Built and tested with stand-ins. Not run on the real service yet |
+| Writing a message to cancel a subscription | Sarvam 105B | Built and tested with stand-ins. Not run on the real service yet |
+| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | Script ready, not run yet |
+| Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
 ## How it works
@@ -26,7 +31,17 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
 On the web page, the words light up as they are spoken, like song lyrics. Saaras supplies the time of each word. Until those times arrive, the page uses a guess based on how long each word is.
 
-The AI reads, picks a topic and speaks. It never adds anything up and never writes the answer, so a wrong amount in the text is a misread row or a bug in this code. Prism only sees the question, not the statement.
+The AI reads, picks a topic and speaks. It never adds anything up and never writes the answer to your question, so a wrong amount in the text is a misread row or a bug in this code. Prism only sees the question, not the statement.
+
+## Cancelling a subscription
+
+Each active subscription has a "Help me cancel" button. Sarvam 105B writes the message in your language, but it never sees the company, the amount or the date. It leaves gaps, and Python fills them from the statement. A message that misses a gap, adds a number of its own or uses the wrong alphabet is thrown away. Nothing is sent: you read it, copy it and send it yourself.
+
+## Saaras or Dictate?
+
+Both turn speech into text. Saaras writes down what it hears. Dictate writes down what the person meant, so "what did the bank, no sorry, which subscriptions got more expensive?" should become one question. The app listens with Saaras first and tries Dictate only when Prism is unsure of the topic.
+
+`compare_listening.py` tests that choice. Both listen to the same clips: spoken clearly, with background noise, and with the person changing their mind halfway. The score is how often the question reaches the right topic, because that decides the answer. It also records the time each one takes. The speaker is a computer voice, so real people will be harder for both. It has not been run yet.
 
 ## Practice score
 
@@ -96,6 +111,10 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Say something | `python voice.py --language hi "आपने 14 नवंबर को ₹519 दिए।"` |
 | Check the voice, English and Hindi | `python check_voice.py` |
 | Try every language, 2 clips each | `python check_voice.py --language all --few` |
+| Compare Saaras and Dictate | `python compare_listening.py` |
+| Turn the answers back into English, to check the wording | `python check_translations.py` |
+| Write a cancellation message | `python cancel.py data/practice/statement_01.pdf "Streamkaro Media" --language ta` |
+| Dub the demo video, about ₹40 a minute for each language | `python dub_video.py demo.mp4 --language hi ta` |
 | Run the tests, free | `python -m pytest` |
 
 Languages: `en` English, `hi` Hindi, `bn` Bengali, `gu` Gujarati, `kn` Kannada, `ml` Malayalam, `mr` Marathi, `od` Odia, `pa` Punjabi, `ta` Tamil, `te` Telugu.
@@ -106,8 +125,9 @@ Languages: `en` English, `hi` Hindi, `bn` Bengali, `gu` Gujarati, `kn` Kannada, 
 |---|---|
 | `cache/` | What Sarvam read and heard, as small text files. The same statement or clip is never paid for twice |
 | `audio/` | Only the clips that failed the check, so you can listen to them. Clips that pass are deleted. Add `--keep` to keep them all |
+| `videos/` | Dubbed copies of the demo video |
 
-Neither folder goes to GitHub, and both can be deleted at any time. To make new clips, add `--again`.
+None of these folders go to GitHub, and they can be deleted at any time. To make new clips, add `--again`.
 
 ## The web page
 
@@ -127,5 +147,6 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 - All the statements were made by scripts, and the scans and photos are imitations. A good score here does not prove that it works on a real bank's statement.
 - The answers and page text in Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu were written by AI. Nobody who speaks those languages has checked them yet. The wording is in `phrases.py` and `web/words.json`.
 - A few labels on the page stay in English in those nine languages.
+- `check_translations.py` finds sentences that say the wrong thing. It can't tell whether a correct sentence sounds natural.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
 - The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.

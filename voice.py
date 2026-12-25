@@ -56,6 +56,12 @@ def listen(path, client, language: str = "en") -> str:
                                                 mode="transcribe", language_code=f"{language}-IN").transcript
 
 
+def dictate(path, client, language: str = "en") -> str:
+    """What the person meant, without "um" and false starts. Clips must be under 30 seconds."""
+    with open(path, "rb") as f:
+        return client.dictate.transcribe(file=(Path(path).name, f, "audio/wav"), language_code=f"{language}-IN").text
+
+
 def listen_words(path, client, language: str = "en") -> list:
     """[(word, start, end)] in seconds. Clips must be under 30 seconds."""
     with open(path, "rb") as f:

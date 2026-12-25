@@ -24,6 +24,8 @@ def site(monkeypatch):
     monkeypatch.setattr(web, "listen_words", lambda path, c, language: [])
     web.asked.clear()
     web.clips.clear()
+    web.said.clear()
+    web.messages.clear()
     return TestClient(web.app)
 
 
@@ -43,7 +45,8 @@ def test_rows_are_marked_with_their_topics(site):
 def test_a_typed_and_a_spoken_question(site):
     typed = site.post("/api/ask", data={"statement": "01", "question": "What went up?"}).json()
     spoken = site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
-    typed.pop("clip"), spoken.pop("clip")  # a new one every time
+    for reply in (typed, spoken):
+        reply.pop("clip"), reply.pop("id")  # new ones every time
     assert typed == spoken and "₹499 to ₹519" in typed["answer"] and typed["audio"]
 
 
@@ -124,3 +127,32 @@ def test_every_language_can_be_asked_for(site):
     for language in PHRASES:
         assert site.post("/api/ask", data={"statement": "01", "question": "a", "language": language}).status_code == 200
         web.asked.clear()
+
+
+def test_dictate_is_tried_when_a_recording_is_unclear(site, monkeypatch):
+    monkeypatch.setattr(web, "choose_topic", lambda q, c: ("charges", 0.9) if q == "What did the bank charge?" else ("price_rises", 0.4))
+    monkeypatch.setattr(web, "dictate", lambda path, c, language: "What did the bank charge?")
+    record = lambda: site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
+    got = record()
+    assert (got["topic"], got["question"]) == ("charges", "What did the bank charge?")
+    monkeypatch.setattr(web, "dictate", lambda *a: 1 / 0)
+    assert record()["topic"] == "other"
+
+
+def test_an_answer_is_translated_once_and_nothing_else_can_be(site, monkeypatch):
+    calls = []
+    monkeypatch.setattr(web, "to_english", lambda text, language, c: calls.append(text) or ("In English", True))
+    got = site.post("/api/ask", data={"statement": "01", "question": "a", "language": "ta"}).json()
+    for _ in range(2):
+        assert site.get(f"/api/english/{got['id']}").json() == {"english": "In English", "numbers_match": True}
+    assert calls == [got["answer"]] and site.get("/api/english/made-up").status_code == 404
+
+
+def test_a_cancellation_message(site, monkeypatch):
+    calls = []
+    monkeypatch.setattr(web, "write_message", lambda s, language, c: calls.append(s["merchant"]) or "Please cancel.")
+    ask = lambda company, language="en": site.post("/api/cancel", data={"statement": "01", "company": company, "language": language})
+    assert ask("Streamkaro Media").json() == ask("Streamkaro Media").json() == {"message": "Please cancel."} and len(calls) == 1
+    assert ask("My Bank").status_code == 404 and ask("Streamkaro Media", "xx").status_code == 422
+    monkeypatch.setattr(web, "write_message", lambda *a: 1 / 0)
+    assert ask("Khabar Plus News").status_code == 502

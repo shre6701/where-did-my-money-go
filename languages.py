@@ -52,3 +52,6 @@ LANGUAGES = {
 # These two voices only work on the default model. Any Hindi voice can read the other models' Malayalam and Odia.
 DEFAULT_MODEL_ONLY = {"ml", "od"}
 FALLBACK_VOICE = "aparna_hi_customer"
+# The letters each language is written in
+SCRIPTS = {"hi": "\u0900-\u097f", "mr": "\u0900-\u097f", "bn": "\u0980-\u09ff", "pa": "\u0a00-\u0a7f", "gu": "\u0a80-\u0aff", "od": "\u0b00-\u0b7f",
+           "ta": "\u0b80-\u0bff", "te": "\u0c00-\u0c7f", "kn": "\u0c80-\u0cff", "ml": "\u0d00-\u0d7f"}

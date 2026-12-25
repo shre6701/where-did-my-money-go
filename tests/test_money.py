@@ -167,3 +167,10 @@ def test_payment_lines_in_the_style_of_big_banks(name):
     ("ME DC SI 524181XXXXXX4471 DHUNBOX SI", "DHUNBOX"), ("ACH D- TP ACH SURAKSHA LIFE-1234567890", "SURAKSHA LIFE")])
 def test_names_in_the_style_of_big_banks(line, name):
     assert money.merchant(line) == name and money.is_automatic(line)
+
+
+def test_charges_in_the_style_of_big_banks_are_named():
+    from answers import answer
+    rows = json.loads((Path(__file__).parents[1] / "data" / "bank_style" / "locked.json").read_text(encoding="utf-8"))["transactions"]
+    said = answer("charges", rows)
+    assert "₹531 for a failed autopay" in said and "₹17.70 for SMS alerts" in said and "₹41.30 for another charge" in said

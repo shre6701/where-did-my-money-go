@@ -7,7 +7,7 @@ from check_voice import indian
 from money import find_fees, find_subscriptions
 from phrases import PHRASES
 
-KINDS = {"RTN": 0, "MIN BAL": 1, "AMB": 1, "DEBIT CARD": 2, "SMS": 3}  # how a charge is written -> its place in "kinds"
+KINDS = {"RTN": 0, "RETURN": 0, "MIN BAL": 1, "AMB": 1, "DEBIT CARD": 2, "SMS": 3, "ALERT": 3}  # how a charge is written -> its place in "kinds"
 MOST_SPOKEN = 4  # longer lists are hard to follow by ear
 
 

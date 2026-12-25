@@ -1,6 +1,6 @@
 """Make two statements to try with mine.py. Their payment lines copy the style of two big Indian banks.
 
-    pip install pypdfium2 pillow numpy pypdf
+    pip install pypdfium2 pillow numpy pypdf cryptography
     python make_bank_style.py
 
     data/bank_style/locked.pdf    a PDF with the password sample2026
@@ -87,7 +87,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     first, second = locked(), photo()
     writer = pypdf.PdfWriter(clone_from=io.BytesIO(clean_pdf(first, "seven_columns")))
-    writer.encrypt(PASSWORD, algorithm="RC4-128")
+    writer.encrypt(PASSWORD, algorithm="AES-256")
     writer.write(str(OUT / "locked.pdf"))
     pages = pypdfium2.PdfDocument(clean_pdf(second, "one_amount"))
     if len(pages) != 1:

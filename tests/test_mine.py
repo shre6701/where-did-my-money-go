@@ -26,31 +26,53 @@ web.speak = speak
 before = set(Path("cache").glob("*")) if Path("cache").exists() else set()
 site = TestClient(web.app, base_url="http://localhost:8000")
 add = lambda content, password="", **kw: site.post("/api/mine", files={"file": ("ACCOUNT 1234.pdf", content)}, data={"password": password}, **kw)
+read = lambda number: site.post(f"/api/mine/{number}/read")
+def fresh(content, password=""):
+    mine.known.clear()
+    number = add(content, password).json()["id"]
+    return number, read(number)
 
 assert site.get("/setup.json").json()["own"] is True
-got = add(path.read_bytes()).json()
-assert (got["read"], got["doubtful"], got["undated"]) == (44, 0, 0), got
+number = add(path.read_bytes()).json()["id"]
+assert sent == [] and site.get(f"/mine/{number}/page.jpg").content[:2] == b"\xff\xd8" and site.get(f"/mine/{number}/file").content[:4] == b"%PDF"  # shown before Sarvam sees it
+assert read(number).json() == {"read": 44, "doubtful": 0, "undated": 0}
 assert "ACCOUNT" not in str(sent[0]["file"][0][0]) and "DD/MM/YYYY" not in sent[0]["schema"]
-assert len(site.get("/api/statement/" + got["id"]).json()["rows"]) == 44
-assert "3 subscriptions" in site.post("/api/ask", data={"statement": got["id"], "question": "a"}).json()["answer"]
-assert site.get("/statement/" + got["id"] + ".pdf").status_code == 404
+assert len(site.get("/api/statement/" + number).json()["rows"]) == 44
+assert "3 subscriptions" in site.post("/api/ask", data={"statement": number, "question": "a"}).json()["answer"]
+
+again = add(path.read_bytes()).json()["id"]
+assert read(again).json()["read"] == 44 and len(sent) == 1  # the same file is not paid for twice
+assert site.get("/api/statement/" + number).status_code == site.get(f"/mine/{number}/file").status_code == 404  # the first one is forgotten
 
 w = pypdf.PdfWriter(clone_from=str(path)); w.encrypt("", "owner", algorithm="RC4-128"); half = io.BytesIO(); w.write(half)
-assert add(half.getvalue()).status_code == 200 and not pypdf.PdfReader(io.BytesIO(sent[-1]["file"][0][1])).is_encrypted
-w = pypdf.PdfWriter(clone_from=str(path)); w.encrypt("abcd1234", algorithm="RC4-128"); locked = io.BytesIO(); w.write(locked); locked = locked.getvalue()
-n = len(sent)
-assert "locked" in add(locked).json()["detail"] and "password didn" in add(locked, "nope").json()["detail"] and len(sent) == n
-assert add(locked, "abcd1234").status_code == 200 and not pypdf.PdfReader(io.BytesIO(sent[-1]["file"][0][1])).is_encrypted
-assert site.get("/api/statement/" + got["id"]).status_code == 404   # the first statement is forgotten
-assert add(b"hello").status_code == 422 and add(b"0" * (mine.MAX_FILE + 1)).status_code == 413
-assert add(b"\x89PNG....").status_code == 200 and sent[-1]["file"][0][2] == "image/png"
+assert fresh(half.getvalue())[1].status_code == 200 and not pypdf.PdfReader(io.BytesIO(sent[-1]["file"][0][1])).is_encrypted
+locked, n = Path("data/bank_style/locked.pdf").read_bytes(), len(sent)
+assert b"AESV3" in locked
+for password, words in (("", "locked"), ("nope", "password didn")):
+    got = add(locked, password); assert got.status_code == 423 and words in got.json()["detail"]
+assert len(sent) == n and fresh(locked, "sample2026")[1].status_code == 200 and not pypdf.PdfReader(io.BytesIO(sent[-1]["file"][0][1])).is_encrypted
+
+photo = Path("data/bank_style/photo.jpg").read_bytes()
+fresh(photo); assert sent[-1]["file"][0][1:] == (photo, "image/jpeg")
+from PIL import Image
+sideways, exif = io.BytesIO(), Image.Exif(); exif[0x0112] = 6; exif[0x010F] = "PHONE"; Image.new("RGB", (40, 20)).save(sideways, "JPEG", exif=exif)
+fresh(sideways.getvalue()); out = Image.open(io.BytesIO(sent[-1]["file"][0][1])); assert out.size == (20, 40) and not out.getexif()
+assert add(b"hello").status_code == add(b"\x89PNG....").status_code == 422 and add(b"0" * (mine.MAX_FILE + 1)).status_code == 413
+
+working, broken = docs.extract, True
+def extract(**kw):
+    if broken: raise RuntimeError("secret detail")
+    return working(**kw)
+docs.extract = extract
+number, got = fresh(path.read_bytes()); assert got.status_code == 502 and "secret" not in got.text and "still here" in got.text
+broken = False; assert read(number).status_code == 200  # tried again without the file
 
 rows = [dict(r) for r in key["transactions"]]; rows[5]["balance"] += 7; rows[9]["date"] = "??"
 reply["now"] = {"transactions": rows}
-got = add(path.read_bytes()).json(); assert got["doubtful"] == 2 and got["undated"] == 1
-assert site.get("/api/statement/" + got["id"]).status_code == 200
-reply["now"] = {**key, "currency": "GBP"}; assert "GBP" in add(path.read_bytes()).json()["detail"]
-reply["now"] = {"transactions": []}; assert add(path.read_bytes()).status_code == 422
+number, got = fresh(path.read_bytes()); assert (got.json()["doubtful"], got.json()["undated"]) == (2, 1)
+assert site.get("/api/statement/" + number).status_code == 200
+reply["now"] = {**key, "currency": "GBP"}; assert "GBP" in fresh(path.read_bytes())[1].json()["detail"]
+reply["now"] = {"transactions": []}; assert fresh(path.read_bytes())[1].status_code == 422
 
 assert add(path.read_bytes(), headers={"origin": "https://evil.example"}).status_code == 403
 assert TestClient(web.app, base_url="http://evil.example").get("/health").status_code == 403

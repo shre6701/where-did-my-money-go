@@ -108,7 +108,7 @@ The rules in `money.py` did badly at first, even when given the correct rows:
 | Listed as a subscription by mistake | 1 | 0 |
 | Bank charges found | 2 of 5 | 5 of 5 |
 
-Again, the fix was made with these two, so real statements will still bring surprises. The older practice sets still score the same. Sarvam has not read these two yet.
+Again, the fix was made with these two, so real statements will still bring surprises. The older practice sets still score the same. Sarvam has since read the locked PDF, and the app gave the right three charges for it. The photo has not been read by Sarvam yet.
 
 ## Does the voice say the right amount?
 
@@ -165,11 +165,11 @@ None of these folders go to GitHub, and they can be deleted at any time. To make
 
 ## Your own statement
 
-`python mine.py` opens the same page with a "Use my own statement" button. It takes a PDF, JPG or PNG in rupees, and it can open a PDF that has a password. After reading, it says how many rows may have been misread, because their balance doesn't follow from the row before.
+`python mine.py` opens the same page with an "Upload my statement" button. It takes a PDF, JPG or PNG in rupees, and it can open a PDF that has a password. After reading, it says how many rows may have been misread, because their balance doesn't follow from the row before.
 
 - **It runs only on your computer.** The public demo never loads `mine.py`, so it has no upload.
 - **Your statement does go to Sarvam**, because Document AI reads it. Sarvam's guide says files are kept for 45 days by default. The answers, with their amounts, go to Bulbul to be spoken.
-- **This program saves nothing from it.** The rows stay in memory until you stop the program. Any password is removed on your computer and is never sent.
+- **This program saves nothing from it.** The file and its rows stay in memory until you stop the program. While it runs, a file is recognised by its SHA-256 fingerprint, so opening the same one again doesn't cost credits twice. Any password is removed on your computer and is never sent.
 - **To try it with invented data**, use `data/bank_style/locked.pdf` (password `sample2026`) or `data/bank_style/photo.jpg`.
 - **It has not been tried on a real bank's statement yet.** It was tested with invented ones and a stand-in for Sarvam. Real banks write payments in ways the rules may not know.
 

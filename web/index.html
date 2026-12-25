@@ -105,9 +105,18 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .small:disabled{color:var(--soft);border-style:dashed}
 .cancel{grid-column:1/-1;margin-top:8px}.cancel p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
 .cancel textarea{display:block;width:100%;min-height:150px;resize:vertical;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:12px 14px;font:inherit;line-height:1.5}
-#own{flex:1 0 100%}@media(min-width:760px){#own{flex:none}}.tools{flex-wrap:wrap}
-dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);padding:24px}dialog::backdrop{background:#000a}
-dialog h2{margin:0 0 16px}dialog label{display:block;margin:16px 0 6px}dialog input{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:none;border:1px solid var(--quiet);border-radius:10px;padding:10px 12px}dialog p{color:var(--soft);font-size:15.5px;line-height:1.5}
+#own{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:10px;height:44px;border:0;border-radius:22px;background:var(--gold);color:#1c1503;padding:0 20px 0 16px;font-weight:600}
+#own svg,.drop svg,#eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#own:disabled{opacity:.5}
+@media(min-width:760px){#own{flex:none}}
+dialog{width:min(480px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);padding:24px}dialog::backdrop{background:#000b}
+dialog h2{margin:0 0 18px}dialog p{margin:16px 0 0;color:var(--soft);font-size:15px;line-height:1.5}dialog p.wrong{color:var(--coral);font-size:16px}
+.drop{display:grid;justify-items:center;gap:4px;padding:28px 16px;border:2px dashed var(--quiet);border-radius:14px;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.drop svg{width:34px;height:34px;stroke-width:1.5;color:var(--gold);margin-bottom:6px}.drop span{color:var(--soft);font-size:15px}
+.drop:hover,.drop.over,#minefile:focus-visible+.drop{border-color:var(--gold)}.drop.got{border-style:solid;border-color:var(--gold)}
+#passbox{margin-top:16px}#passbox label{display:block;margin-bottom:6px}.pass{position:relative}.pass input{width:100%;box-sizing:border-box;height:48px;font:inherit;color:inherit;background:none;border:1px solid var(--quiet);border-radius:12px;padding:0 54px 0 14px}
+.dots{-webkit-text-security:disc}#eye{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--soft);display:grid;place-items:center}
+.ends{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.ends button{height:46px;border:1px solid var(--quiet);border-radius:23px;background:none;padding:0 20px;font-weight:600}.ends .gold{border-color:var(--gold);background:var(--gold);color:#1c1503}.ends .gold:disabled{opacity:.45}
+.ends button{white-space:nowrap}@media(max-width:480px){.ends button{padding:0 14px}.ends .gold{flex:1}}
 .meaning{flex-basis:100%;margin:0;color:var(--text);font-size:18px;max-width:60ch}
 .retry{height:44px;border:0;border-radius:22px;background:var(--gold);color:var(--on-gold);font-weight:700;padding:0 22px}
 
@@ -132,15 +141,19 @@ dialog h2{margin:0 0 16px}dialog label{display:block;margin:16px 0 6px}dialog in
   <div class="tools">
     <label class="vh" for="pick">Statement</label><select id="pick"></select>
     <label class="vh" for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select>
-    <button class="small hide" id="own" type="button">Use my own statement</button>
+    <button class="hide" id="own" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Upload my statement</button>
   </div>
 </header>
 <dialog id="mine" aria-labelledby="mineh"><form id="mineform">
-  <h2 id="mineh">Use my own statement</h2>
-  <label for="minefile">Bank statement in rupees (PDF, JPG or PNG)</label><input id="minefile" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
-  <label for="minepass">Password, if the PDF has one</label><input id="minepass" type="password" autocomplete="off" maxlength="100">
-  <p>The file is sent to Sarvam to be read, and Sarvam keeps files for up to 45 days. The answers are sent there too, to be spoken. This program doesn't save your statement, and forgets it when you stop it.</p>
-  <div class="under"><button class="small" id="minego">Send to Sarvam and read it</button><button class="small" id="mineno" type="button">Cancel</button></div>
+  <h2 id="mineh">Upload your bank statement</h2>
+  <input class="vh" id="minefile" type="file" accept=".pdf,.jpg,.jpeg,.png">
+  <label class="drop" id="drop" for="minefile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>
+    <b id="dropname">Drop the file here, or choose one</b><span id="dropmore">PDF, JPG or PNG, up to 20 MB. In rupees.</span></label>
+  <div class="hide" id="passbox"><label for="minepass">PDF password</label>
+    <div class="pass"><input class="dots" id="minepass" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100"><button id="eye" type="button"></button></div></div>
+  <p class="wrong hide" id="minewrong" role="alert"></p>
+  <p>Sarvam reads the file and keeps it for up to 45 days. This program doesn't save it. The password stays on your computer.</p>
+  <div class="ends"><button id="mineno" type="button">Cancel</button><button class="gold" id="minego" disabled>Read my statement</button></div>
 </form></dialog>
 <main>
 <div class="lead"><div>
@@ -257,7 +270,7 @@ function words() {
   const chosen = $("pick").value || "m08";
   $("pick").replaceChildren(...Object.entries(KINDS).flatMap(([kind, ids]) => ids.map((id, i) => { const o = el("option", `${t.kinds[kind]} ${i + 1}`); o.value = id; return o; })));
   if (own) { const o = el("option", "My statement"); o.value = own.id; $("pick").prepend(o); }
-  $("pick").value = chosen; label(); if (data) draw(); setBusy(busy);
+  $("pick").value = chosen; if (!$("pick").value) $("pick").value = own.id; label(); if (data) draw(); setBusy(busy);
 }
 function draw() {
   const t = T[lang], {rows, summary} = data;
@@ -296,12 +309,15 @@ function light(which, move = true) {
   if (move) $("scroll").scrollTop = first ? Math.max(0, first.offsetTop - 90) : 0;
 }
 async function reply(r) { let j = null; try { j = await r.json(); } catch {}
-  if (!r.ok) throw new Error(typeof j?.detail === "string" ? j.detail : "Something went wrong. Please try again."); return j; }
+  if (!r.ok) throw Object.assign(new Error(typeof j?.detail === "string" ? j.detail : "Something went wrong. Please try again."), {status: r.status}); return j; }
 
-function label() { const n = $("pick").value; $("shotname").textContent = $("pick").selectedOptions[0].textContent; $("shot").href = `/statement/${n}.pdf`; $("shot").setAttribute("aria-label", T[lang].see); }
+function label() { const n = $("pick").value; $("shotname").textContent = $("pick").selectedOptions[0].textContent; $("shot").href = $("pdf").href = n === own?.id ? `/mine/${n}/file` : `/statement/${n}.pdf`; $("shot").setAttribute("aria-label", T[lang].see); }
 async function load() {
-  const id = ++loadId, n = $("pick").value, mine = n === own?.id; $("shot").classList.toggle("hide", mine); $("pdf").classList.toggle("hide", mine); data = null; topic = null; hush(); $("found").classList.add("hide"); $("pdf").href = `/statement/${n}.pdf`; if (!mine) $("shotimg").src = `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
-  try { const got = await reply(await fetch(`/api/statement/${n}`)); if (id !== loadId) return;
+  const id = ++loadId, n = $("pick").value, mine = n === own?.id; data = null; topic = null; hush(); $("found").classList.add("hide"); $("shotimg").src = mine ? `/mine/${n}/page.jpg` : `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
+  try { if (mine && !own.read) { const r = await reply(await fetch(`/api/mine/${n}/read`, {method: "POST"})), bad = r.doubtful + r.undated; own.read = true;
+      own.note = bad ? `Check this one: ${bad} of ${r.read} rows may have been misread.` : `All ${r.read} rows were read, and every balance follows from the row before.`; }
+    if (id !== loadId) return;
+    const got = await reply(await fetch(`/api/statement/${n}`)); if (id !== loadId) return;
     data = got; topic = "subscriptions"; $("found").classList.remove("hide"); draw(); light("subscriptions"); $("shot").classList.remove("reading"); stage({kind: "open"});
   } catch (e) { if (id !== loadId) return; $("shot").classList.remove("reading"); stage({kind: "error", text: e.message, retry: load}); }
   setBusy(false);
@@ -350,15 +366,24 @@ fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of 
 // Only when the page runs from mine.py, on someone's own computer.
 fetch("/setup.json").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");
   T.en.foot = "This page runs on your own computer. Sarvam reads the statement, works out the question and speaks. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."; T.hi.foot = "यह page आपके अपने computer पर चल रहा है। Sarvam statement पढ़ता है, सवाल समझता है और बोलता है। जोड़ Python करता है। आवाज़ AI की है।"; for (const c in T) if (c !== "hi") T[c].foot = T.en.foot; $("foot").textContent = T[lang].foot; }).catch(() => {});
-$("own").onclick = () => $("mine").showModal(); $("mineno").onclick = () => $("mine").close();
+const EYE = icon('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), EYEOFF = icon('<path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.5 6.7A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5-1.4M3 3l18 18"/>');
+function showPass(on) { $("minepass").classList.toggle("dots", !on); $("eye").innerHTML = on ? EYEOFF : EYE; const w = on ? "Hide the password" : "Show the password"; $("eye").setAttribute("aria-label", w); $("eye").title = w; }
+function wrong(text = "") { $("minewrong").textContent = text; $("minewrong").classList.toggle("hide", !text); }
+$("eye").onclick = () => showPass($("minepass").classList.contains("dots"));
+async function chosen() {
+  const f = $("minefile").files[0]; wrong(); $("minego").disabled = !f; $("drop").classList.toggle("got", !!f); $("minepass").value = "";
+  $("dropname").textContent = f ? f.name : "Drop the file here, or choose one"; $("dropmore").textContent = f ? `${f.size < 1e6 ? Math.ceil(f.size / 1e3) + " KB" : (f.size / 1e6).toFixed(1) + " MB"}. Tap to choose another.` : "PDF, JPG or PNG, up to 20 MB. In rupees.";
+  const locked = !!f && /\.pdf$/i.test(f.name) && f.size < 2e7 && new TextDecoder("latin1").decode(await f.arrayBuffer()).includes("/Encrypt");  // a locked PDF says so near its end
+  if (f !== $("minefile").files[0]) return; $("passbox").classList.toggle("hide", !locked); if (locked) $("minepass").focus();
+}
+$("minefile").onchange = chosen;
+for (const [on, over] of [["dragover", true], ["dragleave", false], ["drop", false]]) $("drop").addEventListener(on, e => { e.preventDefault(); $("drop").classList.toggle("over", over); if (on === "drop" && e.dataTransfer.files.length) { $("minefile").files = e.dataTransfer.files; chosen(); } });
+$("own").onclick = () => { $("mineform").reset(); showPass(false); chosen(); $("mine").showModal(); }; $("mineno").onclick = () => $("mine").close();
 $("mineform").onsubmit = async e => {
-  e.preventDefault(); const f = new FormData(); f.append("file", $("minefile").files[0]); f.append("password", $("minepass").value); $("mineform").reset(); $("mine").close();
-  const id = ++loadId; hush(); data = null; $("found").classList.add("hide"); $("shot").classList.add("hide"); stage({kind: "reading"}); setBusy(true); $("own").disabled = true;
-  try { const r = await reply(await fetch("/api/mine", {method: "POST", body: f})), bad = r.doubtful + r.undated; if (id !== loadId) return;
-    own = {id: r.id, note: bad ? `Check this one: ${bad} of ${r.read} rows may have been misread.` : `All ${r.read} rows were read, and every balance follows from the row before.`};
-    words(); $("pick").value = own.id; label(); await load(); }
-  catch (e) { stage({kind: "error", text: e.message, retry: () => $("mine").showModal()}); }
-  finally { $("own").disabled = false; setBusy(false); }
+  e.preventDefault(); const f = new FormData(); f.append("file", $("minefile").files[0]); f.append("password", $("minepass").value); wrong(); $("minego").disabled = true; $("minego").textContent = "Opening the file";
+  try { const r = await reply(await fetch("/api/mine", {method: "POST", body: f})); own = {id: r.id}; $("mineform").reset(); $("mine").close(); words(); $("pick").value = own.id; load(); }
+  catch (x) { wrong(x.message); if (x.status === 423) { $("passbox").classList.remove("hide"); $("minepass").select(); } }
+  finally { $("minego").disabled = false; $("minego").textContent = "Read my statement"; }
 };
 $("pick").onchange = load; words(); load();
 </script>

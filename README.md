@@ -96,6 +96,20 @@ What changed:
 - **Each company is followed from month to month**, even when the bank spells its name differently. Two companies with similar names stay apart, because their payments fall in the same month.
 - **Payments may come late**, as long as they are 20 to 40 days apart.
 
+## Statements in the style of big banks
+
+All the statements above use payment lines made up for this project. `data/bank_style` has two more, with lines written the way big Indian banks write them, such as `ME DC SI 524181XXXXXX4471 DHUNBOX SI` and `DEBIT-ACHDr NMNA00000000014238 KHABARDAILY-`. They come from general knowledge, not from a real person's statement, and the banks and companies are invented. One is a PDF with a password, the other a phone photo.
+
+The rules in `money.py` did badly at first, even when given the correct rows:
+
+| Two bank-style statements, correct rows used | Before | After the fix |
+|---|---|---|
+| Subscriptions found | 4 of 6 | 6 of 6 |
+| Listed as a subscription by mistake | 1 | 0 |
+| Bank charges found | 2 of 5 | 5 of 5 |
+
+Again, the fix was made with these two, so real statements will still bring surprises. The older practice sets still score the same. Sarvam has not read these two yet.
+
 ## Does the voice say the right amount?
 
 A wrong amount spoken with confidence is worse than no voice at all, so there is a test for it. Bulbul says a sentence such as "You paid ₹17.70 on 13 November". Saaras writes down what it heard. The script compares the amount and the date with what it should have said.
@@ -156,7 +170,8 @@ None of these folders go to GitHub, and they can be deleted at any time. To make
 - **It runs only on your computer.** The public demo never loads `mine.py`, so it has no upload.
 - **Your statement does go to Sarvam**, because Document AI reads it. Sarvam's guide says files are kept for 45 days by default. The answers, with their amounts, go to Bulbul to be spoken.
 - **This program saves nothing from it.** The rows stay in memory until you stop the program. Any password is removed on your computer and is never sent.
-- **It has not been tried on a real bank's statement yet.** It was tested with the invented ones and a stand-in for Sarvam. Real banks write payments in ways the rules may not know.
+- **To try it with invented data**, use `data/bank_style/locked.pdf` (password `sample2026`) or `data/bank_style/photo.jpg`.
+- **It has not been tried on a real bank's statement yet.** It was tested with invented ones and a stand-in for Sarvam. Real banks write payments in ways the rules may not know.
 
 ## The web page
 

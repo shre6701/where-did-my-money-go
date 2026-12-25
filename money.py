@@ -16,31 +16,41 @@ MONTH_MIN, MONTH_MAX = 20, 40
 OVERDUE = 35  # days since the last payment before a subscription counts as stopped
 
 # How banks write a payment that the company takes by itself. SI is a standing instruction on a card.
-AUTOMATIC = re.compile(r"AUTOPAY|MANDATE|^(ACH|NACH|ECS|SI|CARD)\b", re.I)
+AUTOMATIC = re.compile(r"AUTOPAY|MANDATE|^(ACH|ACHDR|NACH|ECS|SI|CARD)\b", re.I)
 # Also automatic, but saving or borrowing. Mutual fund payments go through a clearing corporation.
-NOT_SUBSCRIPTIONS = re.compile(r"\b(RENT|SALARY|SIP|MUTUAL FUND|CLEARING CORP\w*|EMI|LOAN)\b", re.I)
-CHARGE = re.compile(r"\b(CHR?GE?S?|CHARGES?|FEES?|PENALTY)\b", re.I)
-PAID_TO_SOMEONE = re.compile(r"^(UPI|CARD|POS|NEFT|IMPS|RTGS|SI|ACH D|NACH/|BBPS|EMI)", re.I)
+NOT_SUBSCRIPTIONS = re.compile(r"\b(RENT|SALARY|SIP|MUTUAL FUND|MF|CLEARING CORP\w*|EMI|LOAN)\b", re.I)
+CHARGE = re.compile(r"\b(CHR?GE?S?|CHARGES?|FEES?|PENALTY|MARKUP|AMC)\b", re.I)
+PAID_TO_SOMEONE = re.compile(r"^(UPI|CARD|POS|NEFT|IMPS|RTGS|SI|ACH D(?!EBIT)|ACHDR|NACH/|BBPS|EMI)", re.I)
 
-METHOD = re.compile(r"^(UPI|ACH D|ACH|NACH|ECS|SI|CARD|POS)\b[\s/-]*(AUTOPAY\b[\s/-]*)?", re.I)
+# Words some banks put before the payment method: TO TRANSFER-UPI/DR/..., DEBIT-ACHDr ..., ME DC SI ...
+BEFORE = re.compile(r"^(TO TRANSFER|BY TRANSFER|DEBIT|ME DC)[\s-]+(?=UPI|ACH|NACH|SI\b|DEBIT CARD)", re.I)
+METHOD = re.compile(r"^(UPI|ACH D|ACHDR|ACH|NACH|ECS|SI|CARD|POS)\b[\s/-]*(AUTOPAY\b[\s/-]*)?", re.I)
 CITIES = {"MUMBAI", "DELHI", "GURGAON", "GURUGRAM", "NOIDA", "BANGALORE", "BENGALURU", "CHENNAI", "HYDERABAD", "PUNE", "KOLKATA"}
+
+
+def _plain(description: str) -> str:
+    return BEFORE.sub("", re.sub(r"\s+", " ", description).strip())
 
 
 def merchant(description: str) -> str:
     """The company's name without the payment method, card number, reference and city.
 
     "SI 4387XXXXXXXX5072 AKHARPRO SOFTW MUMBAI" -> "AKHARPRO SOFTW". Short numbers stay, as in PETROL PUMP 7."""
-    text = re.sub(r"\s+", " ", description).strip().upper()
+    text = _plain(description).upper()
+    if found := re.match(r"UPI ?/ ?[DC]R ?/ ?\d+ ?/([^/]+)", text):  # UPI/DR/reference/name/bank/address/note
+        text = "UPI-" + found[1].replace("-", " ")
     if text.startswith("UPI-"):  # UPI-name-address-bank code-reference-note
         text = "UPI-" + text.split("-")[1]
-    words = [w for w in re.split(r"[\s/-]+", METHOD.sub("", text)) if sum(c.isdigit() for c in w) < 3 and "XXXX" not in w]
-    while len(words) > 1 and words[-1] in CITIES:
+    words = [w for w in re.split(r"[\s/-]+", METHOD.sub("", text)) if w and sum(c.isdigit() for c in w) < 3 and "XXXX" not in w]
+    if len(words) > 1 and words[:2] == ["TP", "ACH"]:
+        words = words[2:] or words
+    while len(words) > 1 and words[-1] in CITIES | {"SI"}:
         words.pop()
     return " ".join(words)
 
 
 def is_charge(transaction: dict) -> bool:
-    text = transaction["description"].strip()
+    text = _plain(transaction["description"])
     return transaction["debit"] > 0 and bool(CHARGE.search(text)) and not PAID_TO_SOMEONE.search(text)
 
 
@@ -52,7 +62,7 @@ def _alike(a: str, b: str) -> bool:
 
 
 def is_automatic(description: str) -> bool:
-    text = description.strip()  # spaces are ignored inside words, because a narrow column can break one: MAN DATE
+    text = _plain(description)  # spaces are ignored inside words, because a narrow column can break one: MAN DATE
     return bool(AUTOMATIC.search(text) or AUTOMATIC.search(text.replace(" ", ""))) and not NOT_SUBSCRIPTIONS.search(text)
 
 

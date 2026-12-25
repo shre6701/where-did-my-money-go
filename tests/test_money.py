@@ -1,4 +1,5 @@
 """What money.py has to do."""
+import json
 import sys
 from pathlib import Path
 
@@ -151,3 +152,18 @@ def test_bank_charges_in_other_spellings(text):
 
 def test_a_school_fee_is_not_a_bank_charge():
     assert money.find_fees([pay("2026-10-12", "ACH D- SCHOOL FEES-AAA1B877658170", 5000.0), pay("2026-10-12", "POS 4387XXXXXXXX1234 FEE COUNTER", 50.0)]) == []
+
+
+@pytest.mark.parametrize("name", ["locked", "photo"])
+def test_payment_lines_in_the_style_of_big_banks(name):
+    key = json.loads((Path(__file__).parents[1] / "data" / "bank_style" / f"{name}.json").read_text(encoding="utf-8"))
+    pays = lambda subs: sorted((s["price_rise"], s["still_active"], [(p["date"], p["amount"]) for p in s["payments"]]) for s in subs)
+    assert pays(money.find_subscriptions(key["transactions"])) == pays(key["subscriptions"])
+    assert [(f["date"], f["amount"]) for f in money.find_fees(key["transactions"])] == [(f["date"], f["amount"]) for f in key["fees"]]
+
+
+@pytest.mark.parametrize("line, name", [
+    ("TO TRANSFER-UPI/DR/630055108982/FILMGHAR/NMNA/filmghar.r/Mandate--", "FILMGHAR"), ("DEBIT-ACHDr NMNA00000000014238 KHABARDAILY-", "KHABARDAILY"),
+    ("ME DC SI 524181XXXXXX4471 DHUNBOX SI", "DHUNBOX"), ("ACH D- TP ACH SURAKSHA LIFE-1234567890", "SURAKSHA LIFE")])
+def test_names_in_the_style_of_big_banks(line, name):
+    assert money.merchant(line) == name and money.is_automatic(line)

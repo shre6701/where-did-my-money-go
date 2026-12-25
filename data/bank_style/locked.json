@@ -1,0 +1,502 @@
+{
+ "holder": "Ishaan Verma",
+ "account": "XXXXXXXX7731",
+ "opening_balance": 42816.35,
+ "transactions": [
+  {
+   "date": "2026-08-01",
+   "description": "NEFT CR-NMNA0000240-KALPNA INFOTECH PVT LTD-ISHAAN VERMA-NMNAN5202063456729",
+   "debit": 0.0,
+   "credit": 68400.0,
+   "balance": 111216.35
+  },
+  {
+   "date": "2026-08-03",
+   "description": "UPI-DEEPA NAIR-DEEPANAIR81@OKNAMUNA-NMNA0001203-620063561458-RENT",
+   "debit": 16500.0,
+   "credit": 0.0,
+   "balance": 94716.35
+  },
+  {
+   "date": "2026-08-04",
+   "description": "UPI-CHITRAPLEX-CHITRAPLEX.PAYU@NAMUNABANK-NMNA0MERUPI-620063666187-MANDATEEXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 94417.35
+  },
+  {
+   "date": "2026-08-05",
+   "description": "EMI 41870233 CHQ S4187023307 082641870233",
+   "debit": 5210.0,
+   "credit": 0.0,
+   "balance": 89207.35
+  },
+  {
+   "date": "2026-08-07",
+   "description": "ME DC SI 524181XXXXXX4471 DHUNBOX SI",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 89088.35
+  },
+  {
+   "date": "2026-08-10",
+   "description": "ACH D- TP ACH NAMUNA MF-0063875645",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 87088.35
+  },
+  {
+   "date": "2026-08-12",
+   "description": "UPI-SHREE KRUPA DAIRY-Q481203377@YBL-NMNA0YBLUPI-620064294561-PAYMENT FROM PHONE",
+   "debit": 412.0,
+   "credit": 0.0,
+   "balance": 86676.35
+  },
+  {
+   "date": "2026-08-15",
+   "description": "UPI-LOHA FITNESS CLUB-LOHAFIT@NMNA-NMNA0000091-620063980374-UPIMANDATE",
+   "debit": 1100.0,
+   "credit": 0.0,
+   "balance": 85576.35
+  },
+  {
+   "date": "2026-08-16",
+   "description": "BIL/ONL/064085103/BIJLI VITARAN/64189832",
+   "debit": 1180.0,
+   "credit": 0.0,
+   "balance": 84396.35
+  },
+  {
+   "date": "2026-08-18",
+   "description": "UPI-PADHAI PLUS-PADHAIPLUS@NMNA-NMNA0MERUPI-620064399290-MANDATEEXECUTE",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 83897.35
+  },
+  {
+   "date": "2026-08-20",
+   "description": "IB BILLPAY DR-NMNACC-552260XXXXXX9034",
+   "debit": 8420.0,
+   "credit": 0.0,
+   "balance": 75477.35
+  },
+  {
+   "date": "2026-08-22",
+   "description": "ATW-524181XXXXXX4471-S1ANPU04-PUNE",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 72477.35
+  },
+  {
+   "date": "2026-08-25",
+   "description": "POS 524181XXXXXX4471 TAZA MART PUNE",
+   "debit": 1862.0,
+   "credit": 0.0,
+   "balance": 70615.35
+  },
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NMNA0000240-KALPNA INFOTECH PVT LTD-ISHAAN VERMA-NMNAN5202071375729",
+   "debit": 0.0,
+   "credit": 68400.0,
+   "balance": 139015.35
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI-DEEPA NAIR-DEEPANAIR81@OKNAMUNA-NMNA0001203-620071480458-RENT",
+   "debit": 16500.0,
+   "credit": 0.0,
+   "balance": 122515.35
+  },
+  {
+   "date": "2026-09-04",
+   "description": "UPI-CHITRAPLEX-CHITRAPLEX.PAYU@NAMUNABANK-NMNA0MERUPI-620071585187-MANDATEEXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 122216.35
+  },
+  {
+   "date": "2026-09-05",
+   "description": "EMI 41870233 CHQ S4187023308 092641870233",
+   "debit": 5210.0,
+   "credit": 0.0,
+   "balance": 117006.35
+  },
+  {
+   "date": "2026-09-07",
+   "description": "ME DC SI 524181XXXXXX4471 DHUNBOX SI",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 116887.35
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D- TP ACH NAMUNA MF-0071794645",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 114887.35
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI-SHREE KRUPA DAIRY-Q481203377@YBL-NMNA0YBLUPI-620072213561-PAYMENT FROM PHONE",
+   "debit": 380.0,
+   "credit": 0.0,
+   "balance": 114507.35
+  },
+  {
+   "date": "2026-09-15",
+   "description": "UPI-LOHA FITNESS CLUB-LOHAFIT@NMNA-NMNA0000091-620071899374-UPIMANDATE",
+   "debit": 1100.0,
+   "credit": 0.0,
+   "balance": 113407.35
+  },
+  {
+   "date": "2026-09-16",
+   "description": "BIL/ONL/072004103/BIJLI VITARAN/72108832",
+   "debit": 1342.0,
+   "credit": 0.0,
+   "balance": 112065.35
+  },
+  {
+   "date": "2026-09-18",
+   "description": "UPI-PADHAI PLUS-PADHAIPLUS@NMNA-NMNA0MERUPI-620072318290-MANDATEEXECUTE",
+   "debit": 499.0,
+   "credit": 0.0,
+   "balance": 111566.35
+  },
+  {
+   "date": "2026-09-20",
+   "description": "IB BILLPAY DR-NMNACC-552260XXXXXX9034",
+   "debit": 11265.0,
+   "credit": 0.0,
+   "balance": 100301.35
+  },
+  {
+   "date": "2026-09-22",
+   "description": "ATW-524181XXXXXX4471-S1ANPU04-PUNE",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 98301.35
+  },
+  {
+   "date": "2026-09-25",
+   "description": "POS 524181XXXXXX4471 TAZA MART PUNE",
+   "debit": 2240.0,
+   "credit": 0.0,
+   "balance": 96061.35
+  },
+  {
+   "date": "2026-09-30",
+   "description": "INSTAALERT CHG JUL-SEP26 300926-MIR2627",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 96043.65
+  },
+  {
+   "date": "2026-09-30",
+   "description": "CREDIT INTEREST CAPITALISED",
+   "debit": 0.0,
+   "credit": 611.0,
+   "balance": 96654.65
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NMNA0000240-KALPNA INFOTECH PVT LTD-ISHAAN VERMA-NMNAN5202079294729",
+   "debit": 0.0,
+   "credit": 68400.0,
+   "balance": 165054.65
+  },
+  {
+   "date": "2026-10-03",
+   "description": "UPI-DEEPA NAIR-DEEPANAIR81@OKNAMUNA-NMNA0001203-620079399458-RENT",
+   "debit": 16500.0,
+   "credit": 0.0,
+   "balance": 148554.65
+  },
+  {
+   "date": "2026-10-04",
+   "description": "UPI-CHITRAPLEX-CHITRAPLEX.PAYU@NAMUNABANK-NMNA0MERUPI-620079504187-MANDATEEXECUTE",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 148205.65
+  },
+  {
+   "date": "2026-10-05",
+   "description": "EMI 41870233 CHQ S4187023309 102641870233",
+   "debit": 5210.0,
+   "credit": 0.0,
+   "balance": 142995.65
+  },
+  {
+   "date": "2026-10-07",
+   "description": "ME DC SI 524181XXXXXX4471 DHUNBOX SI",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 142876.65
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D- TP ACH NAMUNA MF-0079713645",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 140876.65
+  },
+  {
+   "date": "2026-10-12",
+   "description": "UPI-SHREE KRUPA DAIRY-Q481203377@YBL-NMNA0YBLUPI-620080132561-PAYMENT FROM PHONE",
+   "debit": 455.0,
+   "credit": 0.0,
+   "balance": 140421.65
+  },
+  {
+   "date": "2026-10-13",
+   "description": "ACH DEBIT RETURN CHARGES 101026 101026-MIR2628",
+   "debit": 531.0,
+   "credit": 0.0,
+   "balance": 139890.65
+  },
+  {
+   "date": "2026-10-15",
+   "description": "UPI-LOHA FITNESS CLUB-LOHAFIT@NMNA-NMNA0000091-620079818374-UPIMANDATE",
+   "debit": 1100.0,
+   "credit": 0.0,
+   "balance": 138790.65
+  },
+  {
+   "date": "2026-10-16",
+   "description": "BIL/ONL/079923103/BIJLI VITARAN/80027832",
+   "debit": 1015.0,
+   "credit": 0.0,
+   "balance": 137775.65
+  },
+  {
+   "date": "2026-10-20",
+   "description": "IB BILLPAY DR-NMNACC-552260XXXXXX9034",
+   "debit": 7391.0,
+   "credit": 0.0,
+   "balance": 130384.65
+  },
+  {
+   "date": "2026-10-22",
+   "description": "ATW-524181XXXXXX4471-S1ANPU04-PUNE",
+   "debit": 5000.0,
+   "credit": 0.0,
+   "balance": 125384.65
+  },
+  {
+   "date": "2026-10-25",
+   "description": "POS 524181XXXXXX4471 TAZA MART PUNE",
+   "debit": 1399.0,
+   "credit": 0.0,
+   "balance": 123985.65
+  },
+  {
+   "date": "2026-10-27",
+   "description": "UPI-TAZA MART-TAZAMART.REFUND@NMNA-NMNA0MERUPI-628811207731-REFUND",
+   "debit": 0.0,
+   "credit": 249.0,
+   "balance": 124234.65
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NMNA0000240-KALPNA INFOTECH PVT LTD-ISHAAN VERMA-NMNAN5202087213729",
+   "debit": 0.0,
+   "credit": 68400.0,
+   "balance": 192634.65
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI-DEEPA NAIR-DEEPANAIR81@OKNAMUNA-NMNA0001203-620087318458-RENT",
+   "debit": 16500.0,
+   "credit": 0.0,
+   "balance": 176134.65
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI-CHITRAPLEX-CHITRAPLEX.PAYU@NAMUNABANK-NMNA0MERUPI-620087423187-MANDATEEXECUTE",
+   "debit": 349.0,
+   "credit": 0.0,
+   "balance": 175785.65
+  },
+  {
+   "date": "2026-11-05",
+   "description": "EMI 41870233 CHQ S41870233010 112641870233",
+   "debit": 5210.0,
+   "credit": 0.0,
+   "balance": 170575.65
+  },
+  {
+   "date": "2026-11-07",
+   "description": "ME DC SI 524181XXXXXX4471 DHUNBOX SI",
+   "debit": 119.0,
+   "credit": 0.0,
+   "balance": 170456.65
+  },
+  {
+   "date": "2026-11-08",
+   "description": "POS 524181XXXXXX4471 GLOBAL TOYS ONLINE",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 169456.65
+  },
+  {
+   "date": "2026-11-09",
+   "description": "DC INTL POS TXN MARKUP+ST 081126-MIR2629",
+   "debit": 41.3,
+   "credit": 0.0,
+   "balance": 169415.35
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH D- TP ACH NAMUNA MF-0087632645",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 167415.35
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI-SHREE KRUPA DAIRY-Q481203377@YBL-NMNA0YBLUPI-620088051561-PAYMENT FROM PHONE",
+   "debit": 398.0,
+   "credit": 0.0,
+   "balance": 167017.35
+  },
+  {
+   "date": "2026-11-15",
+   "description": "UPI-LOHA FITNESS CLUB-LOHAFIT@NMNA-NMNA0000091-620087737374-UPIMANDATE",
+   "debit": 1100.0,
+   "credit": 0.0,
+   "balance": 165917.35
+  },
+  {
+   "date": "2026-11-16",
+   "description": "BIL/ONL/087842103/BIJLI VITARAN/87946832",
+   "debit": 876.0,
+   "credit": 0.0,
+   "balance": 165041.35
+  },
+  {
+   "date": "2026-11-20",
+   "description": "IB BILLPAY DR-NMNACC-552260XXXXXX9034",
+   "debit": 9980.0,
+   "credit": 0.0,
+   "balance": 155061.35
+  },
+  {
+   "date": "2026-11-22",
+   "description": "ATW-524181XXXXXX4471-S1ANPU04-PUNE",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 153061.35
+  },
+  {
+   "date": "2026-11-25",
+   "description": "POS 524181XXXXXX4471 TAZA MART PUNE",
+   "debit": 2075.0,
+   "credit": 0.0,
+   "balance": 150986.35
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "Chitraplex",
+   "payments": [
+    {
+     "date": "2026-08-04",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-09-04",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-10-04",
+     "amount": 349.0
+    },
+    {
+     "date": "2026-11-04",
+     "amount": 349.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "Dhunbox",
+   "payments": [
+    {
+     "date": "2026-08-07",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-09-07",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-10-07",
+     "amount": 119.0
+    },
+    {
+     "date": "2026-11-07",
+     "amount": 119.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Loha Fitness Club",
+   "payments": [
+    {
+     "date": "2026-08-15",
+     "amount": 1100.0
+    },
+    {
+     "date": "2026-09-15",
+     "amount": 1100.0
+    },
+    {
+     "date": "2026-10-15",
+     "amount": 1100.0
+    },
+    {
+     "date": "2026-11-15",
+     "amount": 1100.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Padhai Plus",
+   "payments": [
+    {
+     "date": "2026-08-18",
+     "amount": 499.0
+    },
+    {
+     "date": "2026-09-18",
+     "amount": 499.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  }
+ ],
+ "fees": [
+  {
+   "name": "INSTAALERT CHG JUL-SEP26 300926-MIR2627",
+   "date": "2026-09-30",
+   "amount": 17.7
+  },
+  {
+   "name": "ACH DEBIT RETURN CHARGES 101026 101026-MIR2628",
+   "date": "2026-10-13",
+   "amount": 531.0
+  },
+  {
+   "name": "DC INTL POS TXN MARKUP+ST 081126-MIR2629",
+   "date": "2026-11-09",
+   "amount": 41.3
+  }
+ ]
+}

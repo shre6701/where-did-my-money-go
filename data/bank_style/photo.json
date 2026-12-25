@@ -1,0 +1,248 @@
+{
+ "holder": "Meenal Shinde",
+ "account": "XXXXXXXX2096",
+ "opening_balance": 18340.5,
+ "transactions": [
+  {
+   "date": "2026-09-02",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N055008991*SAFAR TRAVELS LLP--",
+   "debit": 0.0,
+   "credit": 41250.0,
+   "balance": 59590.5
+  },
+  {
+   "date": "2026-09-04",
+   "description": "TO TRANSFER-UPI/DR/630055108982/FILMGHAR/NMNA/filmghar.r/Mandate--",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 59391.5
+  },
+  {
+   "date": "2026-09-05",
+   "description": "TO TRANSFER-UPI/DR/630055208973/ANIL SHI/NMNA/anil.shind/Room rent--",
+   "debit": 9000.0,
+   "credit": 0.0,
+   "balance": 50391.5
+  },
+  {
+   "date": "2026-09-09",
+   "description": "DEBIT-ACHDr NMNA00000000014238 KHABARDAILY-",
+   "debit": 149.0,
+   "credit": 0.0,
+   "balance": 50242.5
+  },
+  {
+   "date": "2026-09-11",
+   "description": "TO TRANSFER-UPI/DR/630055308964/JALPAN C/NMNA/q90211834@/Payment--",
+   "debit": 240.0,
+   "credit": 0.0,
+   "balance": 50002.5
+  },
+  {
+   "date": "2026-09-14",
+   "description": "DEBIT-ACHDr NMNA00000000090071 NAMUNA MUTUAL FUND-",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 49002.5
+  },
+  {
+   "date": "2026-09-19",
+   "description": "ATM WDL-ATM CASH 9955 NASHIK ROAD NASHIK--",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 47002.5
+  },
+  {
+   "date": "2026-09-23",
+   "description": "TO TRANSFER-UPI/DR/630055508946/PRIYA MA/NMNA/priya.mano/UPI--",
+   "debit": 600.0,
+   "credit": 0.0,
+   "balance": 46402.5
+  },
+  {
+   "date": "2026-09-25",
+   "description": "CREDIT INTEREST--",
+   "debit": 0.0,
+   "credit": 214.0,
+   "balance": 46616.5
+  },
+  {
+   "date": "2026-10-02",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N061109991*SAFAR TRAVELS LLP--",
+   "debit": 0.0,
+   "credit": 41250.0,
+   "balance": 87866.5
+  },
+  {
+   "date": "2026-10-04",
+   "description": "TO TRANSFER-UPI/DR/630061209982/FILMGHAR/NMNA/filmghar.r/Mandate--",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 87667.5
+  },
+  {
+   "date": "2026-10-05",
+   "description": "TO TRANSFER-UPI/DR/630061309973/ANIL SHI/NMNA/anil.shind/Room rent--",
+   "debit": 9000.0,
+   "credit": 0.0,
+   "balance": 78667.5
+  },
+  {
+   "date": "2026-10-09",
+   "description": "DEBIT-ACHDr NMNA00000000014238 KHABARDAILY-",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 78468.5
+  },
+  {
+   "date": "2026-10-11",
+   "description": "TO TRANSFER-UPI/DR/630061409964/JALPAN C/NMNA/q90211834@/Payment--",
+   "debit": 185.0,
+   "credit": 0.0,
+   "balance": 78283.5
+  },
+  {
+   "date": "2026-10-14",
+   "description": "DEBIT-ACHDr NMNA00000000090071 NAMUNA MUTUAL FUND-",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 77283.5
+  },
+  {
+   "date": "2026-10-19",
+   "description": "ATM WDL-ATM CASH 9955 NASHIK ROAD NASHIK--",
+   "debit": 1500.0,
+   "credit": 0.0,
+   "balance": 75783.5
+  },
+  {
+   "date": "2026-10-21",
+   "description": "DEBIT-DEBIT CARD AMC 2026-27--",
+   "debit": 236.0,
+   "credit": 0.0,
+   "balance": 75547.5
+  },
+  {
+   "date": "2026-10-23",
+   "description": "TO TRANSFER-UPI/DR/630061609946/PRIYA MA/NMNA/priya.mano/UPI--",
+   "debit": 250.0,
+   "credit": 0.0,
+   "balance": 75297.5
+  },
+  {
+   "date": "2026-11-02",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N067210991*SAFAR TRAVELS LLP--",
+   "debit": 0.0,
+   "credit": 41250.0,
+   "balance": 116547.5
+  },
+  {
+   "date": "2026-11-04",
+   "description": "TO TRANSFER-UPI/DR/630067310982/FILMGHAR/NMNA/filmghar.r/Mandate--",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 116348.5
+  },
+  {
+   "date": "2026-11-05",
+   "description": "TO TRANSFER-UPI/DR/630067410973/ANIL SHI/NMNA/anil.shind/Room rent--",
+   "debit": 9000.0,
+   "credit": 0.0,
+   "balance": 107348.5
+  },
+  {
+   "date": "2026-11-09",
+   "description": "DEBIT-ACHDr NMNA00000000014238 KHABARDAILY-",
+   "debit": 199.0,
+   "credit": 0.0,
+   "balance": 107149.5
+  },
+  {
+   "date": "2026-11-11",
+   "description": "TO TRANSFER-UPI/DR/630067510964/JALPAN C/NMNA/q90211834@/Payment--",
+   "debit": 310.0,
+   "credit": 0.0,
+   "balance": 106839.5
+  },
+  {
+   "date": "2026-11-14",
+   "description": "DEBIT-ACHDr NMNA00000000090071 NAMUNA MUTUAL FUND-",
+   "debit": 1000.0,
+   "credit": 0.0,
+   "balance": 105839.5
+  },
+  {
+   "date": "2026-11-16",
+   "description": "SMS CHARGES--",
+   "debit": 14.16,
+   "credit": 0.0,
+   "balance": 105825.34
+  },
+  {
+   "date": "2026-11-19",
+   "description": "ATM WDL-ATM CASH 9955 NASHIK ROAD NASHIK--",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 102825.34
+  },
+  {
+   "date": "2026-11-23",
+   "description": "TO TRANSFER-UPI/DR/630067710946/PRIYA MA/NMNA/priya.mano/UPI--",
+   "debit": 1200.0,
+   "credit": 0.0,
+   "balance": 101625.34
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "Filmghar",
+   "payments": [
+    {
+     "date": "2026-09-04",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-10-04",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-04",
+     "amount": 199.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "Khabar Daily",
+   "payments": [
+    {
+     "date": "2026-09-09",
+     "amount": 149.0
+    },
+    {
+     "date": "2026-10-09",
+     "amount": 199.0
+    },
+    {
+     "date": "2026-11-09",
+     "amount": 199.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "DEBIT-DEBIT CARD AMC 2026-27--",
+   "date": "2026-10-21",
+   "amount": 236.0
+  },
+  {
+   "name": "SMS CHARGES--",
+   "date": "2026-11-16",
+   "amount": 14.16
+  }
+ ]
+}

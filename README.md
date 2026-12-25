@@ -13,7 +13,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
-| Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | Typed questions work in English. Hindi and recorded questions have not been run on the real service yet |
+| Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
 ## How it works

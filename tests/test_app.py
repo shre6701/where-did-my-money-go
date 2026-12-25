@@ -129,7 +129,7 @@ def test_every_language_can_be_asked_for(site):
 
 def test_dictate_is_tried_when_a_recording_is_unclear(site, monkeypatch):
     monkeypatch.setattr(web, "choose_topic", lambda q, c, language: ("charges", 0.9) if q == "What did the bank charge?" else ("price_rises", 0.4))
-    monkeypatch.setattr(web, "dictate", lambda path, c, language: "What did the bank charge?")
+    monkeypatch.setattr(web, "dictate", lambda path, c, language, rules: "What did the bank charge?")
     record = lambda: site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
     got = record()
     assert (got["topic"], got["question"]) == ("charges", "What did the bank charge?")

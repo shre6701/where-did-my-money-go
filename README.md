@@ -14,10 +14,10 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
-| Trying again when a recorded question is unclear | Dictate | Built and tested with stand-ins. Not run on the real service yet |
+| Trying again when a recorded question is unclear | Dictate | Dictate works in the comparison below. This step on the web page has only been tested with stand-ins |
 | Turning questions into English before matching them | Sarvam Translate | Works on the live site. See "Why questions are translated first" |
 | Writing a message to cancel a subscription | Sarvam 105B | Works on the live site. Tried in 8 languages on 25 December, each with the right company, amount and date. Speakers of the languages have not checked the wording |
-| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | First run done, a draw. See "Saaras or Dictate?" |
+| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | Done. See "Saaras or Dictate?" |
 | Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
@@ -47,17 +47,20 @@ Both turn speech into text. Saaras writes down what it hears. Dictate writes dow
 
 `compare_listening.py` tests that choice. Both listen to the same clips: spoken clearly, with background noise, and with the person changing their mind halfway. The score is how often the question reaches the right topic, because that decides the answer. It also records the time each one takes. The speaker is a computer voice, so real people will be harder for both.
 
-First run, 25 December 2026, in English, Hindi and Tamil:
+Run on 25 December 2026 in English, Hindi and Tamil. "Dictate, told" is Dictate with an instruction to write only the question the person ended with. The time is for each clip.
 
-| Question | Clips | Saaras: right topic | Dictate: right topic | Saaras: seconds each | Dictate: seconds each |
-|---|---|---|---|---|---|
-| clean | 12 | 12 | 12 | 0.5 | 0.6 |
-| hiss | 12 | 12 | 12 | 0.4 | 0.6 |
-| changed | 8 | 7 | 7 | 0.4 | 0.6 |
+| Question | Clips | Saaras | Dictate | Dictate, told |
+|---|---|---|---|---|
+| clean | 12 | 12 right, 0.4 s | 12 right, 0.6 s | 12 right, 0.7 s |
+| hiss | 12 | 12 right, 0.4 s | 12 right, 0.6 s | 12 right, 0.7 s |
+| loud hiss | 12 | 11 right, 0.4 s | 11 right, 0.5 s | 9 right, 0.7 s |
+| changed | 16 | 13 right, 0.4 s | 14 right, 0.6 s | 16 right, 0.8 s |
 
-A draw, with Saaras a little faster. Both missed the same Hindi clip, "which subscription, oh no, how much did the bank charge?". Dictate kept the part the person took back, so its text was the same as Saaras's. Prism was 79% sure of the wrong topic, so the app would not have tried Dictate either.
+- **When people change their mind, the instruction helps.** Without it, Dictate often kept the part they took back.
+- **In loud noise, the instruction hurts.** Twice, Dictate wrote "not mentioned" instead of a question.
+- **So the app uses both.** Saaras listens first because it is faster and did better in noise than Dictate with the instruction. If Prism is less than 60% sure of the topic, Dictate listens again with the instruction. Going by the log, this would get 15 of the 16 changed questions right. The last one is still wrong, because Prism was 79% sure of the wrong topic.
 
-That test was too easy to separate the two. The script now also has noise louder than the voice, twice as many changes of mind, and a third entry: Dictate told to write only the question the person ended with. This harder version has not been run yet.
+These are small numbers, and the voice is a computer's. An easier version of the test, run earlier the same day, was a draw at 31 of 32 each. The combined setup has not been tried with a real person's voice yet.
 
 ## Practice score
 
@@ -162,7 +165,7 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 - In Bengali, Gujarati, Kannada and Malayalam, ₹1,073 came back as $1,073. The script only compared numbers, so it said "ok". Now it checks the ₹ sign too. The "In English" button on the page no longer uses a translation: Python writes the English answer from the same numbers.
 - "None of your subscriptions got more expensive" often came back as "is not expensive". That sentence now says "the price has not gone up" in six languages. Two other sentences were reworded as well, one in Gujarati and one in Malayalam.
 
-The reworded sentences have not been checked again yet.
+A second run gave the same four $ signs, now caught, so 86 of 90 passed. The reworded sentences came back with the right meaning, except the Kannada one ("none of your subscription prices are high"), which has been reworded again and not rechecked.
 
 ## Limits
 

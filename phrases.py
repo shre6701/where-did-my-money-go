@@ -41,7 +41,7 @@ PHRASES = {
     "kn": dict(
         months="ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್", day="{m} {d}", and_=" ಮತ್ತು ", more="ಇನ್ನೂ {n}",
         subs="ನೀವು {n} subscription ಗಾಗಿ ತಿಂಗಳಿಗೆ {total} ಪಾವತಿಸುತ್ತೀರಿ: {items}.", no_subs="ಚಾಲ್ತಿಯಲ್ಲಿರುವ ಯಾವುದೇ subscription ಸಿಗಲಿಲ್ಲ.",
-        rise="{name} {a} ರಿಂದ {b} ಗೆ ಏರಿದೆ.", no_rise="ನಿಮ್ಮ ಯಾವುದೇ subscription ಬೆಲೆ ಹೆಚ್ಚಾಗಿಲ್ಲ.",
+        rise="{name} {a} ರಿಂದ {b} ಗೆ ಏರಿದೆ.", no_rise="ನಿಮ್ಮ ಯಾವುದೇ subscription ಬೆಲೆ ಏರಿಲ್ಲ.",
         gone="{name} ಕೊನೆಯ ಬಾರಿ {day} ರಂದು ಹಣ ತೆಗೆದುಕೊಂಡಿತ್ತು, ಆದ್ದರಿಂದ ಅದು ನಿಂತಂತೆ ಕಾಣುತ್ತದೆ.", no_gone="ಯಾವುದೇ subscription ನಿಂತಿಲ್ಲ.",
         fees="ಬ್ಯಾಂಕ್ ಒಟ್ಟು {total} charge ತೆಗೆದುಕೊಂಡಿದೆ: {items}.", no_fees="ಬ್ಯಾಂಕ್ ಯಾವುದೇ charge ತೆಗೆದುಕೊಂಡಿಲ್ಲ.", fee="{day} ರಂದು {kind} {amount}",
         kinds=("autopay ವಿಫಲವಾದ ಕಾರಣ", "ಕಡಿಮೆ balance ಗಾಗಿ", "debit card ಗಾಗಿ", "SMS alerts ಗಾಗಿ", "ಇತರ charge"),

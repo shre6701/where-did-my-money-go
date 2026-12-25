@@ -26,7 +26,7 @@ from cancel import write_message
 from money import find_fees, find_subscriptions, is_charge, merchant
 from phrases import PHRASES
 from read_statement import read_statement
-from voice import connect, dictate, listen, listen_words, speak
+from voice import FINAL_QUESTION, connect, dictate, listen, listen_words, speak
 
 HERE = Path(__file__).parent
 # 01 to 10 are the easy ones, m01 to m09 the messy ones. The test sets are not here.
@@ -147,9 +147,9 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
                 if not question.strip():
                     raise HTTPException(422, "I couldn't hear a question. Please try again.")
             topic, sure = choose_topic(question, client(), language)
-            if audio and sure < SURE_ENOUGH:  # people start again halfway. Dictate keeps only what they meant
+            if audio and sure < SURE_ENOUGH:  # people start again halfway. Dictate is told to keep only the question they ended with
                 try:
-                    meant = dictate(clip, client(), language)
+                    meant = dictate(clip, client(), language, FINAL_QUESTION)
                     again = choose_topic(meant, client(), language) if meant.strip() else ("other", 0)
                     if again[1] >= SURE_ENOUGH:
                         question, (topic, sure) = meant, again

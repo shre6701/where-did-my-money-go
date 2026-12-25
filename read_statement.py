@@ -63,13 +63,17 @@ def clean(result: dict) -> dict:
 def rows_that_dont_add_up(statement: dict) -> list:
     """Row numbers where the balance doesn't follow from the row before.
 
+    Some banks print the newest row first, so the rows are tried in both directions.
     This finds reading mistakes without an answer key, so it also works on a statement nobody has checked."""
-    bad, before = [], statement["opening_balance"]
-    for i, r in enumerate(statement["transactions"]):
-        if abs(before - r["debit"] + r["credit"] - r["balance"]) > 0.01:
-            bad.append(i)
-        before = r["balance"]
-    return bad
+    def check(rows):
+        bad, before = [], statement["opening_balance"]
+        for i, r in rows:
+            if abs(before - r["debit"] + r["credit"] - r["balance"]) > 0.01:
+                bad.append(i)
+            before = r["balance"]
+        return sorted(bad)
+    rows = list(enumerate(statement["transactions"]))
+    return min(check(rows), check(rows[::-1]), key=len)
 
 
 def read_statement(path, client=None, mode: str = "basic", wait: float = 3) -> dict:

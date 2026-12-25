@@ -1,0 +1,510 @@
+{
+ "holder": "Arjun Mehta",
+ "account": "XXXXXXXX5504",
+ "opening_balance": 95545.36,
+ "transactions": [
+  {
+   "date": "2026-08-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL AUG26-ALT1D311841120",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 166545.36
+  },
+  {
+   "date": "2026-08-01",
+   "description": "POS 4387XXXXXXXX6635 AUTO 4 U",
+   "debit": 698.0,
+   "credit": 0.0,
+   "balance": 165847.36
+  },
+  {
+   "date": "2026-08-04",
+   "description": "UPI-FARHAN QURESHI-farhan97@namuna-NMNA0204429-932360366897-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 144847.36
+  },
+  {
+   "date": "2026-08-04",
+   "description": "UPI-AUTO 4 U-auto@namuna-NMNA0118436-001117723898-UPI",
+   "debit": 1583.0,
+   "credit": 0.0,
+   "balance": 143264.36
+  },
+  {
+   "date": "2026-08-04",
+   "description": "UPI-BOOK CORNER-book@namuna-NMNA0889248-830641191737-UPI",
+   "debit": 648.0,
+   "credit": 0.0,
+   "balance": 142616.36
+  },
+  {
+   "date": "2026-08-05",
+   "description": "EMI 94780028 CHQ S94780028 0826758002",
+   "debit": 4120.0,
+   "credit": 0.0,
+   "balance": 138496.36
+  },
+  {
+   "date": "2026-08-05",
+   "description": "POS 4387XXXXXXXX1046 HOTEL SAGAR 21",
+   "debit": 2810.0,
+   "credit": 0.0,
+   "balance": 135686.36
+  },
+  {
+   "date": "2026-08-07",
+   "description": "POS 4387XXXXXXXX7738 FRESH BASKET",
+   "debit": 2709.0,
+   "credit": 0.0,
+   "balance": 132977.36
+  },
+  {
+   "date": "2026-08-10",
+   "description": "ACH D- KHELZONE SPORTS-SMT6B876018649",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 132328.36
+  },
+  {
+   "date": "2026-08-10",
+   "description": "SI 4387XXXXXXXX8373 AKHARPRO SOFTWARE MUMBAI",
+   "debit": 420.0,
+   "credit": 0.0,
+   "balance": 131908.36
+  },
+  {
+   "date": "2026-08-10",
+   "description": "UPI-YOGANEST ST-yoganest@namuna-NMNA0155382-739933083113-MANDATE EXECUTE",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 130658.36
+  },
+  {
+   "date": "2026-08-11",
+   "description": "UPI-TEZNET BROADB-teznet@namuna-NMNA0857397-001743529990-MANDATE EXECUTE",
+   "debit": 899.0,
+   "credit": 0.0,
+   "balance": 129759.36
+  },
+  {
+   "date": "2026-08-11",
+   "description": "POS 4387XXXXXXXX7229 CITY MEDICOS",
+   "debit": 2190.0,
+   "credit": 0.0,
+   "balance": 127569.36
+  },
+  {
+   "date": "2026-08-12",
+   "description": "ACH D- SANGEETGO MUSIC-FXT8C104104838",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 127470.36
+  },
+  {
+   "date": "2026-08-17",
+   "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0315819-879546642366-UPI",
+   "debit": 2085.0,
+   "credit": 0.0,
+   "balance": 125385.36
+  },
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL SEP26-UZK4J310772831",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 196385.36
+  },
+  {
+   "date": "2026-09-03",
+   "description": "UPI-FARHAN QURESHI-farhan97@namuna-NMNA0403777-816383785276-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 175385.36
+  },
+  {
+   "date": "2026-09-05",
+   "description": "EMI 94780028 CHQ S94780028 0926432510",
+   "debit": 4120.0,
+   "credit": 0.0,
+   "balance": 171265.36
+  },
+  {
+   "date": "2026-09-07",
+   "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0358906-015945872327-UPI",
+   "debit": 1943.0,
+   "credit": 0.0,
+   "balance": 169322.36
+  },
+  {
+   "date": "2026-09-10",
+   "description": "SI 4387XXXXXXXX9492 AKHARPRO SOFTWARE MUMBAI",
+   "debit": 420.0,
+   "credit": 0.0,
+   "balance": 168902.36
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0654056-120015215959-UPI",
+   "debit": 1102.0,
+   "credit": 0.0,
+   "balance": 167800.36
+  },
+  {
+   "date": "2026-09-12",
+   "description": "ACH D- SANGEET GO-AFG6F543202777",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 167701.36
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI-YOGANEST ST-yoganest@namuna-NMNA0607851-840575466254-MANDATE EXECUTE",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 166451.36
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0426379-218039552387-UPI",
+   "debit": 1519.0,
+   "credit": 0.0,
+   "balance": 164932.36
+  },
+  {
+   "date": "2026-09-13",
+   "description": "ACH D- KHELZONE-ZKA4D542037170",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 164283.36
+  },
+  {
+   "date": "2026-09-14",
+   "description": "POS 4387XXXXXXXX1621 CITY MEDICOS",
+   "debit": 2376.0,
+   "credit": 0.0,
+   "balance": 161907.36
+  },
+  {
+   "date": "2026-09-15",
+   "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0731701-320518491715-UPI",
+   "debit": 759.0,
+   "credit": 0.0,
+   "balance": 161148.36
+  },
+  {
+   "date": "2026-09-16",
+   "description": "POS 4387XXXXXXXX1903 CITY MEDICOS",
+   "debit": 768.0,
+   "credit": 0.0,
+   "balance": 160380.36
+  },
+  {
+   "date": "2026-09-17",
+   "description": "UPI-TEZNET BROADB-teznet@namuna-NMNA0493486-429266317119-MANDATE EXECUTE",
+   "debit": 899.0,
+   "credit": 0.0,
+   "balance": 159481.36
+  },
+  {
+   "date": "2026-09-18",
+   "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0307827-458073956192-UPI",
+   "debit": 3081.0,
+   "credit": 0.0,
+   "balance": 156400.36
+  },
+  {
+   "date": "2026-09-24",
+   "description": "POS 4387XXXXXXXX8761 RAILWAY TICKETS",
+   "debit": 144.0,
+   "credit": 0.0,
+   "balance": 156256.36
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL OCT26-MTU0K408711315",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 227256.36
+  },
+  {
+   "date": "2026-10-05",
+   "description": "UPI-FARHAN QURESHI-farhan97@namuna-NMNA0796562-369871690195-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 206256.36
+  },
+  {
+   "date": "2026-10-05",
+   "description": "EMI 94780028 CHQ S94780028 1026427327",
+   "debit": 4120.0,
+   "credit": 0.0,
+   "balance": 202136.36
+  },
+  {
+   "date": "2026-10-06",
+   "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0051128-227265685126-UPI",
+   "debit": 2409.0,
+   "credit": 0.0,
+   "balance": 199727.36
+  },
+  {
+   "date": "2026-10-09",
+   "description": "ACH D- KHELZONE SPORTS-DTS9E047495491",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 199078.36
+  },
+  {
+   "date": "2026-10-11",
+   "description": "SI 4387XXXXXXXX1229 AKHARPRO SOFTWARE MUMBAI",
+   "debit": 420.0,
+   "credit": 0.0,
+   "balance": 198658.36
+  },
+  {
+   "date": "2026-10-11",
+   "description": "ECS RTN CHRGS 6421056881 INCL GST",
+   "debit": 590.0,
+   "credit": 0.0,
+   "balance": 198068.36
+  },
+  {
+   "date": "2026-10-12",
+   "description": "ACH D- SANGEETGO-XTC9F364299270",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 197969.36
+  },
+  {
+   "date": "2026-10-12",
+   "description": "UPI-YOGANEST ST-yoganest@namuna-NMNA0944610-014289965059-MANDATE EXECUTE",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 196719.36
+  },
+  {
+   "date": "2026-10-12",
+   "description": "POS 4387XXXXXXXX2152 FRESH BASKET",
+   "debit": 2838.0,
+   "credit": 0.0,
+   "balance": 193881.36
+  },
+  {
+   "date": "2026-10-13",
+   "description": "UPI-SHREE GENERAL STORES-shree@namuna-NMNA0892418-728641873452-UPI",
+   "debit": 881.0,
+   "credit": 0.0,
+   "balance": 193000.36
+  },
+  {
+   "date": "2026-10-16",
+   "description": "UPI-CITY MEDICOS-city@namuna-NMNA0585528-172460955680-UPI",
+   "debit": 57.0,
+   "credit": 0.0,
+   "balance": 192943.36
+  },
+  {
+   "date": "2026-10-17",
+   "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0682079-999202136138-UPI",
+   "debit": 2195.0,
+   "credit": 0.0,
+   "balance": 190748.36
+  },
+  {
+   "date": "2026-10-17",
+   "description": "POS 4387XXXXXXXX1947 BOOK CORNER",
+   "debit": 1407.0,
+   "credit": 0.0,
+   "balance": 189341.36
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL NOV26-WSS5C047034677",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 260341.36
+  },
+  {
+   "date": "2026-11-03",
+   "description": "UPI-FARHAN QURESHI-farhan97@namuna-NMNA0225315-791722946507-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 239341.36
+  },
+  {
+   "date": "2026-11-03",
+   "description": "SI 4387XXXXXXXX4874 PATRIKA ANNUAL PLAN DELHI",
+   "debit": 1499.0,
+   "credit": 0.0,
+   "balance": 237842.36
+  },
+  {
+   "date": "2026-11-05",
+   "description": "EMI 94780028 CHQ S94780028 1126318617",
+   "debit": 4120.0,
+   "credit": 0.0,
+   "balance": 233722.36
+  },
+  {
+   "date": "2026-11-09",
+   "description": "ACH D- KHELZONE SPO-WMU8J211675241",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 233073.36
+  },
+  {
+   "date": "2026-11-09",
+   "description": "SI 4387XXXXXXXX5448 AKHARPRO SOFTWARE MUMBAI",
+   "debit": 420.0,
+   "credit": 0.0,
+   "balance": 232653.36
+  },
+  {
+   "date": "2026-11-10",
+   "description": "UPI-YOGANEST ST-yoganest@namuna-NMNA0101015-129337058340-MANDATE EXECUTE",
+   "debit": 1280.0,
+   "credit": 0.0,
+   "balance": 231373.36
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ACH D- SANGEETGO MUSIC-AHZ9C647139850",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 231274.36
+  },
+  {
+   "date": "2026-11-28",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0603766-953523999584-UPI",
+   "debit": 2262.0,
+   "credit": 0.0,
+   "balance": 229012.36
+  },
+  {
+   "date": "2026-11-28",
+   "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0159011-473021123860-UPI",
+   "debit": 1512.0,
+   "credit": 0.0,
+   "balance": 227500.36
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "AkharPro",
+   "payments": [
+    {
+     "date": "2026-08-10",
+     "amount": 420.0
+    },
+    {
+     "date": "2026-09-10",
+     "amount": 420.0
+    },
+    {
+     "date": "2026-10-11",
+     "amount": 420.0
+    },
+    {
+     "date": "2026-11-09",
+     "amount": 420.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "KhelZone",
+   "payments": [
+    {
+     "date": "2026-08-10",
+     "amount": 649.0
+    },
+    {
+     "date": "2026-09-13",
+     "amount": 649.0
+    },
+    {
+     "date": "2026-10-09",
+     "amount": 649.0
+    },
+    {
+     "date": "2026-11-09",
+     "amount": 649.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "SangeetGo",
+   "payments": [
+    {
+     "date": "2026-08-12",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-09-12",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-10-12",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-11-12",
+     "amount": 99.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-08-11",
+     "amount": 899.0
+    },
+    {
+     "date": "2026-09-17",
+     "amount": 899.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  },
+  {
+   "name": "YogaNest Studio",
+   "payments": [
+    {
+     "date": "2026-08-10",
+     "amount": 1250.0
+    },
+    {
+     "date": "2026-09-12",
+     "amount": 1250.0
+    },
+    {
+     "date": "2026-10-12",
+     "amount": 1250.0
+    },
+    {
+     "date": "2026-11-10",
+     "amount": 1280.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-10-11",
+   "amount": 590.0
+  }
+ ],
+ "layout": "seven_columns",
+ "look": "clean"
+}

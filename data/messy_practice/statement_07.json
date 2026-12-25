@@ -1,0 +1,475 @@
+{
+ "holder": "Nisha Rao",
+ "account": "XXXXXXXX5811",
+ "opening_balance": 74444.22,
+ "transactions": [
+  {
+   "date": "2026-08-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL AUG26-YPP7K510995300",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 145444.22
+  },
+  {
+   "date": "2026-08-05",
+   "description": "UPI-FARHAN QURESHI-farhan53@namuna-NMNA0966582-328768712644-UPI",
+   "debit": 14500.0,
+   "credit": 0.0,
+   "balance": 130944.22
+  },
+  {
+   "date": "2026-08-06",
+   "description": "UPI-ASHOK KUMAR-ashok45@namuna-NMNA0885946-132174563055-HOME",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 127944.22
+  },
+  {
+   "date": "2026-08-07",
+   "description": "ACH D- YOGANEST ST-XEN4A597555565",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 126694.22
+  },
+  {
+   "date": "2026-08-09",
+   "description": "UPI-CITY MEDICOS-city@namuna-NMNA0577060-812286635476-UPI",
+   "debit": 1105.0,
+   "credit": 0.0,
+   "balance": 125589.22
+  },
+  {
+   "date": "2026-08-11",
+   "description": "ACH D- BOXDABBA STOR-WXH4A183843641",
+   "debit": 75.0,
+   "credit": 0.0,
+   "balance": 125514.22
+  },
+  {
+   "date": "2026-08-12",
+   "description": "BBPS-BIJLI BOARD-2095780540",
+   "debit": 1634.0,
+   "credit": 0.0,
+   "balance": 123880.22
+  },
+  {
+   "date": "2026-08-12",
+   "description": "UPI-SHREE GENERAL STORES-shree@namuna-NMNA0805881-337477668554-UPI",
+   "debit": 1945.0,
+   "credit": 0.0,
+   "balance": 121935.22
+  },
+  {
+   "date": "2026-08-14",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0098575-031014113109-MANDATE EXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 121636.22
+  },
+  {
+   "date": "2026-08-22",
+   "description": "POS 4387XXXXXXXX8199 AUTO 4 U",
+   "debit": 2898.0,
+   "credit": 0.0,
+   "balance": 118738.22
+  },
+  {
+   "date": "2026-08-22",
+   "description": "NACH RTN CHG 3588912590",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 118443.22
+  },
+  {
+   "date": "2026-08-25",
+   "description": "UPI-AUTO 4 U-auto@namuna-NMNA0675832-072931292438-UPI",
+   "debit": 3159.0,
+   "credit": 0.0,
+   "balance": 115284.22
+  },
+  {
+   "date": "2026-08-25",
+   "description": "DEBIT CARD ANNUAL FEE 8027140209",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 114989.22
+  },
+  {
+   "date": "2026-08-26",
+   "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0645921-927808907278-UPI",
+   "debit": 41.0,
+   "credit": 0.0,
+   "balance": 114948.22
+  },
+  {
+   "date": "2026-08-26",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0466412-383280694830-UPI",
+   "debit": 166.0,
+   "credit": 0.0,
+   "balance": 114782.22
+  },
+  {
+   "date": "2026-08-26",
+   "description": "UPI-BOOK CORNER-book@namuna-NMNA0844697-359784200635-UPI",
+   "debit": 2432.0,
+   "credit": 0.0,
+   "balance": 112350.22
+  },
+  {
+   "date": "2026-08-27",
+   "description": "POS 4387XXXXXXXX7227 SHREE GENERAL STORES",
+   "debit": 3067.0,
+   "credit": 0.0,
+   "balance": 109283.22
+  },
+  {
+   "date": "2026-08-28",
+   "description": "UPI-BOOK CORNER-book@namuna-NMNA0169610-018958954787-UPI",
+   "debit": 3098.0,
+   "credit": 0.0,
+   "balance": 106185.22
+  },
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL SEP26-DCJ6G649951479",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 177185.22
+  },
+  {
+   "date": "2026-09-01",
+   "description": "POS 4387XXXXXXXX3443 ANNAPURNA MESS",
+   "debit": 2579.0,
+   "credit": 0.0,
+   "balance": 174606.22
+  },
+  {
+   "date": "2026-09-01",
+   "description": "POS 4387XXXXXXXX5409 FRESH BASKET",
+   "debit": 3042.0,
+   "credit": 0.0,
+   "balance": 171564.22
+  },
+  {
+   "date": "2026-09-03",
+   "description": "POS 4387XXXXXXXX4788 AUTO 4 U",
+   "debit": 2322.0,
+   "credit": 0.0,
+   "balance": 169242.22
+  },
+  {
+   "date": "2026-09-05",
+   "description": "UPI-FARHAN QURESHI-farhan53@namuna-NMNA0410583-409999897762-UPI",
+   "debit": 14500.0,
+   "credit": 0.0,
+   "balance": 154742.22
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI-ASHOK KUMAR-ashok45@namuna-NMNA0893032-548490624906-HOME",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 151742.22
+  },
+  {
+   "date": "2026-09-06",
+   "description": "POS 4387XXXXXXXX8996 ANNAPURNA MESS",
+   "debit": 2662.0,
+   "credit": 0.0,
+   "balance": 149080.22
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0218269-047314621059-UPI",
+   "debit": 2949.0,
+   "credit": 0.0,
+   "balance": 146131.22
+  },
+  {
+   "date": "2026-09-07",
+   "description": "POS 4387XXXXXXXX8490 BOOK CORNER",
+   "debit": 1867.0,
+   "credit": 0.0,
+   "balance": 144264.22
+  },
+  {
+   "date": "2026-09-09",
+   "description": "ACH D- YOGANEST ST-TUC7G871425063",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 143014.22
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0683774-675214492463-UPI",
+   "debit": 2490.0,
+   "credit": 0.0,
+   "balance": 140524.22
+  },
+  {
+   "date": "2026-09-14",
+   "description": "BBPS-BIJLI BOARD-8486029988",
+   "debit": 1520.0,
+   "credit": 0.0,
+   "balance": 139004.22
+  },
+  {
+   "date": "2026-09-16",
+   "description": "ACH D- BOXDABBA STOR-EZZ9F418453691",
+   "debit": 75.0,
+   "credit": 0.0,
+   "balance": 138929.22
+  },
+  {
+   "date": "2026-09-18",
+   "description": "ECS RTN CHRGS 5500062544 INCL GST",
+   "debit": 590.0,
+   "credit": 0.0,
+   "balance": 138339.22
+  },
+  {
+   "date": "2026-09-19",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0612664-674073872625-MANDATE EXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 138040.22
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0557708-396155166927-UPI",
+   "debit": 1122.0,
+   "credit": 0.0,
+   "balance": 136918.22
+  },
+  {
+   "date": "2026-09-21",
+   "description": "POS 4387XXXXXXXX3052 SHREE GENERAL STORES",
+   "debit": 698.0,
+   "credit": 0.0,
+   "balance": 136220.22
+  },
+  {
+   "date": "2026-09-26",
+   "description": "UPI-AUTO 4 U-auto@namuna-NMNA0691849-941590509575-UPI",
+   "debit": 1133.0,
+   "credit": 0.0,
+   "balance": 135087.22
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL OCT26-BEA9K642701810",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 206087.22
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI-FARHAN QURESHI-farhan53@namuna-NMNA0771163-813804340190-UPI",
+   "debit": 14500.0,
+   "credit": 0.0,
+   "balance": 191587.22
+  },
+  {
+   "date": "2026-10-08",
+   "description": "ACH D- YOGANEST ST-WNP4B339588301",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 190337.22
+  },
+  {
+   "date": "2026-10-08",
+   "description": "UPI-ASHOK KUMAR-ashok45@namuna-NMNA0270344-162380396863-HOME",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 187337.22
+  },
+  {
+   "date": "2026-10-12",
+   "description": "ACH D- BOXDABBA STOR-TZW1G227913887",
+   "debit": 75.0,
+   "credit": 0.0,
+   "balance": 187262.22
+  },
+  {
+   "date": "2026-10-14",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0819345-104079558601-MANDATE EXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 186963.22
+  },
+  {
+   "date": "2026-10-14",
+   "description": "BBPS-BIJLI BOARD-7074818941",
+   "debit": 776.0,
+   "credit": 0.0,
+   "balance": 186187.22
+  },
+  {
+   "date": "2026-10-16",
+   "description": "POS 4387XXXXXXXX0025 RAILWAY TICKETS",
+   "debit": 2508.0,
+   "credit": 0.0,
+   "balance": 183679.22
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI-BOOK CORNER-book@namuna-NMNA0949978-916754025581-UPI",
+   "debit": 225.0,
+   "credit": 0.0,
+   "balance": 183454.22
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL NOV26-CUW7C813221740",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 254454.22
+  },
+  {
+   "date": "2026-11-01",
+   "description": "UPI-CITY MEDICOS-city@namuna-NMNA0387728-096901834686-UPI",
+   "debit": 2220.0,
+   "credit": 0.0,
+   "balance": 252234.22
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI-FARHAN QURESHI-farhan53@namuna-NMNA0858354-793362831499-UPI",
+   "debit": 14500.0,
+   "credit": 0.0,
+   "balance": 237734.22
+  },
+  {
+   "date": "2026-11-06",
+   "description": "UPI-ASHOK KUMAR-ashok45@namuna-NMNA0380699-067015716039-HOME",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 234734.22
+  },
+  {
+   "date": "2026-11-07",
+   "description": "ACH D- YOGANEST ST-EEM9D358791749",
+   "debit": 1250.0,
+   "credit": 0.0,
+   "balance": 233484.22
+  },
+  {
+   "date": "2026-11-11",
+   "description": "UPI-AUTO 4 U-auto@namuna-NMNA0950809-013114892675-UPI",
+   "debit": 2474.0,
+   "credit": 0.0,
+   "balance": 231010.22
+  },
+  {
+   "date": "2026-11-13",
+   "description": "ACH D- BOXDABBA STOR-WZH3K692211133",
+   "debit": 75.0,
+   "credit": 0.0,
+   "balance": 230935.22
+  },
+  {
+   "date": "2026-11-14",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0987216-808058576744-MANDATE EXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 230636.22
+  },
+  {
+   "date": "2026-11-14",
+   "description": "BBPS-BIJLI BOARD-1896216695",
+   "debit": 2867.0,
+   "credit": 0.0,
+   "balance": 227769.22
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "BoxDabba Storage",
+   "payments": [
+    {
+     "date": "2026-08-11",
+     "amount": 75.0
+    },
+    {
+     "date": "2026-09-16",
+     "amount": 75.0
+    },
+    {
+     "date": "2026-10-12",
+     "amount": 75.0
+    },
+    {
+     "date": "2026-11-13",
+     "amount": 75.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "NetraTV Premium",
+   "payments": [
+    {
+     "date": "2026-08-14",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-09-19",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-10-14",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-11-14",
+     "amount": 299.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "YogaNest Studio",
+   "payments": [
+    {
+     "date": "2026-08-07",
+     "amount": 1250.0
+    },
+    {
+     "date": "2026-09-09",
+     "amount": 1250.0
+    },
+    {
+     "date": "2026-10-08",
+     "amount": 1250.0
+    },
+    {
+     "date": "2026-11-07",
+     "amount": 1250.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-08-22",
+   "amount": 295.0
+  },
+  {
+   "name": "Debit card fee",
+   "date": "2026-08-25",
+   "amount": 295.0
+  },
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-09-18",
+   "amount": 590.0
+  }
+ ],
+ "layout": "seven_columns",
+ "look": "photo"
+}

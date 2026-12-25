@@ -71,3 +71,18 @@ def test_every_statement_in_the_answer_key_adds_up():
         s = make_statements.build(seed)
         assert rs.rows_that_dont_add_up(s) == []
         assert min(r["balance"] for r in s["transactions"]) > 0
+
+
+def test_the_balance_check_copes_with_newest_first():
+    s = json.loads(json.dumps(make_statements.build(3)))
+    s["transactions"].reverse()
+    assert rs.rows_that_dont_add_up(s) == []
+    s["transactions"][5]["debit"] += 100
+    assert rs.rows_that_dont_add_up(s) == [5]
+
+
+def test_every_messy_answer_key_adds_up():
+    files = sorted(Path(__file__).parents[1].glob("data/messy_*/*.json"))
+    assert len(files) == 18
+    for f in files:
+        assert rs.rows_that_dont_add_up(json.loads(f.read_text(encoding="utf-8"))) == [], f

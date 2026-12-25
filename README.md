@@ -8,9 +8,9 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
 | Part | Sarvam product | State |
 |---|---|---|
-| Fake statements with an answer key | - | Done: 30 statements |
+| Fake statements with an answer key | - | Done: 30 easy and 18 messy statements |
 | Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
-| Finding subscriptions and charges (`money.py`) | none, plain Python | Works. See the practice score below |
+| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the easy statements, not yet on the messy ones. See the scores below |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in English or Hindi | Prism, Saaras, Bulbul | Typed questions work in English. Hindi and recorded questions have not been run on the real service yet |
@@ -39,7 +39,21 @@ Run on 24 December 2026, with Document AI reading the PDFs. These are the statem
 | Bank charges | 14 of 14 | 0 | 0 |
 | Price rise and cancelled flags | 31 of 31 | 0 | - |
 
-A perfect score mostly shows that these statements are easy: they are clean PDFs with one layout. See Limits.
+A perfect score mostly shows that these statements are easy: they are clean PDFs with one layout. So there is a second set, made to break the app.
+
+## Messy statements
+
+18 statements, 9 to practise on and 9 kept back. They have three other bank layouts, each as a clean PDF, a scan and a phone photo. Companies are cut short or renamed from month to month, payments arrive late, and some payments look like subscriptions but are not: rent without the word "rent", money sent home, loans, investments and electricity.
+
+**First score, 25 December 2026, before any fix.** This tests only the rules in `money.py`, using the correct rows. Document AI has not read this set yet.
+
+| What | Easy practice set | Messy practice set |
+|---|---|---|
+| Subscriptions found | 31 of 31 | **6 of 30** |
+| Listed as a subscription by mistake | 0 | 13 |
+| Bank charges found | 14 of 14 | 7 of 18 |
+
+The rules had only learned one bank's way of writing.
 
 ## Does the voice say the right amount?
 
@@ -65,7 +79,8 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Read one statement | `python read_statement.py data/practice/statement_01.pdf` |
 | Score the practice statements | `python score.py` |
 | Check `money.py` only, free | `python score.py --no-ai` |
-| Final score | `python score.py --test` |
+| Score the messy practice statements | `python score.py --messy` |
+| Final score | `python score.py --test` and `python score.py --messy --test` |
 | Open the web page | `uvicorn app:app --port 8000`, then go to http://localhost:8000 |
 | Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
 | Ask in Hindi | add `--language hi` |
@@ -93,7 +108,7 @@ It offers the ten practice statements and has no upload, so nobody can send a re
 
 ## The statements are invented
 
-There are 30: 10 to practise on and 20 kept back for the final score. The bank, the companies and the people don't exist. No real bank statement is used in this project. Don't upload yours.
+There are 30 easy ones, 10 to practise on and 20 kept back for the final score, and 18 messy ones. The bank, the companies and the people don't exist. No real bank statement is used in this project. Don't upload yours.
 
 Some rows are there to cause mistakes: rent, salary and mutual fund payments repeat every month but are not subscriptions, and many people shop in the same place several times.
 
@@ -101,7 +116,7 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 
 - The rules in `money.py` find payments about a month apart. Yearly and weekly subscriptions are missed, and so is one that changed price after a single payment.
 - Rent, salary, loan and mutual fund payments are left out by words in the description. Rent paid to a landlord without the word "rent" would be listed as a subscription.
-- All 30 statements share one clean layout, made by the same script. A good score here does not show that it works on a real bank's statement, a scan or a photo.
+- All the statements were made by scripts, and the scans and photos are imitations. A good score here does not prove that it works on a real bank's statement.
 - Answers are in English and Hindi only. The voice can speak nine more languages, but the answers have not been written in them.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
 - The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.

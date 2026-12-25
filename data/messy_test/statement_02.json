@@ -1,0 +1,571 @@
+{
+ "holder": "Nisha Rao",
+ "account": "XXXXXXXX3999",
+ "opening_balance": 77446.95,
+ "transactions": [
+  {
+   "date": "2026-08-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL AUG26-CCK7J771123806",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 148446.95
+  },
+  {
+   "date": "2026-08-03",
+   "description": "POS 4387XXXXXXXX6561 RAILWAY TICKETS",
+   "debit": 1748.0,
+   "credit": 0.0,
+   "balance": 146698.95
+  },
+  {
+   "date": "2026-08-05",
+   "description": "UPI-P REDDY-p64@namuna-NMNA0112774-468154127241-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 125698.95
+  },
+  {
+   "date": "2026-08-10",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0975595-567403643987-MANDATE EXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 125399.95
+  },
+  {
+   "date": "2026-08-10",
+   "description": "ACH D- NAMUNA CLEARING CORP-FKS7K060288617",
+   "debit": 1500.0,
+   "credit": 0.0,
+   "balance": 123899.95
+  },
+  {
+   "date": "2026-08-13",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0211901-675319990769-UPI",
+   "debit": 3136.0,
+   "credit": 0.0,
+   "balance": 120763.95
+  },
+  {
+   "date": "2026-08-15",
+   "description": "POS 4387XXXXXXXX5706 RAILWAY TICKETS",
+   "debit": 407.0,
+   "credit": 0.0,
+   "balance": 120356.95
+  },
+  {
+   "date": "2026-08-16",
+   "description": "BBPS-BIJLI BOARD-8744754135",
+   "debit": 2305.0,
+   "credit": 0.0,
+   "balance": 118051.95
+  },
+  {
+   "date": "2026-08-17",
+   "description": "UPI-SANGEETGO MUSIC-sangeetgo@namuna-NMNA0267843-386524515664-MANDATE EXECUTE",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 117952.95
+  },
+  {
+   "date": "2026-08-21",
+   "description": "UPI-TEZNET BROADBAND-teznet@namuna-NMNA0392808-156748764210-MANDATE EXECUTE",
+   "debit": 899.0,
+   "credit": 0.0,
+   "balance": 117053.95
+  },
+  {
+   "date": "2026-08-21",
+   "description": "ACH D- AKHARPRO SOFTWARE-REG3K048199889",
+   "debit": 420.0,
+   "credit": 0.0,
+   "balance": 116633.95
+  },
+  {
+   "date": "2026-08-21",
+   "description": "ACH D- KHELZONE SPO-CTS5A570883165",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 115984.95
+  },
+  {
+   "date": "2026-08-22",
+   "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0989752-598375048629-UPI",
+   "debit": 1864.0,
+   "credit": 0.0,
+   "balance": 114120.95
+  },
+  {
+   "date": "2026-08-22",
+   "description": "POS 4387XXXXXXXX7003 SHREE GENERAL STORES",
+   "debit": 1471.0,
+   "credit": 0.0,
+   "balance": 112649.95
+  },
+  {
+   "date": "2026-08-25",
+   "description": "POS 4387XXXXXXXX8000 ANNAPURNA MESS",
+   "debit": 3169.0,
+   "credit": 0.0,
+   "balance": 109480.95
+  },
+  {
+   "date": "2026-08-26",
+   "description": "UPI-BOOK CORNER-book@namuna-NMNA0360261-909560034675-UPI",
+   "debit": 952.0,
+   "credit": 0.0,
+   "balance": 108528.95
+  },
+  {
+   "date": "2026-08-26",
+   "description": "UPI-BOOK CORNER-book@namuna-NMNA0638537-472674080405-UPI",
+   "debit": 500.0,
+   "credit": 0.0,
+   "balance": 108028.95
+  },
+  {
+   "date": "2026-09-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL SEP26-MCY6A486066288",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 179028.95
+  },
+  {
+   "date": "2026-09-02",
+   "description": "UPI-P REDDY-p64@namuna-NMNA0752714-596605297481-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 158028.95
+  },
+  {
+   "date": "2026-09-06",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0645113-726289199202-UPI",
+   "debit": 2158.0,
+   "credit": 0.0,
+   "balance": 155870.95
+  },
+  {
+   "date": "2026-09-10",
+   "description": "ACH D- NAMUNA CLEARING CORP-VWU2H630478235",
+   "debit": 1500.0,
+   "credit": 0.0,
+   "balance": 154370.95
+  },
+  {
+   "date": "2026-09-10",
+   "description": "UPI-CITY MEDICOS-city@namuna-NMNA0059608-206655941744-UPI",
+   "debit": 1194.0,
+   "credit": 0.0,
+   "balance": 153176.95
+  },
+  {
+   "date": "2026-09-12",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0577302-359697585256-MANDATE EXECUTE",
+   "debit": 299.0,
+   "credit": 0.0,
+   "balance": 152877.95
+  },
+  {
+   "date": "2026-09-13",
+   "description": "POS 4387XXXXXXXX3046 RAILWAY TICKETS",
+   "debit": 255.0,
+   "credit": 0.0,
+   "balance": 152622.95
+  },
+  {
+   "date": "2026-09-15",
+   "description": "BBPS-BIJLI BOARD-7979077200",
+   "debit": 1368.0,
+   "credit": 0.0,
+   "balance": 151254.95
+  },
+  {
+   "date": "2026-09-17",
+   "description": "UPI-SANGEETGO MUSIC-sangeetgo@namuna-NMNA0362052-189184142540-MANDATE EXECUTE",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 151155.95
+  },
+  {
+   "date": "2026-09-20",
+   "description": "ACH D- AKHARPRO-EAZ0H590237890",
+   "debit": 420.0,
+   "credit": 0.0,
+   "balance": 150735.95
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI-TEZNET BROADBAND-teznet@namuna-NMNA0724073-923413982782-MANDATE EXECUTE",
+   "debit": 899.0,
+   "credit": 0.0,
+   "balance": 149836.95
+  },
+  {
+   "date": "2026-09-21",
+   "description": "UPI-AUTO 4 U-auto@namuna-NMNA0025915-251290279864-UPI",
+   "debit": 1033.0,
+   "credit": 0.0,
+   "balance": 148803.95
+  },
+  {
+   "date": "2026-09-22",
+   "description": "ACH D- KHELZONE SPO-VBY4B925613699",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 148154.95
+  },
+  {
+   "date": "2026-09-22",
+   "description": "POS 4387XXXXXXXX5432 ANNAPURNA MESS",
+   "debit": 817.0,
+   "credit": 0.0,
+   "balance": 147337.95
+  },
+  {
+   "date": "2026-09-26",
+   "description": "UPI-CITY MEDICOS-city@namuna-NMNA0838476-523712872917-UPI",
+   "debit": 2649.0,
+   "credit": 0.0,
+   "balance": 144688.95
+  },
+  {
+   "date": "2026-09-26",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0640468-072866207815-UPI",
+   "debit": 2516.0,
+   "credit": 0.0,
+   "balance": 142172.95
+  },
+  {
+   "date": "2026-10-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL OCT26-EEE9E605602816",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 213172.95
+  },
+  {
+   "date": "2026-10-02",
+   "description": "UPI-P REDDY-p64@namuna-NMNA0053214-126503755858-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 192172.95
+  },
+  {
+   "date": "2026-10-04",
+   "description": "POS 4387XXXXXXXX7399 RAILWAY TICKETS",
+   "debit": 928.0,
+   "credit": 0.0,
+   "balance": 191244.95
+  },
+  {
+   "date": "2026-10-10",
+   "description": "ACH D- NAMUNA CLEARING CORP-SVC2A271270846",
+   "debit": 1500.0,
+   "credit": 0.0,
+   "balance": 189744.95
+  },
+  {
+   "date": "2026-10-11",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0910739-957852803091-MANDATE EXECUTE",
+   "debit": 319.0,
+   "credit": 0.0,
+   "balance": 189425.95
+  },
+  {
+   "date": "2026-10-13",
+   "description": "POS 4387XXXXXXXX0154 HOTEL SAGAR 21",
+   "debit": 1112.0,
+   "credit": 0.0,
+   "balance": 188313.95
+  },
+  {
+   "date": "2026-10-15",
+   "description": "BBPS-BIJLI BOARD-3047431391",
+   "debit": 2689.0,
+   "credit": 0.0,
+   "balance": 185624.95
+  },
+  {
+   "date": "2026-10-17",
+   "description": "UPI-SANGEETGO MUSIC-sangeetgo@namuna-NMNA0997998-940439332754-MANDATE EXECUTE",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 185525.95
+  },
+  {
+   "date": "2026-10-17",
+   "description": "POS 4387XXXXXXXX6527 ANNAPURNA MESS",
+   "debit": 42.0,
+   "credit": 0.0,
+   "balance": 185483.95
+  },
+  {
+   "date": "2026-10-18",
+   "description": "ECS RTN CHRGS 1177402809 INCL GST",
+   "debit": 590.0,
+   "credit": 0.0,
+   "balance": 184893.95
+  },
+  {
+   "date": "2026-10-20",
+   "description": "UPI-TEZNET BROADBAND-teznet@namuna-NMNA0727375-835827096398-MANDATE EXECUTE",
+   "debit": 899.0,
+   "credit": 0.0,
+   "balance": 183994.95
+  },
+  {
+   "date": "2026-10-22",
+   "description": "NACH RTN CHG 3240730368",
+   "debit": 295.0,
+   "credit": 0.0,
+   "balance": 183699.95
+  },
+  {
+   "date": "2026-10-23",
+   "description": "ACH D- KHELZONE SPO-UCG8D514833101",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 183050.95
+  },
+  {
+   "date": "2026-10-25",
+   "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0735959-278776084675-UPI",
+   "debit": 2246.0,
+   "credit": 0.0,
+   "balance": 180804.95
+  },
+  {
+   "date": "2026-11-01",
+   "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL NOV26-ANZ7H537682896",
+   "debit": 0.0,
+   "credit": 71000.0,
+   "balance": 251804.95
+  },
+  {
+   "date": "2026-11-01",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0857724-658585635432-UPI",
+   "debit": 1929.0,
+   "credit": 0.0,
+   "balance": 249875.95
+  },
+  {
+   "date": "2026-11-02",
+   "description": "UPI-P REDDY-p64@namuna-NMNA0024303-890678519759-UPI",
+   "debit": 21000.0,
+   "credit": 0.0,
+   "balance": 228875.95
+  },
+  {
+   "date": "2026-11-04",
+   "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0584645-532974779834-UPI",
+   "debit": 2537.0,
+   "credit": 0.0,
+   "balance": 226338.95
+  },
+  {
+   "date": "2026-11-06",
+   "description": "POS 4387XXXXXXXX8962 FRESH BASKET",
+   "debit": 514.0,
+   "credit": 0.0,
+   "balance": 225824.95
+  },
+  {
+   "date": "2026-11-09",
+   "description": "POS 4387XXXXXXXX0051 RAILWAY TICKETS",
+   "debit": 1096.0,
+   "credit": 0.0,
+   "balance": 224728.95
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH D- NAMUNA CLEARING CORP-GPX2B787110606",
+   "debit": 1500.0,
+   "credit": 0.0,
+   "balance": 223228.95
+  },
+  {
+   "date": "2026-11-12",
+   "description": "UPI-NETRATV PREM-netratv.pay@namuna-NMNA0370180-766160565058-MANDATE EXECUTE",
+   "debit": 319.0,
+   "credit": 0.0,
+   "balance": 222909.95
+  },
+  {
+   "date": "2026-11-12",
+   "description": "POS 4387XXXXXXXX6337 ANNAPURNA MESS",
+   "debit": 1114.0,
+   "credit": 0.0,
+   "balance": 221795.95
+  },
+  {
+   "date": "2026-11-15",
+   "description": "BBPS-BIJLI BOARD-1163754825",
+   "debit": 1773.0,
+   "credit": 0.0,
+   "balance": 220022.95
+  },
+  {
+   "date": "2026-11-17",
+   "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0691451-732946055725-UPI",
+   "debit": 2240.0,
+   "credit": 0.0,
+   "balance": 217782.95
+  },
+  {
+   "date": "2026-11-18",
+   "description": "UPI-SANGEETGO MUSIC-sangeetgo@namuna-NMNA0475969-887482915572-MANDATE EXECUTE",
+   "debit": 149.0,
+   "credit": 0.0,
+   "balance": 217633.95
+  },
+  {
+   "date": "2026-11-19",
+   "description": "UPI-TEZNET BROADBAND-teznet@namuna-NMNA0036878-935825771247-MANDATE EXECUTE",
+   "debit": 919.0,
+   "credit": 0.0,
+   "balance": 216714.95
+  },
+  {
+   "date": "2026-11-19",
+   "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0482809-916358241109-UPI",
+   "debit": 781.0,
+   "credit": 0.0,
+   "balance": 215933.95
+  },
+  {
+   "date": "2026-11-19",
+   "description": "POS 4387XXXXXXXX5477 SHREE GENERAL STORES",
+   "debit": 1823.0,
+   "credit": 0.0,
+   "balance": 214110.95
+  },
+  {
+   "date": "2026-11-22",
+   "description": "ACH D- KHELZONE SPO-RTF5C938492565",
+   "debit": 649.0,
+   "credit": 0.0,
+   "balance": 213461.95
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "AkharPro",
+   "payments": [
+    {
+     "date": "2026-08-21",
+     "amount": 420.0
+    },
+    {
+     "date": "2026-09-20",
+     "amount": 420.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": false
+  },
+  {
+   "name": "KhelZone",
+   "payments": [
+    {
+     "date": "2026-08-21",
+     "amount": 649.0
+    },
+    {
+     "date": "2026-09-22",
+     "amount": 649.0
+    },
+    {
+     "date": "2026-10-23",
+     "amount": 649.0
+    },
+    {
+     "date": "2026-11-22",
+     "amount": 649.0
+    }
+   ],
+   "price_rise": false,
+   "still_active": true
+  },
+  {
+   "name": "NetraTV Premium",
+   "payments": [
+    {
+     "date": "2026-08-10",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-09-12",
+     "amount": 299.0
+    },
+    {
+     "date": "2026-10-11",
+     "amount": 319.0
+    },
+    {
+     "date": "2026-11-12",
+     "amount": 319.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "SangeetGo",
+   "payments": [
+    {
+     "date": "2026-08-17",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-09-17",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-10-17",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-11-18",
+     "amount": 149.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  },
+  {
+   "name": "TezNet Broadband",
+   "payments": [
+    {
+     "date": "2026-08-21",
+     "amount": 899.0
+    },
+    {
+     "date": "2026-09-21",
+     "amount": 899.0
+    },
+    {
+     "date": "2026-10-20",
+     "amount": 899.0
+    },
+    {
+     "date": "2026-11-19",
+     "amount": 919.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-10-18",
+   "amount": 590.0
+  },
+  {
+   "name": "Failed autopay charge",
+   "date": "2026-10-22",
+   "amount": 295.0
+  }
+ ],
+ "layout": "one_amount",
+ "look": "clean"
+}

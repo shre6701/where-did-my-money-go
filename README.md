@@ -137,6 +137,7 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Score the messy practice statements | `python score.py --messy` |
 | Final score | `python score.py --test` and `python score.py --messy --test` |
 | Open the web page | `uvicorn app:app --port 8000`, then go to http://localhost:8000 |
+| Save Sarvam's readings of the practice statements | `python save_readings.py` |
 | Use your own statement, on your own computer | `python mine.py`, then go to http://localhost:8000 |
 | Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
 | Ask in another language | add `--language ta`, for example |
@@ -172,6 +173,10 @@ None of these folders go to GitHub, and they can be deleted at any time. To make
 - **This program saves nothing from it.** The file and its rows stay in memory until you stop the program. While it runs, a file is recognised by its SHA-256 fingerprint, so opening the same one again doesn't cost credits twice. Any password is removed on your computer and is never sent.
 - **To try it with invented data**, use `data/bank_style/locked.pdf` (password `sample2026`) or `data/bank_style/photo.jpg`.
 - **It has not been tried on a real bank's statement yet.** It was tested with invented ones and a stand-in for Sarvam. Real banks write payments in ways the rules may not know.
+
+## Why the samples open quickly
+
+The free server forgets what it has read whenever it restarts, and Document AI needs 10 seconds or more for a statement. So `save_readings.py` puts what Sarvam really returned for the 19 practice statements in `data/readings`, mistakes included, and the page uses that. A statement whose file has changed, or that has no saved reading, is read by Sarvam live. Questions, answers and voices are always live, and so is a statement you upload yourself.
 
 ## The web page
 

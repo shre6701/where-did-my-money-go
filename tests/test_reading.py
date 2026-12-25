@@ -86,3 +86,31 @@ def test_every_messy_answer_key_adds_up():
     assert len(files) == 18
     for f in files:
         assert rs.rows_that_dont_add_up(json.loads(f.read_text(encoding="utf-8"))) == [], f
+
+
+def test_saved_readings_need_no_sarvam_but_only_for_the_same_file(pdf, tmp_path, monkeypatch, capsys):
+    import save_readings
+    path, s = pdf
+    monkeypatch.setattr(rs, "HERE", tmp_path)
+    monkeypatch.setattr(rs, "READINGS", tmp_path / "data" / "readings")
+    folder = tmp_path / "data" / "practice"
+    folder.mkdir(parents=True)
+    copy = folder / "statement_01.pdf"
+    copy.write_bytes(path.read_bytes())
+    rs.read_statement(copy, fake_client({"opening_balance": 5, "transactions": s["transactions"]}))
+    save_readings.main()
+    assert "1 from cache, 0 new" in capsys.readouterr().out and rs.reading_file(copy).name == "practice_01.json"
+    monkeypatch.setattr(rs, "CACHE", tmp_path / "empty")
+    assert rs.read_statement(copy, client="not used")["opening_balance"] == 5
+    copy.write_bytes(copy.read_bytes() + b"\n%changed")
+    with pytest.raises(AttributeError):  # another file: it asks Sarvam, and this client can't
+        rs.read_statement(copy, client="not used")
+
+
+def test_the_saved_readings_match_the_statements():
+    files = sorted(rs.READINGS.glob("*.json"))
+    assert not any("test" in f.name for f in files)
+    for f in files:
+        folder, number = f.stem.rsplit("_", 1)
+        content = (rs.HERE / "data" / folder / f"statement_{number}.pdf").read_bytes()
+        assert json.loads(f.read_text(encoding="utf-8"))["fingerprint"] == rs.fingerprint(content)

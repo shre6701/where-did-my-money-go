@@ -14,6 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 CACHE = HERE / "cache"
+READINGS = HERE / "data" / "readings"  # Sarvam's real results for the practice statements, made by save_readings.py
 FINISHED = {"completed", "partially_completed", "failed", "rejected"}
 
 SCHEMA = {
@@ -97,13 +98,31 @@ def read_own(content: bytes, kind: str, client, wait: float = 3) -> dict:
     return {**clean(result), "currency": str(result.get("currency") or "").strip().upper()}
 
 
+def cache_file(path: Path, content: bytes, mode: str = "basic") -> Path:
+    key = hashlib.sha256(content + mode.encode() + json.dumps(SCHEMA).encode()).hexdigest()[:16]
+    return CACHE / f"{path.stem}_{key}.json"
+
+
+def fingerprint(content: bytes) -> str:
+    """Changes when the PDF or the schema does. Git on Windows can change line endings, so those are ignored."""
+    return hashlib.sha256(content.replace(b"\r\n", b"\n") + json.dumps(SCHEMA).encode()).hexdigest()
+
+
+def reading_file(path) -> Path:
+    path = Path(path)
+    return READINGS / f"{path.parent.name}_{path.stem[-2:]}.json"
+
+
 def read_statement(path, client=None, mode: str = "basic", wait: float = 3) -> dict:
     path = Path(path)
     content = path.read_bytes()
-    key = hashlib.sha256(content + mode.encode() + json.dumps(SCHEMA).encode()).hexdigest()[:16]
-    saved = CACHE / f"{path.stem}_{key}.json"
+    saved = cache_file(path, content, mode)
     if saved.exists():
         return clean(json.loads(saved.read_text(encoding="utf-8")))
+    if mode == "basic" and reading_file(path).exists():
+        reading = json.loads(reading_file(path).read_text(encoding="utf-8"))
+        if reading["fingerprint"] == fingerprint(content):
+            return clean(reading["result"])
     if client is None:
         from dotenv import load_dotenv
         from sarvamai import SarvamAI

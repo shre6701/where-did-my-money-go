@@ -39,7 +39,7 @@ Each active subscription has a "Help me cancel" button. Sarvam 105B writes the m
 
 ## Why questions are translated first
 
-On 25 December three of the four suggested questions were tried on the live site in Hindi and the nine other Indian languages. Prism got 4 of those 30 wrong or was unsure: one each in Tamil and Kannada, and two in Malayalam. Now Sarvam Translate turns questions in those nine languages into English first. That fixed Malayalam. The Tamil and Kannada questions could also mean "which subscription is expensive?", so they were reworded, and the description of the price rise topic was made wider. The latest try of each suggested question reached the right topic in all nine languages, though 14 of the 36 were not tried again after that last change. They were fixed on the same questions, so other wordings can still go wrong.
+On 25 December three of the four suggested questions were tried on the live site in Hindi and the nine other Indian languages. Prism got 4 of those 30 wrong or was unsure: one each in Tamil and Kannada, and two in Malayalam. Now Sarvam Translate turns questions in those nine languages into English first. That fixed Malayalam. The Tamil and Kannada questions could also mean "which subscription is expensive?", so they were reworded, and the description of the price rise topic was made wider. The latest try of each suggested question reached the right topic in all nine languages, though 19 of the 36 were not tried again after that last change. They were fixed on the same questions, so other wordings can still go wrong.
 
 ## Saaras or Dictate?
 

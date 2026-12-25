@@ -24,7 +24,6 @@ def site(monkeypatch):
     monkeypatch.setattr(web, "listen_words", lambda path, c, language: [])
     web.asked.clear()
     web.clips.clear()
-    web.said.clear()
     web.messages.clear()
     return TestClient(web.app)
 
@@ -45,8 +44,7 @@ def test_rows_are_marked_with_their_topics(site):
 def test_a_typed_and_a_spoken_question(site):
     typed = site.post("/api/ask", data={"statement": "01", "question": "What went up?"}).json()
     spoken = site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
-    for reply in (typed, spoken):
-        reply.pop("clip"), reply.pop("id")  # new ones every time
+    typed.pop("clip"), spoken.pop("clip")  # a new one every time
     assert typed == spoken and "₹499 to ₹519" in typed["answer"] and typed["audio"]
 
 
@@ -139,13 +137,9 @@ def test_dictate_is_tried_when_a_recording_is_unclear(site, monkeypatch):
     assert record()["topic"] == "other"
 
 
-def test_an_answer_is_translated_once_and_nothing_else_can_be(site, monkeypatch):
-    calls = []
-    monkeypatch.setattr(web, "to_english", lambda text, language, c: calls.append(text) or ("In English", True))
-    got = site.post("/api/ask", data={"statement": "01", "question": "a", "language": "ta"}).json()
-    for _ in range(2):
-        assert site.get(f"/api/english/{got['id']}").json() == {"english": "In English", "numbers_match": True}
-    assert calls == [got["answer"]] and site.get("/api/english/made-up").status_code == 404
+def test_every_answer_comes_with_its_english(site):
+    ask = lambda language: site.post("/api/ask", data={"statement": "01", "question": "a", "language": language}).json()
+    assert ask("ta")["english"] == ask("en")["answer"] == ask("en")["english"] != ask("ta")["answer"]
 
 
 def test_a_cancellation_message(site, monkeypatch):

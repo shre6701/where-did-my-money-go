@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 import cancel
 import compare_listening as cl
 import dub_video
+import voice
 from languages import LANGUAGES, SCRIPTS
 from money import find_subscriptions
 from translate import numbers, to_english
@@ -32,7 +33,7 @@ def test_numbers_are_compared_in_any_script():
     assert numbers("₹1,499.50 on 13") == [13, 1499.5] == numbers("१३ को ₹१,४९९.५०")
 
 
-@pytest.mark.parametrize("english, same", [("You paid ₹519 on 13 November.", True), ("You paid ₹591 on 13 November.", False)])
+@pytest.mark.parametrize("english, same", [("You paid ₹519 on 13 November.", True), ("You paid ₹591 on 13 November.", False), ("You paid $519 on 13 November.", False)])
 def test_a_changed_number_is_noticed(english, same):
     client = N(text=N(translate=lambda **kw: N(translated_text=english)))
     assert to_english("आपने 13 नवंबर को ₹519 दिए।", "hi", client) == (english, same)
@@ -74,21 +75,29 @@ def test_hiss_changes_the_sound_but_not_its_length(tmp_path):
         assert a.getnframes() == b.getnframes() and a.readframes(800) != b.readframes(800)
 
 
-def test_both_listeners_get_the_same_clips(monkeypatch, tmp_path):
-    heard, by_text = {"s": [], "d": []}, dict(zip(cl.CLEAN["en"] + cl.CHANGED["en"], cl.ORDER * 2))
-    spoken = {}
+def test_every_listener_gets_the_same_clips(monkeypatch, tmp_path):
+    spoken, heard, by_text = {}, [], dict(zip(cl.CLEAN["en"] + cl.CHANGED["en"], cl.ORDER * 3))
+    key = lambda path: path.name.replace("loud_", "").replace("hiss", "clean")
 
     def speak(text, path, client, language):
-        spoken[path.name.replace("clean", "x").replace("hiss", "x")] = text
+        spoken[key(path)] = text
         return make_clip(path)
-    said = lambda path: spoken[path.name.replace("clean", "x").replace("hiss", "x")]
     monkeypatch.setattr(cl, "speak", speak)
-    monkeypatch.setattr(cl, "listen", lambda p, c, l: heard["s"].append(p.name) or "wrong")
-    monkeypatch.setattr(cl, "dictate", lambda p, c, l: heard["d"].append(p.name) or said(p))
+    monkeypatch.setattr(cl, "listen", lambda p, c, l: heard.append(("s", p.name)) or "wrong")
+    monkeypatch.setattr(cl, "dictate", lambda p, c, l, rules=None: heard.append((bool(rules), p.name)) or spoken[key(p)])
     monkeypatch.setattr(cl, "choose_topic", lambda t, c, language: (by_text.get(t, "other"), 0.9))
     rows = cl.compare(["en"], None, tmp_path, show=lambda *a: None)
-    assert [(r[0], r[1], r[2]) for r in rows] == [(w, 4, {"Saaras": 0, "Dictate": 4}) for w in ("clean", "hiss", "changed")]
-    assert heard["s"] == heard["d"] and "| hiss | 4 | 0 | 4 |" in cl.table(rows)
+    assert [(r[0], r[1], *r[2].values()) for r in rows] == [("clean", 4, 0, 4, 4), ("hiss", 4, 0, 4, 4), ("loud hiss", 4, 0, 4, 4), ("changed", 8, 0, 8, 8)]
+    clips = [{name for who, name in heard if who == w} for w in ("s", True, False)]
+    assert clips[0] == clips[1] == clips[2] and len(clips[0]) == 20 and "| hiss | 4 | 0 right, 0.0 s | 4 right" in cl.table(rows)
+
+
+def test_dictate_can_be_told_what_to_write(tmp_path):
+    clip, sent = make_clip(tmp_path / "a.wav"), []
+    client = lambda output: N(dictate=N(transcribe=lambda **kw: sent.append(kw) or N(text="all of it", output=output)))
+    assert voice.dictate(clip, client(None)) == "all of it" and "output_rules" not in sent[0]
+    assert voice.dictate(clip, client(N(text="the end")), "hi", voice.FINAL_QUESTION) == "the end" and sent[1]["output_rules"]
+    assert voice.dictate(clip, client(N(text=None)), "hi", voice.FINAL_QUESTION) == "all of it"
 
 
 def test_dubbing_saves_what_finished_and_names_what_did_not(tmp_path):

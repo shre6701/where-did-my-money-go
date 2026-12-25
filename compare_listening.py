@@ -5,10 +5,12 @@
 
 Saaras writes down what it hears. Dictate writes down what the person meant, without the "um" and the false starts.
 Bulbul speaks each question, both listen to the same clip, and Prism picks a topic from each text. What counts is whether
-the person would get the right answer, not whether every letter matches. Each question is tried in three ways:
+the person would get the right answer, not whether every letter matches. Dictate is tried twice: as it comes, and told to
+keep only the question the person ended with ("Dictate, told"). Each question is asked in four ways:
 
     clean      as spoken
-    hiss       with loud background noise added
+    hiss       with background noise at half the loudness of the voice
+    loud hiss  with noise louder than the voice
     changed    the person starts one question, then asks another (English and Hindi only)
 
 The table is saved in listening_results.md. The clips are a computer voice, so real people will be harder for both.
@@ -26,7 +28,7 @@ from pathlib import Path
 
 from ask import SURE_ENOUGH, choose_topic
 from languages import LANGUAGES
-from voice import HERE, connect, dictate, listen, speak
+from voice import FINAL_QUESTION, HERE, connect, dictate, listen, speak
 
 ORDER = ("price_rises", "charges", "subscriptions", "stopped")  # of the four suggested questions on the page
 CLEAN = {"en": ["Which subscriptions got more expensive?", "What did the bank charge me?", "What am I subscribed to?", "Has anything stopped charging me?"],
@@ -34,9 +36,13 @@ CLEAN = {"en": ["Which subscriptions got more expensive?", "What did the bank ch
 CLEAN |= {code: w["tries"] for code, w in json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8")).items()}
 CHANGED = {
     "en": ["Um, what did the bank, no sorry, which subscriptions got more expensive?", "Which subscriptions, uh, actually no, how much did the bank take in charges?",
-           "Has anything stopped, wait, no, what am I, what am I subscribed to right now?", "What did the bank charge, sorry, I mean, has any subscription stopped charging me?"],
+           "Has anything stopped, wait, no, what am I, what am I subscribed to right now?", "What did the bank charge, sorry, I mean, has any subscription stopped charging me?",
+           "What am I subscribed to? No, leave that. Did any of them raise the price?", "Did anything get cancelled? Actually, forget that, what fees did the bank take?",
+           "Did the bank take any fees? Never mind that. Which subscriptions am I paying for?", "Which subscriptions got more expensive? No wait, which ones have stopped?"],
     "hi": ["अं, बैंक ने कितना, नहीं सॉरी, कौन सा subscription महंगा हुआ?", "कौन सा subscription, अरे नहीं, बैंक ने कितना charge काटा?",
-           "क्या कुछ बंद, रुको, नहीं, मेरे कौन से subscription चल रहे हैं?", "बैंक ने कितना charge, मतलब, कौन सा subscription बंद हो गया?"]}
+           "क्या कुछ बंद, रुको, नहीं, मेरे कौन से subscription चल रहे हैं?", "बैंक ने कितना charge, मतलब, कौन सा subscription बंद हो गया?",
+           "मेरे कौन से subscription चल रहे हैं? नहीं, वो छोड़ो। किसकी कीमत बढ़ी?", "क्या कोई subscription बंद हुआ? अच्छा रहने दो, बैंक ने कितना charge लिया?",
+           "बैंक ने कितना charge लिया? वो छोड़ो। मेरे कौन से subscription चल रहे हैं?", "कौन सा subscription महंगा हुआ? नहीं रुको, कौन सा बंद हो गया?"]}
 
 
 def add_hiss(source: Path, target: Path, seed: int, loudness: float = 0.5) -> Path:
@@ -56,20 +62,20 @@ def add_hiss(source: Path, target: Path, seed: int, loudness: float = 0.5) -> Pa
 
 def compare(languages: list, client, folder: Path, show=print) -> list:
     """One row per way of asking: [name, clips, {listener: right topics}, {listener: seconds}]"""
-    listeners = {"Saaras": listen, "Dictate": dictate}
-    rows = {way: [way, 0, dict.fromkeys(listeners, 0), dict.fromkeys(listeners, 0.0)] for way in ("clean", "hiss", "changed")}
+    listeners = {"Saaras": listen, "Dictate": dictate, "Dictate, told": lambda clip, c, l: dictate(clip, c, l, FINAL_QUESTION)}
+    rows = {way: [way, 0, dict.fromkeys(listeners, 0), dict.fromkeys(listeners, 0.0)] for way in ("clean", "hiss", "loud hiss", "changed")}
     turn = 0
     for language in languages:
-        for way, questions in (("clean", CLEAN[language]), ("hiss", CLEAN[language]), ("changed", CHANGED.get(language, []))):
-            for i, (question, topic) in enumerate(zip(questions, ORDER)):
+        for way, questions in (("clean", CLEAN[language]), ("hiss", CLEAN[language]), ("loud hiss", CLEAN[language]), ("changed", CHANGED.get(language, []))):
+            for i, (question, topic) in enumerate(zip(questions, ORDER * 2)):
                 clip = folder / f"{language}_{'changed' if way == 'changed' else 'clean'}_{i}.wav"
                 if not clip.exists():
                     speak(question, clip, client, language)
-                if way == "hiss":
-                    clip = add_hiss(clip, folder / f"{language}_hiss_{i}.wav", seed=i)
+                if "hiss" in way:
+                    clip = add_hiss(clip, folder / f"{language}_{way.replace(' ', '_')}_{i}.wav", seed=i, loudness=1.5 if way == "loud hiss" else 0.5)
                 row, turn = rows[way], turn + 1
                 row[1] += 1
-                for name in list(listeners)[::1 if turn % 2 else -1]:  # take turns at going first
+                for name in (list(listeners) * 2)[turn % 3:turn % 3 + 3]:  # take turns at going first
                     start = time.perf_counter()
                     text = listeners[name](clip, client, language)
                     row[3][name] += time.perf_counter() - start
@@ -82,8 +88,9 @@ def compare(languages: list, client, folder: Path, show=print) -> list:
 
 
 def table(rows: list) -> str:
-    lines = ["| Question | Clips | Saaras: right topic | Dictate: right topic | Saaras: seconds each | Dictate: seconds each |", "|---|---|---|---|---|---|"]
-    return "\n".join(lines + [f"| {way} | {n} | {right['Saaras']} | {right['Dictate']} | {secs['Saaras'] / n:.1f} | {secs['Dictate'] / n:.1f} |" for way, n, right, secs in rows])
+    names = list(rows[0][2])
+    lines = ["| Question | Clips | " + " | ".join(names) + " |", "|---|---|" + "---|" * len(names)]
+    return "\n".join(lines + [f"| {way} | {n} | " + " | ".join(f"{right[x]} right, {secs[x] / n:.1f} s" for x in names) + " |" for way, n, right, secs in rows])
 
 
 def main():

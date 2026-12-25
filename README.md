@@ -15,9 +15,9 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
 | Trying again when a recorded question is unclear | Dictate | Built and tested with stand-ins. Not run on the real service yet |
-| Turning questions into English before matching them, and showing any answer in English | Sarvam Translate | Works on the live site. See "Why questions are translated first" |
+| Turning questions into English before matching them | Sarvam Translate | Works on the live site. See "Why questions are translated first" |
 | Writing a message to cancel a subscription | Sarvam 105B | Works on the live site. Tried in 8 languages on 25 December, each with the right company, amount and date. Speakers of the languages have not checked the wording |
-| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | Script ready, not run yet |
+| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | First run done, a draw. See "Saaras or Dictate?" |
 | Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
@@ -45,7 +45,19 @@ On 25 December three of the four suggested questions were tried on the live site
 
 Both turn speech into text. Saaras writes down what it hears. Dictate writes down what the person meant, so "what did the bank, no sorry, which subscriptions got more expensive?" should become one question. The app listens with Saaras first and tries Dictate only when Prism is unsure of the topic.
 
-`compare_listening.py` tests that choice. Both listen to the same clips: spoken clearly, with background noise, and with the person changing their mind halfway. The score is how often the question reaches the right topic, because that decides the answer. It also records the time each one takes. The speaker is a computer voice, so real people will be harder for both. It has not been run yet.
+`compare_listening.py` tests that choice. Both listen to the same clips: spoken clearly, with background noise, and with the person changing their mind halfway. The score is how often the question reaches the right topic, because that decides the answer. It also records the time each one takes. The speaker is a computer voice, so real people will be harder for both.
+
+First run, 25 December 2026, in English, Hindi and Tamil:
+
+| Question | Clips | Saaras: right topic | Dictate: right topic | Saaras: seconds each | Dictate: seconds each |
+|---|---|---|---|---|---|
+| clean | 12 | 12 | 12 | 0.5 | 0.6 |
+| hiss | 12 | 12 | 12 | 0.4 | 0.6 |
+| changed | 8 | 7 | 7 | 0.4 | 0.6 |
+
+A draw, with Saaras a little faster. Both missed the same Hindi clip, "which subscription, oh no, how much did the bank charge?". Dictate kept the part the person took back, so its text was the same as Saaras's. Prism was 79% sure of the wrong topic, so the app would not have tried Dictate either.
+
+That test was too easy to separate the two. The script now also has noise louder than the voice, twice as many changes of mind, and a third entry: Dictate told to write only the question the person ended with. This harder version has not been run yet.
 
 ## Practice score
 
@@ -142,6 +154,15 @@ It offers practice statements as phone photos, scans and clean PDFs. It has no u
 There are 30 easy ones, 10 to practise on and 20 kept back for the final score, and 18 messy ones. The bank, the companies and the people don't exist. No real bank statement is used in this project. Don't upload yours.
 
 Some rows are there to cause mistakes: rent, salary and mutual fund payments repeat every month but are not subscriptions, and many people shop in the same place several times.
+
+## Checking the wording
+
+`check_translations.py` had Sarvam Translate turn 90 answers in 10 languages back into English on 25 December. Every number survived. Reading the pairs showed two things:
+
+- In Bengali, Gujarati, Kannada and Malayalam, ₹1,073 came back as $1,073. The script only compared numbers, so it said "ok". Now it checks the ₹ sign too. The "In English" button on the page no longer uses a translation: Python writes the English answer from the same numbers.
+- "None of your subscriptions got more expensive" often came back as "is not expensive". That sentence now says "the price has not gone up" in six languages. Two other sentences were reworded as well, one in Gujarati and one in Malayalam.
+
+The reworded sentences have not been checked again yet.
 
 ## Limits
 

@@ -26,7 +26,6 @@ from cancel import write_message
 from money import find_fees, find_subscriptions, is_charge, merchant
 from phrases import PHRASES
 from read_statement import read_statement
-from translate import to_english
 from voice import connect, dictate, listen, listen_words, speak
 
 HERE = Path(__file__).parent
@@ -40,7 +39,6 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 client = lru_cache(maxsize=1)(connect)
 reading, counting, asked = threading.Lock(), threading.Lock(), deque()
 clips = OrderedDict()  # answers waiting for their word times: id -> (wav, text, language)
-said = OrderedDict()  # answers that can be shown in English: id -> [text, language, English once asked for]
 messages = {}  # cancellation messages already written: (statement, company, language) -> text
 
 
@@ -160,10 +158,7 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
             if sure < SURE_ENOUGH:
                 topic = "other"
             text = answer(topic, rows, language)
-            sound, times, clip_id, text_id = None, [], None, secrets.token_urlsafe(12)
-            said[text_id] = [text, language, None]
-            while len(said) > 200:
-                said.popitem(last=False)
+            sound, times, clip_id = None, [], None
             try:
                 wav = speak(text, Path(folder) / "answer.wav", client(), language).read_bytes()
                 sound, times, clip_id = base64.b64encode(wav).decode(), lyrics.guess(text, lyrics.clip_length(wav)), secrets.token_urlsafe(12)
@@ -177,7 +172,8 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
     except Exception:
         log.exception("answering")
         raise HTTPException(502, "Sarvam didn't answer just now. Please try again.") from None
-    return {"question": question, "topic": topic, "sure": round(sure, 2), "answer": text, "audio": sound, "times": times, "clip": clip_id, "id": text_id}
+    return {"question": question, "topic": topic, "sure": round(sure, 2), "answer": text, "audio": sound, "times": times, "clip": clip_id,
+            "english": answer(topic, rows, "en")}  # from the same numbers, not a translation
 
 
 @app.get("/api/times/{clip_id}")
@@ -195,21 +191,6 @@ def times(clip_id: str):
     except Exception:  # the page keeps its guess
         log.exception("timing the words")
         return {"times": None}
-
-
-@app.get("/api/english/{text_id}")
-def english(text_id: str):
-    """What an answer means in English. Only for answers this app gave, so it can't be used to translate anything else."""
-    entry = said.get(text_id)
-    if entry is None:
-        raise HTTPException(404, "That answer is gone. Please ask again.")
-    if entry[2] is None:
-        try:
-            entry[2] = to_english(entry[0], entry[1], client())
-        except Exception:
-            log.exception("translating")
-            raise HTTPException(502, "Sarvam couldn't translate this just now. Please try again.") from None
-    return {"english": entry[2][0], "numbers_match": entry[2][1]}
 
 
 @app.post("/api/cancel")

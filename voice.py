@@ -56,10 +56,15 @@ def listen(path, client, language: str = "en") -> str:
                                                 mode="transcribe", language_code=f"{language}-IN").transcript
 
 
-def dictate(path, client, language: str = "en") -> str:
-    """What the person meant, without "um" and false starts. Clips must be under 30 seconds."""
+FINAL_QUESTION = ("The speaker asks one question about their bank statement. They may change their mind halfway. Write only the question "
+                  "they ended with, in the language they spoke. Leave out anything they took back. Do not answer it.")
+
+
+def dictate(path, client, language: str = "en", rules: str = None) -> str:
+    """What the person meant, without "um" and false starts. Clips must be under 30 seconds. rules: what to write instead."""
     with open(path, "rb") as f:
-        return client.dictate.transcribe(file=(Path(path).name, f, "audio/wav"), language_code=f"{language}-IN").text
+        reply = client.dictate.transcribe(file=(Path(path).name, f, "audio/wav"), language_code=f"{language}-IN", **({"output_rules": rules} if rules else {}))
+    return (reply.output.text if rules and reply.output else None) or reply.text
 
 
 def listen_words(path, client, language: str = "en") -> list:

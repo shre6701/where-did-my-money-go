@@ -215,12 +215,10 @@ function player(src, lyric) {
   lyric.lines.forEach((l, i) => l.onclick = () => { a.currentTime = lyric.start(i); play(); });
   b.type = "button"; b.onclick = () => a.paused ? play() : a.pause(); draw(); play(); return b;
 }
-// For anyone who can't read the language: Sarvam Translate says what the answer means.
-function inEnglish(id) {
+// For anyone who can't read the language: the same answer in English, from the same numbers.
+function inEnglish(text) {
   const b = el("button", "In English", "small"); b.type = "button";
-  b.onclick = async () => { b.disabled = true; const p = el("p", null, "meaning"); p.lang = "en";
-    try { const r = await reply(await fetch("/api/english/" + id)); p.textContent = r.english + (r.numbers_match ? "" : " (The translation changed a number. Trust the original.)"); b.after(p); b.remove(); }
-    catch (e) { b.disabled = false; b.textContent = "In English: try again"; } };
+  b.onclick = () => { const p = el("p", text, "meaning"); p.lang = "en"; b.replaceWith(p); };
   return b;
 }
 // The top of the page. What is on it: {kind: "reading" | "open" | "thinking" | "listening" | "answer" | "error"}
@@ -235,7 +233,7 @@ function stage(v) {
   if (v.kind === "error") { out.push(el("p", v.text, "say")); if (v.retry) { const u = el("div", null, "under"), b = el("button", t.retry, "retry"); b.type = "button"; b.onclick = v.retry; u.append(b); out.push(u); } }
   if (v.kind === "answer") { const a = v.reply, u = el("div", null, "under"), said = el("p", a.answer, "vh"), lyric = song(a.answer, a.times || [], v.lang); said.lang = v.lang;
     if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
-    u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice, el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.id && v.lang !== "en") u.append(inEnglish(a.id));
+    u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice, el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.english && v.lang !== "en") u.append(inEnglish(a.english));
     out.push(el("p", a.question, "you"), said, lyric.box, u); }
   s.replaceChildren(...out);
 }

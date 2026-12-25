@@ -4,7 +4,7 @@
     python check_translations.py --language ta    one language
 
 The wording in phrases.py was written by AI. Sarvam Translate, which had no part in writing it, turns every answer back into
-English. The script checks the numbers. The meaning needs a person: compare the two English lines. The full list is saved
+English. The script checks the numbers and the ₹ signs. The meaning needs a person: compare the two English lines. The full list is saved
 in cache/translations.txt. This finds sentences that say the wrong thing, not ones that are correct but sound odd.
 """
 import argparse
@@ -34,12 +34,12 @@ def main():
                 text = answer(topic, transactions, language)
                 english, same = to_english(text, language, client)
                 kept, total = kept + same, total + 1
-                lines += [f"  {'ok     ' if same else 'NUMBERS'}  should say: {answer(topic, transactions, 'en')}", f"           says:       {english}", f"           original:   {text}"]
+                lines += [f"  {'ok     ' if same else 'AMOUNTS'}  should say: {answer(topic, transactions, 'en')}", f"           says:       {english}", f"           original:   {text}"]
         print("\n".join(lines[-3 * 9 - 1:]))
     out = HERE / "cache" / "translations.txt"
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"\nNumbers kept in {kept} of {total} answers. Now read the pairs: do they mean the same? Saved in {out}")
+    print(f"\nAmounts kept in {kept} of {total} answers. Now read the pairs: do they mean the same? Saved in {out}")
 
 
 if __name__ == "__main__":

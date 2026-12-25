@@ -1,5 +1,4 @@
 """Turn the results of money.py into a short answer in English or Hindi. No AI: every amount is copied from the results."""
-import re
 from datetime import date
 
 from check_voice import indian
@@ -9,7 +8,8 @@ MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
     "hi": "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(),
 }
-CHARGES = [("RTN", "a failed autopay", "autopay फेल होने"), ("MIN BAL", "a low balance", "कम balance"), ("SMS", "SMS alerts", "SMS alerts")]
+CHARGES = [("RTN", "a failed autopay", "autopay फेल होने"), ("MIN BAL", "a low balance", "कम balance"), ("AMB", "a low balance", "कम balance"),
+           ("DEBIT CARD", "the debit card", "debit card"), ("SMS", "SMS alerts", "SMS alerts")]
 MOST_SPOKEN = 4  # longer lists are hard to follow by ear
 
 
@@ -23,8 +23,7 @@ def day(iso: str, language: str) -> str:
 
 
 def spoken_name(merchant: str) -> str:
-    """ACH D-FITGHAR GYM -> Fitghar Gym"""
-    return re.sub(r"^(UPI/AUTOPAY/|UPI/|ACH D-|ACH/|NACH/|SI-|CARD/)", "", merchant).title()
+    return merchant.title()
 
 
 def spoken_charge(description: str, language: str) -> str:

@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import money
+import pytest
 
 
 def pay(date, text, debit=0.0, credit=0.0):
@@ -61,7 +62,7 @@ def test_finds_a_failed_autopay_charge_and_leaves_out_shopping():
 
 
 def test_short_numbers_stay_because_they_can_be_part_of_the_name():
-    assert money.merchant("UPI/PETROL PUMP 7/620684370") == "UPI/PETROL PUMP 7"
+    assert money.merchant("UPI/PETROL PUMP 7/620684370") == "PETROL PUMP 7"
     assert money.merchant("UPI/PETROL PUMP 7/620684370") != money.merchant("UPI/PETROL PUMP 8/620684370")
 
 
@@ -93,3 +94,60 @@ def test_a_bank_charge_every_month_is_a_charge_and_not_a_subscription():
 
 def test_an_empty_statement():
     assert money.find_subscriptions([]) == [] and money.find_fees([]) == []
+
+
+@pytest.mark.parametrize("text, name", [
+    ("SI 4387XXXXXXXX5072 AKHARPRO SOFTW MUMBAI", "AKHARPRO SOFTW"),
+    ("ACH D- TEZNET BROADBAND-ZEK8K517441131", "TEZNET BROADBAND"),
+    ("UPI-NETRA TV-netratv.pay@namuna-NMNA0635750-507818629602-MANDATE EXECUTE", "NETRA TV"),
+    ("UPI/AUTOPAY/STREAMKARO/123456789", "STREAMKARO"), ("SI-KHABAR PLUS NEWS 507608741", "KHABAR PLUS NEWS"),
+])
+def test_the_name_is_found_in_each_banks_way_of_writing(text, name):
+    assert money.merchant(text) == name
+
+
+def months(texts, amounts, dates=("2026-08-13", "2026-09-13", "2026-10-13", "2026-11-13")):
+    return [pay(d, t, a) for d, t, a in zip(dates, texts, amounts)] + OTHER
+
+
+def test_a_company_the_bank_spells_differently_each_month():
+    texts = [f"ACH D- {n}-TWB2K87765817{i}" for i, n in enumerate(["SANGEETGO MUSIC", "SANGEET GO", "SANGEETGO", "SANGEETGO MUS"])]
+    [sub] = money.find_subscriptions(months(texts, [99.0] * 4))
+    assert len(sub["payments"]) == 4
+
+
+def test_two_companies_with_similar_names_stay_apart():
+    a = months([f"ACH D- STREAMKARO-AAA1B87765817{i}" for i in range(4)], [499.0] * 4)
+    b = months([f"ACH D- STREAMBOX-AAA1B87765818{i}" for i in range(4)], [199.0] * 4, ("2026-08-14", "2026-09-13", "2026-10-15", "2026-11-13"))
+    assert sorted(len(s["payments"]) for s in money.find_subscriptions(a + b)) == [4, 4]
+    assert sorted(s["payments"][0]["amount"] for s in money.find_subscriptions(a + b)) == [199.0, 499.0]
+
+
+def test_money_you_send_yourself_is_not_a_subscription():
+    rows = months([f"UPI-P REDDY-p24@namuna-NMNA0271490-39056134883{i}-UPI" for i in range(4)], [14500.0] * 4)
+    assert money.find_subscriptions(rows) == []
+
+
+def test_a_late_payment_does_not_break_the_chain():
+    [sub] = money.find_subscriptions(months(["SI 4387XXXXXXXX5072 AKHARPRO MUMBAI"] * 4, [420.0] * 4, ("2026-08-10", "2026-09-17", "2026-10-10", "2026-11-11")))
+    assert len(sub["payments"]) == 4 and sub["still_active"]
+
+
+def test_a_word_broken_by_a_narrow_column():
+    texts = ["UPI-KHELZONE SPO-khelzone@namuna-NMNA0635750-507818629602-MAN DATE EXECUTE", "UPI-KHELZONE SPO-khelzone@namuna-NMNA0635750-507818629603-MANDATE EXECUTE"] * 2
+    [sub] = money.find_subscriptions(months(texts, [649.0] * 4))
+    assert len(sub["payments"]) == 4
+
+
+def test_a_weekly_autopay_is_not_a_monthly_subscription():
+    days = [f"2026-{m:02d}-{d:02d}" for m in (9, 10, 11) for d in (1, 8, 15, 22)]
+    assert money.find_subscriptions([pay(d, "ACH D- DOODHWALA-AAA1B877658170", 210.0) for d in days] + OTHER) == []
+
+
+@pytest.mark.parametrize("text", ["ECS RTN CHRGS 1953739114 INCL GST", "AMB CHRG INCL GST NOV-26", "DEBIT CARD ANNUAL FEE 195373", "SMS CHGS AUG-26"])
+def test_bank_charges_in_other_spellings(text):
+    assert len(money.find_fees([pay("2026-10-12", text, 295.0)])) == 1
+
+
+def test_a_school_fee_is_not_a_bank_charge():
+    assert money.find_fees([pay("2026-10-12", "ACH D- SCHOOL FEES-AAA1B877658170", 5000.0), pay("2026-10-12", "POS 4387XXXXXXXX1234 FEE COUNTER", 50.0)]) == []

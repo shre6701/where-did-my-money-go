@@ -67,13 +67,9 @@ def mark(rows: list) -> list:
         found = ["subscriptions"] if s["still_active"] else ["stopped"]
         if s["still_active"] and s["price_rise"]:
             found.append("price_rises")
-        topics[s["merchant"]] = found
-    out = []
-    for r in rows:
-        name = merchant(r["description"])
-        found = ["charges"] if is_charge(r) else topics.get(name, []) if r["debit"] else []
-        out.append({**r, "topics": found, "name": spoken_name(name)})
-    return out
+        topics.update({p["row"]: found for p in s["payments"]})
+    return [{**r, "topics": ["charges"] if is_charge(r) else topics.get(i, []), "name": spoken_name(merchant(r["description"]))}
+            for i, r in enumerate(rows)]
 
 
 def summary(rows: list) -> dict:

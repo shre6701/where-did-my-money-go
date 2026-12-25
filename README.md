@@ -10,7 +10,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 |---|---|---|
 | Fake statements with an answer key | - | Done: 30 easy and 18 messy statements |
 | Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
-| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the easy statements, not yet on the messy ones. See the scores below |
+| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
 | Speaking the answer in 11 languages | Bulbul | Works in English and Hindi. The other 9 have not been run yet |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in English or Hindi | Prism, Saaras, Bulbul | Typed questions work in English. Hindi and recorded questions have not been run on the real service yet |
@@ -45,15 +45,21 @@ A perfect score mostly shows that these statements are easy: they are clean PDFs
 
 18 statements, 9 to practise on and 9 kept back. They have three other bank layouts, each as a clean PDF, a scan and a phone photo. Companies are cut short or renamed from month to month, payments arrive late, and some payments look like subscriptions but are not: rent without the word "rent", money sent home, loans, investments and electricity.
 
-**First score, 25 December 2026, before any fix.** This tests only the rules in `money.py`, using the correct rows. Document AI has not read this set yet.
+Document AI read all 474 rows of the practice set correctly, including the scans and photos. The rules in `money.py` were the problem.
 
-| What | Easy practice set | Messy practice set |
+| Messy practice set, 25 December 2026 | First version | After the fix |
 |---|---|---|
-| Subscriptions found | 31 of 31 | **6 of 30** |
-| Listed as a subscription by mistake | 0 | 13 |
-| Bank charges found | 14 of 14 | 7 of 18 |
+| Subscriptions found | 5 of 30 | 30 of 30 |
+| Listed as a subscription by mistake | 10 | 0 |
+| Bank charges found | 7 of 18 | 18 of 18 |
 
-The rules had only learned one bank's way of writing.
+The first column was measured on rows read by Document AI. The second used the correct rows, and still has to be repeated on the rows Document AI reads. It is also the set the fix was made with, so only the 9 messy statements kept back can show whether it really works. They have not been used yet.
+
+What changed:
+
+- **A subscription is something you gave permission to charge you automatically.** The bank marks these payments: a mandate, an autopay, or a standing instruction on a card. Rent and money sent home don't have that mark.
+- **Each company is followed from month to month**, even when the bank spells its name differently. Two companies with similar names stay apart, because their payments fall in the same month.
+- **Payments may come late**, as long as they are 20 to 40 days apart.
 
 ## Does the voice say the right amount?
 
@@ -115,7 +121,8 @@ Some rows are there to cause mistakes: rent, salary and mutual fund payments rep
 ## Limits
 
 - The rules in `money.py` find payments about a month apart. Yearly and weekly subscriptions are missed, and so is one that changed price after a single payment.
-- Rent, salary, loan and mutual fund payments are left out by words in the description. Rent paid to a landlord without the word "rent" would be listed as a subscription.
+- A subscription you pay by hand each month, or by an ordinary card payment the bank doesn't mark as automatic, is missed.
+- An automatic payment that isn't a subscription, such as an insurance premium, would be listed as one.
 - All the statements were made by scripts, and the scans and photos are imitations. A good score here does not prove that it works on a real bank's statement.
 - Answers are in English and Hindi only. The voice can speak nine more languages, but the answers have not been written in them.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.

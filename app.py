@@ -92,7 +92,7 @@ def summary(rows: list) -> dict:
 
 @app.get("/")
 def page():
-    return FileResponse(HERE / "web" / "index.html")
+    return FileResponse(HERE / "web" / "index.html", headers={"Cache-Control": "no-cache"})  # browsers check for a newer page every time
 
 
 @app.get("/words.json")

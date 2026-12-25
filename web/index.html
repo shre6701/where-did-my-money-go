@@ -40,6 +40,16 @@ h1{font:800 22px/1.1 var(--display);margin:0;letter-spacing:-.01em}
 .say.long{font-size:clamp(22px,3.3vw,36px);line-height:1.24;max-width:42ch}
 .say b{color:var(--lit);font-weight:inherit;white-space:nowrap}
 .stage.bad .say{color:var(--coral);font-size:clamp(20px,2.6vw,26px);max-width:44ch}
+.song{display:grid;gap:.1em;font:700 clamp(25px,4.3vw,46px)/1.24 var(--display);letter-spacing:-.012em;margin:0;max-width:26ch}
+.song.many{font-size:clamp(23px,3.2vw,35px);max-width:34ch}
+.line{border:0;background:none;padding:0;text-align:left;font:inherit;letter-spacing:inherit;transform-origin:0 50%;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.w{--c:var(--text);--p:120%;display:inline-block;padding:.08em 0;margin:-.08em 0;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(90deg,var(--c) calc(var(--p) - 14%),color-mix(in srgb,var(--c) 30%,var(--night)) var(--p))}
+.w.amount{--c:var(--lit)}
+.singing .line{opacity:.8;transform:scale(.965)}
+.singing .line.now{opacity:1;transform:none}
+.singing .line.done{opacity:.72}
+@media(forced-colors:active){.w{color:CanvasText;background:none}}
 .under{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px;color:var(--soft);font-size:16px}
 .play{display:flex;align-items:center;gap:12px;height:48px;border:0;border-radius:24px;background:var(--lit);color:var(--on-gold);padding:0 20px 0 16px;font-weight:700}
 .play svg{width:20px;height:20px;fill:currentColor}
@@ -160,15 +170,39 @@ const MIC = icon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11
 const PLAY = icon('<path d="M7 4v16l13-8z"/>'), PAUSE = icon('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>');
 
 function setBusy(b) { busy = b; const off = b || !data; $("go").disabled = off; $("pick").disabled = b; $("mic").disabled = off && !rec; for (const x of $("try").querySelectorAll("button")) x.disabled = off; }
-function colourAmounts(node, text) { for (const part of text.split(/(₹[\d,]+(?:\.\d+)?)/)) node.append(part[0] === "₹" ? el("b", part) : part); return node; }
 function hush() { if (sound) { sound.pause(); sound = null; } }
 
-function player(src) {
+// Like song lyrics: the line being spoken is bright, and each word fills up while it is said. Tap a line to jump to it.
+function song(text, times, code) {
+  const box = el("div", null, "song"), words = text.split(/\s+/).filter(Boolean), lines = []; let line = null, starting = true;
+  words.forEach((w, i) => {
+    if (/^(and|और)$/.test(w) && i - line.first >= 6) starting = true;
+    if (starting) { line = el("button", null, "line"); line.type = "button"; line.tabIndex = -1; line.first = i; lines.push(line); box.append(line); starting = false; }
+    const s = el("span", w, "w" + (w.includes("₹") ? " amount" : "")); s.line = lines.length - 1; words[i] = s; line.append(s, " ");
+    const n = i - line.first + 1; starting = /[.।?:]$/.test(w) || (/,$/.test(w) && n >= 3);
+  });
+  box.lang = code; box.setAttribute("aria-hidden", "true"); if (lines.length > 3) box.classList.add("many");
+  let was = -1;
+  const paint = at => {  // at: seconds, or null to show everything
+    box.classList.toggle("singing", at != null); let now = 0;
+    words.forEach((s, i) => { const [from, to] = times[i] || [0, 0]; if (at != null && at >= from) now = s.line;
+      s.style.setProperty("--p", at == null || at >= to ? "120%" : at < from ? "0%" : (calm ? 120 : (at - from) / Math.max(.05, to - from) * 114) + "%"); });
+    if (at == null) { was = -1; return; }
+    lines.forEach((l, i) => l.className = "line" + (i === now ? " now" : i < now ? " done" : ""));
+    if (now !== was) { was = now; const r = lines[now].getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) lines[now].scrollIntoView({block: "center", behavior: calm ? "auto" : "smooth"}); }
+  };
+  return {box, lines, paint, start: i => times[lines[i].first]?.[0] ?? 0, retime: t => { if (t?.length === words.length) times = t; }};
+}
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function player(src, lyric) {
   const t = T[lang], b = el("button", null, "play"), label = el("span"), track = el("span", null, "track"), bar = el("i"), a = new Audio(src); sound = a; track.append(bar);
   const draw = () => { b.innerHTML = a.paused ? PLAY : PAUSE; label.textContent = a.paused ? t.play : t.pause; b.append(label, track); };
-  a.onplay = a.onpause = draw; a.onended = () => { bar.style.width = 0; draw(); };
-  a.ontimeupdate = () => bar.style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + "%";
-  b.type = "button"; b.onclick = () => a.paused ? a.play().catch(() => {}) : a.pause(); draw(); a.play().catch(() => {}); return b;
+  const tick = () => { if (a.paused || sound !== a) return; lyric.paint(a.currentTime); bar.style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + "%"; requestAnimationFrame(tick); };
+  const play = () => a.play().catch(() => {});
+  a.onplay = () => { draw(); tick(); }; a.onpause = draw; a.onended = () => { bar.style.width = 0; lyric.paint(null); draw(); };
+  lyric.lines.forEach((l, i) => l.onclick = () => { a.currentTime = lyric.start(i); play(); });
+  b.type = "button"; b.onclick = () => a.paused ? play() : a.pause(); draw(); play(); return b;
 }
 // The top of the page. What is on it: {kind: "reading" | "open" | "thinking" | "listening" | "answer" | "error"}
 function stage(v) {
@@ -180,8 +214,9 @@ function stage(v) {
   if (v.kind === "open") { const p = el("p", null, "say"), n = data.summary.subscriptions.filter(x => x.active).length;
     if (n) { const [m, rest] = t.open(money(data.summary.monthly), n); p.append(el("b", m), rest); } else p.textContent = t.none; out.push(p); }
   if (v.kind === "error") { out.push(el("p", v.text, "say")); if (v.retry) { const u = el("div", null, "under"), b = el("button", t.retry, "retry"); b.type = "button"; b.onclick = v.retry; u.append(b); out.push(u); } }
-  if (v.kind === "answer") { const a = v.reply, p = colourAmounts(el("p", null, "say" + (a.answer.length > 70 ? " long" : "")), a.answer), u = el("div", null, "under"); p.lang = v.lang;
-    u.append(a.audio ? player("data:audio/wav;base64," + a.audio) : t.novoice, el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); out.push(el("p", a.question, "you"), p, u); }
+  if (v.kind === "answer") { const a = v.reply, u = el("div", null, "under"), said = el("p", a.answer, "vh"), lyric = song(a.answer, a.times || [], v.lang); said.lang = v.lang;
+    if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
+    u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice, el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); out.push(el("p", a.question, "you"), said, lyric.box, u); }
   s.replaceChildren(...out);
 }
 function words() {

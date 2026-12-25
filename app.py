@@ -7,21 +7,23 @@ public demo. A limit on questions protects the credits behind the key.
 """
 import base64
 import logging
+import secrets
 import tempfile
 import threading
 import time
-from collections import deque
+from collections import OrderedDict, deque
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
+import lyrics
 from answers import answer, spoken_name
 from ask import SURE_ENOUGH, choose_topic
 from money import find_fees, find_subscriptions, is_charge, merchant
 from read_statement import read_statement
-from voice import connect, listen, speak
+from voice import connect, listen, listen_words, speak
 
 HERE = Path(__file__).parent
 STATEMENTS = {p.stem[-2:]: p for p in sorted((HERE / "data" / "practice").glob("*.pdf"))}
@@ -32,6 +34,7 @@ log = logging.getLogger("uvicorn.error")
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 client = lru_cache(maxsize=1)(connect)
 reading, counting, asked = threading.Lock(), threading.Lock(), deque()
+clips = OrderedDict()  # answers waiting for their word times: id -> (wav, text, language)
 
 
 def allow_question():
@@ -131,9 +134,13 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
             if sure < SURE_ENOUGH:
                 topic = "other"
             text = answer(topic, rows, language)
-            sound = None
+            sound, times, clip_id = None, [], None
             try:
-                sound = base64.b64encode(speak(text, Path(folder) / "answer.wav", client(), language).read_bytes()).decode()
+                wav = speak(text, Path(folder) / "answer.wav", client(), language).read_bytes()
+                sound, times, clip_id = base64.b64encode(wav).decode(), lyrics.guess(text, lyrics.clip_length(wav)), secrets.token_urlsafe(12)
+                clips[clip_id] = (wav, text, language)
+                while len(clips) > 30:
+                    clips.popitem(last=False)
             except Exception:  # the written answer is still useful without the voice
                 log.exception("speaking the answer")
     except HTTPException:
@@ -141,4 +148,21 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
     except Exception:
         log.exception("answering")
         raise HTTPException(502, "Sarvam didn't answer just now. Please try again.") from None
-    return {"question": question, "topic": topic, "sure": round(sure, 2), "answer": text, "audio": sound}
+    return {"question": question, "topic": topic, "sure": round(sure, 2), "answer": text, "audio": sound, "times": times, "clip": clip_id}
+
+
+@app.get("/api/times/{clip_id}")
+def times(clip_id: str):
+    """The real word times. Each clip can be asked for once, so this can't be used to spend credits."""
+    clip = clips.pop(clip_id, None)
+    if clip is None:
+        raise HTTPException(404, "These word times are gone.")
+    wav, text, language = clip
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "answer.wav"
+            path.write_bytes(wav)
+            return {"times": lyrics.match(text, listen_words(path, client(), language), lyrics.clip_length(wav))}
+    except Exception:  # the page keeps its guess
+        log.exception("timing the words")
+        return {"times": None}

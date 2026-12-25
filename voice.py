@@ -56,6 +56,14 @@ def listen(path, client, language: str = "en") -> str:
                                                 mode="transcribe", language_code=f"{language}-IN").transcript
 
 
+def listen_words(path, client, language: str = "en") -> list:
+    """[(word, start, end)] in seconds. Clips must be under 30 seconds."""
+    with open(path, "rb") as f:
+        reply = client.speech_to_text.transcribe(file=(Path(path).name, f, "audio/wav"), model="saaras:v4", mode="transcribe",
+                                                 language_code=f"{language}-IN", timestamp_granularity="word")
+    return [(w.text, w.start, w.end) for w in reply.words or []]
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("text")

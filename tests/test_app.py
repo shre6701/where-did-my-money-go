@@ -21,7 +21,9 @@ def site(monkeypatch):
         path.write_bytes(b"clip")
         return path
     monkeypatch.setattr(web, "speak", fake_speak)
+    monkeypatch.setattr(web, "listen_words", lambda path, c, language: [])
     web.asked.clear()
+    web.clips.clear()
     return TestClient(web.app)
 
 
@@ -41,6 +43,7 @@ def test_rows_are_marked_with_their_topics(site):
 def test_a_typed_and_a_spoken_question(site):
     typed = site.post("/api/ask", data={"statement": "01", "question": "What went up?"}).json()
     spoken = site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
+    typed.pop("clip"), spoken.pop("clip")  # a new one every time
     assert typed == spoken and "₹499 to ₹519" in typed["answer"] and typed["audio"]
 
 
@@ -81,3 +84,18 @@ def test_the_summary_on_the_page(site):
         ("Fitghar Gym", [1499.0, 1499.0, 1499.0], False, True), ("Streamkaro Media", [499.0, 499.0, 519.0], True, True),
         ("Khabar Plus News", [199.0, 199.0, 249.0], True, True)]
     assert got["monthly"] == 2267.0 and got["charges"] == {"count": 2, "total": 312.7}
+
+
+def test_word_times_can_be_asked_for_once(site, monkeypatch):
+    got = site.post("/api/ask", data={"statement": "01", "question": "a"}).json()
+    words = got["answer"].split()
+    assert len(got["times"]) == len(words)
+    monkeypatch.setattr(web, "listen_words", lambda path, c, language: [(w, i / 1e6, (i + 1) / 1e6) for i, w in enumerate(words)])
+    first, second = site.get(f"/api/times/{got['clip']}"), site.get(f"/api/times/{got['clip']}")
+    assert len(first.json()["times"]) == len(words) and second.status_code == 404
+
+
+def test_the_page_keeps_its_guess_if_timing_fails(site, monkeypatch):
+    clip = site.post("/api/ask", data={"statement": "01", "question": "a"}).json()["clip"]
+    monkeypatch.setattr(web, "listen_words", lambda *a: 1 / 0)
+    assert site.get(f"/api/times/{clip}").json() == {"times": None}

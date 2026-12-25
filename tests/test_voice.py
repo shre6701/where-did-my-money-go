@@ -136,3 +136,17 @@ def test_keep_again_and_another_model_make_new_clips(folders, monkeypatch):
     monkeypatch.setenv("VOICE_MODEL", "some-other-model")
     cv.check(*case)
     assert len(seen) == 8
+
+
+def test_word_times_from_saaras(tmp_path):
+    from sarvamai import SarvamAI
+    seen = []
+
+    def server(request):
+        seen.append(request.read())
+        return httpx.Response(200, json={"request_id": "r", "transcript": "Hello there", "language_code": "en-IN",
+                                         "words": [{"text": "Hello", "start": 0.1, "end": 0.4}, {"text": "there", "start": 0.4, "end": 0.9}]})
+    client = SarvamAI(api_subscription_key="test", httpx_client=httpx.Client(transport=httpx.MockTransport(server)))
+    (tmp_path / "a.wav").write_bytes(b"clip")
+    assert voice.listen_words(tmp_path / "a.wav", client) == [("Hello", 0.1, 0.4), ("there", 0.4, 0.9)]
+    assert b"timestamp_granularity" in seen[0]

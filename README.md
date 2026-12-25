@@ -24,6 +24,8 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 4. You ask a question. Prism picks which of five topics it is about. If it is less than 60% sure, the app asks again instead of guessing.
 5. Python fills in the answer, and Bulbul speaks it.
 
+On the web page, the words light up as they are spoken, like song lyrics. Saaras supplies the time of each word. Until those times arrive, the page uses a guess based on how long each word is.
+
 The AI reads, picks a topic and speaks. It never adds anything up and never writes the answer, so a wrong amount in the text is a misread row or a bug in this code. Prism only sees the question, not the statement.
 
 ## Practice score

@@ -85,7 +85,7 @@ def test_both_listeners_get_the_same_clips(monkeypatch, tmp_path):
     monkeypatch.setattr(cl, "speak", speak)
     monkeypatch.setattr(cl, "listen", lambda p, c, l: heard["s"].append(p.name) or "wrong")
     monkeypatch.setattr(cl, "dictate", lambda p, c, l: heard["d"].append(p.name) or said(p))
-    monkeypatch.setattr(cl, "choose_topic", lambda t, c: (by_text.get(t, "other"), 0.9))
+    monkeypatch.setattr(cl, "choose_topic", lambda t, c, language: (by_text.get(t, "other"), 0.9))
     rows = cl.compare(["en"], None, tmp_path, show=lambda *a: None)
     assert [(r[0], r[1], r[2]) for r in rows] == [(w, 4, {"Saaras": 0, "Dictate": 4}) for w in ("clean", "hiss", "changed")]
     assert heard["s"] == heard["d"] and "| hiss | 4 | 0 | 4 |" in cl.table(rows)
@@ -102,3 +102,12 @@ def test_dubbing_saves_what_finished_and_names_what_did_not(tmp_path):
     fetch = lambda url, **kw: N(raise_for_status=lambda: N(content=b"dubbed"))
     saved = dub_video.dub(video, ["hi", "ta"], client, tmp_path / "videos", wait=0, show=said.append, fetch=fetch)
     assert [p.name for p in saved] == ["demo_hi.mp4"] and saved[0].read_bytes() == b"dubbed" and "Tamil" in said[-1]
+
+
+def test_questions_are_translated_only_when_needed():
+    import ask
+    client = N(text=N(translate=lambda **kw: N(translated_text="Which subscription costs more?")))
+    assert ask.in_english("எந்த subscription விலை உயர்ந்தது?", client, "ta") == "Which subscription costs more?"
+    assert ask.in_english("What did the bank charge me?", None, "ta") == "What did the bank charge me?"
+    assert ask.in_english("बैंक ने कितना charge लिया?", None, "hi") == "बैंक ने कितना charge लिया?"
+    assert ask.in_english("எந்த?", None, "ta") == "எந்த?"  # the translator failed

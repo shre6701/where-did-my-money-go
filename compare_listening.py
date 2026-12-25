@@ -73,7 +73,7 @@ def compare(languages: list, client, folder: Path, show=print) -> list:
                     start = time.perf_counter()
                     text = listeners[name](clip, client, language)
                     row[3][name] += time.perf_counter() - start
-                    got, sure = choose_topic(text, client) if text.strip() else ("nothing heard", 0)
+                    got, sure = choose_topic(text, client, language) if text.strip() else ("nothing heard", 0)
                     right = got == topic and sure >= SURE_ENOUGH
                     row[2][name] += right
                     if not right:

@@ -148,11 +148,11 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
                 question = listen(clip, client(), language)
                 if not question.strip():
                     raise HTTPException(422, "I couldn't hear a question. Please try again.")
-            topic, sure = choose_topic(question, client())
+            topic, sure = choose_topic(question, client(), language)
             if audio and sure < SURE_ENOUGH:  # people start again halfway. Dictate keeps only what they meant
                 try:
                     meant = dictate(clip, client(), language)
-                    again = choose_topic(meant, client()) if meant.strip() else ("other", 0)
+                    again = choose_topic(meant, client(), language) if meant.strip() else ("other", 0)
                     if again[1] >= SURE_ENOUGH:
                         question, (topic, sure) = meant, again
                 except Exception:

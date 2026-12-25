@@ -15,6 +15,7 @@ import sys
 from answers import answer
 from phrases import PHRASES
 from read_statement import read_statement
+from translate import to_english
 from voice import AUDIO, connect, listen, speak
 
 TOPICS = {
@@ -27,8 +28,20 @@ TOPICS = {
 SURE_ENOUGH = 0.6  # below this, ask again instead of answering the wrong question
 
 
-def choose_topic(question: str, client) -> tuple:
+def in_english(question: str, client, language: str) -> str:
+    """Prism confused topics in Tamil, Kannada and Malayalam, so questions in other languages are translated first.
+    Hindi and Hinglish worked without it."""
+    if language in ("en", "hi") or question.isascii():
+        return question
+    try:
+        return to_english(question, language, client)[0] or question
+    except Exception:  # Prism can still try the original
+        return question
+
+
+def choose_topic(question: str, client, language: str = "en") -> tuple:
     """(topic, probability)"""
+    question = in_english(question, client, language)
     reply = client.decisions.create(model="sarvam-prism", state=question, questions={
         "topic": {"type": "choice", "instructions": "What does this person want to know about their bank statement?", "criteria": TOPICS}})
     found = reply.answers["topic"]
@@ -47,7 +60,7 @@ def main():
         ap.error("give either a question or --audio")
     client = connect()
     question = args.question or listen(args.audio, client, args.language)
-    topic, sure = choose_topic(question, client)
+    topic, sure = choose_topic(question, client, args.language)
     print(f"Question: {question}\nTopic:    {topic} ({sure:.0%} sure)")
     text = answer(topic if sure >= SURE_ENOUGH else "other", read_statement(args.statement, client)["transactions"], args.language)
     print(f"Answer:   {text}\nSaved     {speak(text, AUDIO / 'answer.wav', client, args.language)}")

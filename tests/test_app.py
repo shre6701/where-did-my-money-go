@@ -14,7 +14,7 @@ def site(monkeypatch):
     key = json.loads((web.HERE / "data" / "practice" / "statement_01.json").read_text(encoding="utf-8"))
     monkeypatch.setattr(web, "client", lambda: None)
     monkeypatch.setattr(web, "read_statement", lambda path, c: key)
-    monkeypatch.setattr(web, "choose_topic", lambda q, c: ("price_rises", 0.95))
+    monkeypatch.setattr(web, "choose_topic", lambda q, c, language: ("price_rises", 0.95))
     monkeypatch.setattr(web, "listen", lambda path, c, language: "What went up?")
 
     def fake_speak(text, path, c, language):
@@ -51,7 +51,7 @@ def test_a_typed_and_a_spoken_question(site):
 
 
 def test_an_unsure_topic_asks_again(site, monkeypatch):
-    monkeypatch.setattr(web, "choose_topic", lambda q, c: ("charges", 0.3))
+    monkeypatch.setattr(web, "choose_topic", lambda q, c, language: ("charges", 0.3))
     assert site.post("/api/ask", data={"statement": "01", "question": "hm"}).json()["topic"] == "other"
 
 
@@ -69,7 +69,7 @@ def test_the_answer_is_shown_even_if_the_voice_fails(site, monkeypatch):
 
 
 def test_errors_do_not_show_details(site, monkeypatch):
-    def broken(q, c):
+    def broken(q, c, language):
         raise RuntimeError("secret-key-123")
     monkeypatch.setattr(web, "choose_topic", broken)
     got = site.post("/api/ask", data={"statement": "01", "question": "a"})
@@ -130,7 +130,7 @@ def test_every_language_can_be_asked_for(site):
 
 
 def test_dictate_is_tried_when_a_recording_is_unclear(site, monkeypatch):
-    monkeypatch.setattr(web, "choose_topic", lambda q, c: ("charges", 0.9) if q == "What did the bank charge?" else ("price_rises", 0.4))
+    monkeypatch.setattr(web, "choose_topic", lambda q, c, language: ("charges", 0.9) if q == "What did the bank charge?" else ("price_rises", 0.4))
     monkeypatch.setattr(web, "dictate", lambda path, c, language: "What did the bank charge?")
     record = lambda: site.post("/api/ask", data={"statement": "01"}, files={"audio": ("q.wav", b"clip", "audio/wav")}).json()
     got = record()

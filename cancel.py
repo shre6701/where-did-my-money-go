@@ -24,6 +24,8 @@ PROMPT = """Write a short, polite message in {language} from a customer to a com
 Rules:
 - Use the exact text {{company}} for the company, {{price}} for the last payment and {{date}} for the day of that payment. Use each one at least once.
 - Do not write any digits, names, order numbers, email addresses, phone numbers or reasons. The customer has not given you any.
+- Say when the last payment was in a sentence of its own, as something that already happened. Do not ask for a refund or to close an account.
+- Write requests such as "please cancel", never "I want to". Do not show whether the customer is a man or a woman.
 - Three to five sentences, in everyday {language}{script}. Common English words such as subscription and autopay may stay in English.
 - Reply with the message only."""
 
@@ -35,6 +37,7 @@ def usable(text: str, language: str) -> bool:
     letters = [c for c in without_gaps if c.isalpha()]
     native = sum(bool(re.match(f"[{SCRIPTS[language]}]", c)) for c in letters) if language != "en" else len(letters)
     return (all(gap in text for gap in GAPS) and not re.search(r"[{}\[\]\d@]", without_gaps)
+            and not re.search("चाहत[ाी]|करत[ाी] ह", text)  # Hindi that says whether the writer is a man or a woman
             and 60 <= len(text) <= 1200 and native >= 0.5 * max(1, len(letters)))
 
 

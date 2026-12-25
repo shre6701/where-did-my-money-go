@@ -26,7 +26,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 1. Document AI reads the rows of the statement.
 2. Python checks that every balance follows from the row before. If one doesn't, something was misread.
 3. Python finds the subscriptions, price rises and charges.
-4. You ask a question. Prism picks which of five topics it is about. If it is less than 60% sure, the app asks again instead of guessing.
+4. You ask a question. If it is not in English or Hindi, Sarvam Translate turns it into English first. Prism picks which of five topics it is about. If it is less than 60% sure, the app asks again instead of guessing.
 5. Python fills in the answer, and Bulbul speaks it.
 
 On the web page, the words light up as they are spoken, like song lyrics. Saaras supplies the time of each word. Until those times arrive, the page uses a guess based on how long each word is.

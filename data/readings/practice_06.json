@@ -1,0 +1,274 @@
+{
+ "fingerprint": "7eb8290c8f1b187e423f2bf9adea719518b51e11995d8d58324835a92df96b4c",
+ "result": {
+  "opening_balance": 59050.56,
+  "transactions": [
+   {
+    "date": "01/09/2026",
+    "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 385101059",
+    "debit": 0,
+    "credit": 85000,
+    "balance": 144050.56
+   },
+   {
+    "date": "03/09/2026",
+    "description": "UPI/R KULKARNI/HOUSE RENT/556017431",
+    "debit": 18000,
+    "credit": 0,
+    "balance": 126050.56
+   },
+   {
+    "date": "04/09/2026",
+    "description": "SI-CLOUDDABBA STORAGE 915754555",
+    "debit": 130,
+    "credit": 0,
+    "balance": 125920.56
+   },
+   {
+    "date": "04/09/2026",
+    "description": "NACH/FITGHAR GYM/544536024",
+    "debit": 1499,
+    "credit": 0,
+    "balance": 124421.56
+   },
+   {
+    "date": "04/09/2026",
+    "description": "UPI/DAWAI SHOP/435308800",
+    "debit": 823,
+    "credit": 0,
+    "balance": 123598.56
+   },
+   {
+    "date": "07/09/2026",
+    "description": "UPI/DAWAI SHOP/584642145",
+    "debit": 2017,
+    "credit": 0,
+    "balance": 121581.56
+   },
+   {
+    "date": "09/09/2026",
+    "description": "UPI/KAPDA BAZAAR/453733654",
+    "debit": 2137,
+    "credit": 0,
+    "balance": 119444.56
+   },
+   {
+    "date": "20/09/2026",
+    "description": "UPI/PETROL PUMP 7/426765843",
+    "debit": 1483,
+    "credit": 0,
+    "balance": 117961.56
+   },
+   {
+    "date": "21/09/2026",
+    "description": "UPI/BIRYANI HUB/698874971",
+    "debit": 1273,
+    "credit": 0,
+    "balance": 116688.56
+   },
+   {
+    "date": "26/09/2026",
+    "description": "UPI/CHAI POINT 24/747661136",
+    "debit": 1847,
+    "credit": 0,
+    "balance": 114841.56
+   },
+   {
+    "date": "01/10/2026",
+    "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 460328442",
+    "debit": 0,
+    "credit": 85000,
+    "balance": 199841.56
+   },
+   {
+    "date": "03/10/2026",
+    "description": "UPI/R KULKARNI/HOUSE RENT/488845488",
+    "debit": 18000,
+    "credit": 0,
+    "balance": 181841.56
+   },
+   {
+    "date": "04/10/2026",
+    "description": "NACH/FITGHAR GYM/679015744",
+    "debit": 1499,
+    "credit": 0,
+    "balance": 180342.56
+   },
+   {
+    "date": "05/10/2026",
+    "description": "SI-CLOUDDABBA STORAGE 500677900",
+    "debit": 130,
+    "credit": 0,
+    "balance": 180212.56
+   },
+   {
+    "date": "13/10/2026",
+    "description": "UPI/PETROL PUMP 7/410471585",
+    "debit": 539,
+    "credit": 0,
+    "balance": 179673.56
+   },
+   {
+    "date": "14/10/2026",
+    "description": "UPI/PETROL PUMP 7/757320220",
+    "debit": 2008,
+    "credit": 0,
+    "balance": 177665.56
+   },
+   {
+    "date": "15/10/2026",
+    "description": "MIN BAL CHARGES 493501706",
+    "debit": 177,
+    "credit": 0,
+    "balance": 177488.56
+   },
+   {
+    "date": "16/10/2026",
+    "description": "UPI/METRO CARD TOPUP/248289696",
+    "debit": 879,
+    "credit": 0,
+    "balance": 176609.56
+   },
+   {
+    "date": "20/10/2026",
+    "description": "UPI/KAPDA BAZAAR/804683392",
+    "debit": 1980,
+    "credit": 0,
+    "balance": 174629.56
+   },
+   {
+    "date": "23/10/2026",
+    "description": "UPI/CHAI POINT 24/911285873",
+    "debit": 827,
+    "credit": 0,
+    "balance": 173802.56
+   },
+   {
+    "date": "25/10/2026",
+    "description": "NACH RTN CHG 964084052 INCL GST",
+    "debit": 295,
+    "credit": 0,
+    "balance": 173507.56
+   },
+   {
+    "date": "26/10/2026",
+    "description": "UPI/PETROL PUMP 7/954804620",
+    "debit": 333,
+    "credit": 0,
+    "balance": 173174.56
+   },
+   {
+    "date": "01/11/2026",
+    "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 959297026",
+    "debit": 0,
+    "credit": 85000,
+    "balance": 258174.56
+   },
+   {
+    "date": "04/11/2026",
+    "description": "SI-CLOUDDABBA STORAGE 926931358",
+    "debit": 130,
+    "credit": 0,
+    "balance": 258044.56
+   },
+   {
+    "date": "04/11/2026",
+    "description": "NACH/FITGHAR GYM/201157442",
+    "debit": 1499,
+    "credit": 0,
+    "balance": 256545.56
+   },
+   {
+    "date": "04/11/2026",
+    "description": "UPI/CHAI POINT 24/637039653",
+    "debit": 2171,
+    "credit": 0,
+    "balance": 254374.56
+   },
+   {
+    "date": "04/11/2026",
+    "description": "UPI/DAWAI SHOP/732880136",
+    "debit": 1498,
+    "credit": 0,
+    "balance": 252876.56
+   },
+   {
+    "date": "06/11/2026",
+    "description": "UPI/R KULKARNI/HOUSE RENT/964127571",
+    "debit": 18000,
+    "credit": 0,
+    "balance": 234876.56
+   },
+   {
+    "date": "07/11/2026",
+    "description": "UPI/BIRYANI HUB/622592364",
+    "debit": 813,
+    "credit": 0,
+    "balance": 234063.56
+   },
+   {
+    "date": "10/11/2026",
+    "description": "SMS ALERT CHG 765121612",
+    "debit": 17.7,
+    "credit": 0,
+    "balance": 234045.86
+   },
+   {
+    "date": "14/11/2026",
+    "description": "UPI/KAPDA BAZAAR/425839575",
+    "debit": 1695,
+    "credit": 0,
+    "balance": 232350.86
+   },
+   {
+    "date": "16/11/2026",
+    "description": "UPI/SABZI MANDI/299016908",
+    "debit": 1752,
+    "credit": 0,
+    "balance": 230598.86
+   },
+   {
+    "date": "17/11/2026",
+    "description": "UPI/SABZI MANDI/302665188",
+    "debit": 712,
+    "credit": 0,
+    "balance": 229886.86
+   },
+   {
+    "date": "19/11/2026",
+    "description": "UPI/SABZI MANDI/780192309",
+    "debit": 1500,
+    "credit": 0,
+    "balance": 228386.86
+   },
+   {
+    "date": "20/11/2026",
+    "description": "UPI/REFUND/BIRYANI HUB/793743520",
+    "debit": 0,
+    "credit": 507,
+    "balance": 228893.86
+   },
+   {
+    "date": "21/11/2026",
+    "description": "UPI/DAWAI SHOP/204744504",
+    "debit": 207,
+    "credit": 0,
+    "balance": 228686.86
+   },
+   {
+    "date": "24/11/2026",
+    "description": "UPI/PETROL PUMP 7/203059417",
+    "debit": 1827,
+    "credit": 0,
+    "balance": 226859.86
+   },
+   {
+    "date": "26/11/2026",
+    "description": "UPI/KIRANA KING/119908175",
+    "debit": 109,
+    "credit": 0,
+    "balance": 226750.86
+   }
+  ]
+ }
+}

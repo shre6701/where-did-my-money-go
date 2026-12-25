@@ -1,0 +1,400 @@
+{
+ "fingerprint": "725423b8e61d1bb5ebbd5b994ce6c13de4ed23e6f03c07d79ac9a541251097a1",
+ "result": {
+  "opening_balance": 104137.46,
+  "transactions": [
+   {
+    "date": "01/08/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL AUG26-NVW9B988713013",
+    "debit": 0,
+    "credit": 71000,
+    "balance": 175137.46
+   },
+   {
+    "date": "03/08/2026",
+    "description": "POS 4387XXXXXXXX3417 FRESH BASKET",
+    "debit": 1566,
+    "credit": 0,
+    "balance": 173571.46
+   },
+   {
+    "date": "03/08/2026",
+    "description": "POS 4387XXXXXXXX5238 FRESH BASKET",
+    "debit": 2489,
+    "credit": 0,
+    "balance": 171082.46
+   },
+   {
+    "date": "04/08/2026",
+    "description": "UPI-P REDDY-p35@namuna-NMNA0551176-347406110803-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 150082.46
+   },
+   {
+    "date": "05/08/2026",
+    "description": "EMI 95002017 CHQ S95002017 0826125642",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 142697.46
+   },
+   {
+    "date": "09/08/2026",
+    "description": "POS 4387XXXXXXXX8217 BOOK CORNER",
+    "debit": 515,
+    "credit": 0,
+    "balance": 142182.46
+   },
+   {
+    "date": "10/08/2026",
+    "description": "ACH D- NAMUNA CLEARING CORP-GKH2H890906095",
+    "debit": 2500,
+    "credit": 0,
+    "balance": 139682.46
+   },
+   {
+    "date": "11/08/2026",
+    "description": "ECS RTN CHRGS 1953739114 INCL GST",
+    "debit": 590,
+    "credit": 0,
+    "balance": 139092.46
+   },
+   {
+    "date": "12/08/2026",
+    "description": "BBPS-BIJLI BOARD-4377791898",
+    "debit": 1235,
+    "credit": 0,
+    "balance": 137857.46
+   },
+   {
+    "date": "12/08/2026",
+    "description": "POS 4387XXXXXXXX9169 BOOK CORNER",
+    "debit": 908,
+    "credit": 0,
+    "balance": 136949.46
+   },
+   {
+    "date": "14/08/2026",
+    "description": "UPI-BOXDABBA STOR-boxdabba@namuna-NMNA0972970-8333 04138427-MANDATE EXECUTE",
+    "debit": 75,
+    "credit": 0,
+    "balance": 136874.46
+   },
+   {
+    "date": "14/08/2026",
+    "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0365558-67 1031955550-UPI",
+    "debit": 743,
+    "credit": 0,
+    "balance": 136131.46
+   },
+   {
+    "date": "14/08/2026",
+    "description": "POS 4387XXXXXXXX5399 AUTO 4 U",
+    "debit": 610,
+    "credit": 0,
+    "balance": 135521.46
+   },
+   {
+    "date": "15/08/2026",
+    "description": "SMS CHGS AUG-26",
+    "debit": 17.7,
+    "credit": 0,
+    "balance": 135503.76
+   },
+   {
+    "date": "19/08/2026",
+    "description": "SI 4387XXXXXXXX4216 AKHARPRO SOFTWARE MUMBAI",
+    "debit": 420,
+    "credit": 0,
+    "balance": 135083.76
+   },
+   {
+    "date": "19/08/2026",
+    "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0167433-73 0812991717-UPI",
+    "debit": 254,
+    "credit": 0,
+    "balance": 134829.76
+   },
+   {
+    "date": "25/08/2026",
+    "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0293842-44468087 0705-UPI",
+    "debit": 83,
+    "credit": 0,
+    "balance": 134746.76
+   },
+   {
+    "date": "26/08/2026",
+    "description": "UPI-SHREE GENERAL STORES-shree@namuna-NMNA0494054- 288638071363-UPI",
+    "debit": 50,
+    "credit": 0,
+    "balance": 134696.76
+   },
+   {
+    "date": "26/08/2026",
+    "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0879448-67984 5334440-UPI",
+    "debit": 2139,
+    "credit": 0,
+    "balance": 132557.76
+   },
+   {
+    "date": "27/08/2026",
+    "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0711243-1885748810 10-UPI",
+    "debit": 532,
+    "credit": 0,
+    "balance": 132025.76
+   },
+   {
+    "date": "01/09/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL SEP26-FSJ8H094312302",
+    "debit": 0,
+    "credit": 71000,
+    "balance": 203025.76
+   },
+   {
+    "date": "03/09/2026",
+    "description": "UPI-P REDDY-p35@namuna-NMNA0956375-312866678422-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 182025.76
+   },
+   {
+    "date": "05/09/2026",
+    "description": "EMI 95002017 CHQ S95002017 0926203640",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 174640.76
+   },
+   {
+    "date": "10/09/2026",
+    "description": "ACH D- NAMUNA CLEARING CORP-PCX0A362035258",
+    "debit": 2500,
+    "credit": 0,
+    "balance": 172140.76
+   },
+   {
+    "date": "10/09/2026",
+    "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0361205-70313150 4785-UPI",
+    "debit": 2828,
+    "credit": 0,
+    "balance": 169312.76
+   },
+   {
+    "date": "12/09/2026",
+    "description": "UPI-BOXDABBA-boxdabba@namuna-NMNA0067064-036238049 514-MANDATE EXECUTE",
+    "debit": 75,
+    "credit": 0,
+    "balance": 169237.76
+   },
+   {
+    "date": "14/09/2026",
+    "description": "BBPS-BIJLI BOARD-8770722964",
+    "debit": 1333,
+    "credit": 0,
+    "balance": 167904.76
+   },
+   {
+    "date": "14/09/2026",
+    "description": "POS 4387XXXXXXXX0194 SHREE GENERAL STORES",
+    "debit": 143,
+    "credit": 0,
+    "balance": 167761.76
+   },
+   {
+    "date": "20/09/2026",
+    "description": "SI 4387XXXXXXXX9517 AKHARPRO SOFTWARE MUMBAI",
+    "debit": 420,
+    "credit": 0,
+    "balance": 167341.76
+   },
+   {
+    "date": "23/09/2026",
+    "description": "POS 4387XXXXXXXX9432 CITY MEDICOS",
+    "debit": 1934,
+    "credit": 0,
+    "balance": 165407.76
+   },
+   {
+    "date": "27/09/2026",
+    "description": "POS 4387XXXXXXXX6930 FRESH BASKET",
+    "debit": 2538,
+    "credit": 0,
+    "balance": 162869.76
+   },
+   {
+    "date": "01/10/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL OCT26-EGE6J157758466",
+    "debit": 0,
+    "credit": 71000,
+    "balance": 233869.76
+   },
+   {
+    "date": "01/10/2026",
+    "description": "POS 4387XXXXXXXX4435 FRESH BASKET",
+    "debit": 2038,
+    "credit": 0,
+    "balance": 231831.76
+   },
+   {
+    "date": "02/10/2026",
+    "description": "UPI-P REDDY-p35@namuna-NMNA0471316-868472998654-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 210831.76
+   },
+   {
+    "date": "04/10/2026",
+    "description": "POS 4387XXXXXXXX1218 RAILWAY TICKETS",
+    "debit": 1717,
+    "credit": 0,
+    "balance": 209114.76
+   },
+   {
+    "date": "05/10/2026",
+    "description": "EMI 95002017 CHQ S95002017 1026813784",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 201729.76
+   },
+   {
+    "date": "06/10/2026",
+    "description": "POS 4387XXXXXXXX3342 BOOK CORNER",
+    "debit": 198,
+    "credit": 0,
+    "balance": 201531.76
+   },
+   {
+    "date": "10/10/2026",
+    "description": "ACH D- NAMUNA CLEARING CORP-KYY7A875506837",
+    "debit": 2500,
+    "credit": 0,
+    "balance": 199031.76
+   },
+   {
+    "date": "12/10/2026",
+    "description": "UPI-BOXDABBA STORAGE-boxdabba@namuna-NMNA0308577-003779855620-MANDATE EXECUTE",
+    "debit": 175,
+    "credit": 0,
+    "balance": 198856.76
+   },
+   {
+    "date": "12/10/2026",
+    "description": "POS 4387XXXXXXXX4357 FRESH BASKET",
+    "debit": 2073,
+    "credit": 0,
+    "balance": 196783.76
+   },
+   {
+    "date": "13/10/2026",
+    "description": "BBPS-BIJLI BOARD-8308403260",
+    "debit": 2030,
+    "credit": 0,
+    "balance": 194753.76
+   },
+   {
+    "date": "16/10/2026",
+    "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0925089-688477605393-UPI",
+    "debit": 510,
+    "credit": 0,
+    "balance": 194243.76
+   },
+   {
+    "date": "19/10/2026",
+    "description": "SI 4387XXXXXXXX5225 AKHARPRO SOFTWARE MUMBAI",
+    "debit": 420,
+    "credit": 0,
+    "balance": 193823.76
+   },
+   {
+    "date": "01/11/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL NOV26-RDD8F605746069",
+    "debit": 0,
+    "credit": 71000,
+    "balance": 264823.76
+   },
+   {
+    "date": "01/11/2026",
+    "description": "UPI-BOOK CORNER-book@namuna-NMNA0693772-370424272309-UPI",
+    "debit": 2965,
+    "credit": 0,
+    "balance": 261858.76
+   },
+   {
+    "date": "03/11/2026",
+    "description": "UPI-P REDDY-p35@namuna-NMNA0130766-930174267759-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 240858.76
+   },
+   {
+    "date": "05/11/2026",
+    "description": "EMI 95002017 CHQ S95002017 1126771354",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 233473.76
+   },
+   {
+    "date": "09/11/2026",
+    "description": "UPI-CITY MEDICOS-city@namuna-NMNA0373599-219713770961-UPI",
+    "debit": 2214,
+    "credit": 0,
+    "balance": 231259.76
+   },
+   {
+    "date": "10/11/2026",
+    "description": "ACH D- NAMUNA CLEARING CORP-GMX8D288000083",
+    "debit": 2500,
+    "credit": 0,
+    "balance": 228759.76
+   },
+   {
+    "date": "10/11/2026",
+    "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0003368-911759353230-UPI",
+    "debit": 1668,
+    "credit": 0,
+    "balance": 227091.76
+   },
+   {
+    "date": "12/11/2026",
+    "description": "UPI-BOXDABBA STOR-boxdabba@namuna-NMNA0267362-933290881928-MANDATE EXECUTE",
+    "debit": 175,
+    "credit": 0,
+    "balance": 226916.76
+   },
+   {
+    "date": "14/11/2026",
+    "description": "BBPS-BIJLI BOARD-4417049309",
+    "debit": 1911,
+    "credit": 0,
+    "balance": 225005.76
+   },
+   {
+    "date": "14/11/2026",
+    "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0233635-499015926213-UPI",
+    "debit": 1141,
+    "credit": 0,
+    "balance": 223864.76
+   },
+   {
+    "date": "15/11/2026",
+    "description": "UPI-FRESH BASKET-fresh@namuna-NMNA0066970-324376034467-UPI",
+    "debit": 1686,
+    "credit": 0,
+    "balance": 222178.76
+   },
+   {
+    "date": "16/11/2026",
+    "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0265954-405865161338-UPI",
+    "debit": 301,
+    "credit": 0,
+    "balance": 221877.76
+   },
+   {
+    "date": "19/11/2026",
+    "description": "SI 4387XXXXXXXX1539 AKHARPRO SOFTWARE MUMBAI",
+    "debit": 420,
+    "credit": 0,
+    "balance": 221457.76
+   }
+  ]
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "fingerprint": "715e6ffd0c1fa27a5bd00501b570460a5540f8f80573eac57835abfca99b83d8",
+ "result": {
+  "opening_balance": 92080.24,
+  "transactions": [
+   {
+    "date": "23/11/2026",
+    "description": "ECS RTN CHRGS 5077253909 INCL GST",
+    "debit": 590,
+    "credit": 0,
+    "balance": 157683.54
+   },
+   {
+    "date": "15/11/2026",
+    "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0103354-063692601199-UPI",
+    "debit": 1304,
+    "credit": 0,
+    "balance": 158273.54
+   },
+   {
+    "date": "15/11/2026",
+    "description": "BBPS-BIJLI BOARD-1747926736",
+    "debit": 754,
+    "credit": 0,
+    "balance": 159577.54
+   },
+   {
+    "date": "13/11/2026",
+    "description": "UPI-CITY MEDICOS-city@namuna-NMNA0960255-251530038511-UPI",
+    "debit": 3165,
+    "credit": 0,
+    "balance": 160331.54
+   },
+   {
+    "date": "05/11/2026",
+    "description": "EMI 54257894 CHQ S54257894 1126266166",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 163496.54
+   },
+   {
+    "date": "04/11/2026",
+    "description": "UPI-P REDDY-p51@namuna-NMNA0458835-735230601400-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 170881.54
+   },
+   {
+    "date": "01/11/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL NOV26-FHA2H118908550",
+    "debit": 0,
+    "credit": 54000,
+    "balance": 191881.54
+   },
+   {
+    "date": "25/10/2026",
+    "description": "POS 4387XXXXXXXX8975 CITY MEDICOS",
+    "debit": 458,
+    "credit": 0,
+    "balance": 137881.54
+   },
+   {
+    "date": "25/10/2026",
+    "description": "POS 4387XXXXXXXX4275 ANNAPURNA MESS",
+    "debit": 839,
+    "credit": 0,
+    "balance": 138339.54
+   },
+   {
+    "date": "20/10/2026",
+    "description": "POS 4387XXXXXXXX5938 HOTEL SAGAR 21",
+    "debit": 807,
+    "credit": 0,
+    "balance": 139178.54
+   },
+   {
+    "date": "12/10/2026",
+    "description": "BBPS-BIJLI BOARD-4619101760",
+    "debit": 2625,
+    "credit": 0,
+    "balance": 139985.54
+   },
+   {
+    "date": "10/10/2026",
+    "description": "POS 4387XXXXXXXX7559 RAILWAY TICKETS",
+    "debit": 3110,
+    "credit": 0,
+    "balance": 142610.54
+   },
+   {
+    "date": "09/10/2026",
+    "description": "UPI-RAILWAY TICKETS-railway@namuna-NMNA0585108-770948028780-UPI",
+    "debit": 2704,
+    "credit": 0,
+    "balance": 145720.54
+   },
+   {
+    "date": "06/10/2026",
+    "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0736288-000887007 336-UPI",
+    "debit": 419,
+    "credit": 0,
+    "balance": 148424.54
+   },
+   {
+    "date": "05/10/2026",
+    "description": "EMI 54257894 CHQ S54257894 1026155229",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 148843.54
+   },
+   {
+    "date": "04/10/2026",
+    "description": "POS 4387XXXXXXXX4389 CITY MEDICOS",
+    "debit": 247,
+    "credit": 0,
+    "balance": 156228.54
+   },
+   {
+    "date": "04/10/2026",
+    "description": "UPI-P REDDY-p51@namuna-NMNA0257181-911114926279-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 156475.54
+   },
+   {
+    "date": "01/10/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL OCT26-LFU0D037427662",
+    "debit": 0,
+    "credit": 54000,
+    "balance": 177475.54
+   },
+   {
+    "date": "29/09/2026",
+    "description": "ACH D- NETRATV PREM-CBF6A780525503",
+    "debit": 299,
+    "credit": 0,
+    "balance": 123475.54
+   },
+   {
+    "date": "27/09/2026",
+    "description": "POS 4387XXXXXXXX0144 HOTEL SAGAR 21",
+    "debit": 2296,
+    "credit": 0,
+    "balance": 123774.54
+   },
+   {
+    "date": "26/09/2026",
+    "description": "UPI-CITY MEDICOS-city@namuna-NMNA0944957-220891182849-UPI",
+    "debit": 30,
+    "credit": 0,
+    "balance": 126070.54
+   },
+   {
+    "date": "25/09/2026",
+    "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0284355-269915598663-UPI",
+    "debit": 2696,
+    "credit": 0,
+    "balance": 126100.54
+   },
+   {
+    "date": "19/09/2026",
+    "description": "UPI-BOOK CORNER-book@namuna-NMNA0718798-345732071911-UPI",
+    "debit": 685,
+    "credit": 0,
+    "balance": 128796.54
+   },
+   {
+    "date": "14/09/2026",
+    "description": "POS 4387XXXXXXXX0084 CITY MEDICOS",
+    "debit": 1498,
+    "credit": 0,
+    "balance": 129481.54
+   },
+   {
+    "date": "14/09/2026",
+    "description": "BBPS-BIJLI BOARD-9933607331",
+    "debit": 2262,
+    "credit": 0,
+    "balance": 130979.54
+   },
+   {
+    "date": "13/09/2026",
+    "description": "ACH D- POCKETVAKIL LE-XVT4G971106609",
+    "debit": 199,
+    "credit": 0,
+    "balance": 133241.54
+   },
+   {
+    "date": "12/09/2026",
+    "description": "POS 4387XXXXXXXX4472 RAILWAY TICKETS",
+    "debit": 2448,
+    "credit": 0,
+    "balance": 133440.54
+   },
+   {
+    "date": "05/09/2026",
+    "description": "EMI 54257894 CHQ S54257894 0926498976",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 135888.54
+   },
+   {
+    "date": "03/09/2026",
+    "description": "UPI-CITY MEDICOS-city@namuna-NMNA0270775-613336245906-UPI",
+    "debit": 273,
+    "credit": 0,
+    "balance": 143273.54
+   },
+   {
+    "date": "03/09/2026",
+    "description": "UPI-P REDDY-p51@namuna-NMNA0310920-749210321003-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 143546.54
+   },
+   {
+    "date": "01/09/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL SEP26-FGP5D508281247",
+    "debit": 0,
+    "credit": 54000,
+    "balance": 164546.54
+   },
+   {
+    "date": "24/08/2026",
+    "description": "UPI-ANNAPURNA MESS-annapurna@namuna-NMNA0317212-240311128 346-UPI",
+    "debit": 1955,
+    "credit": 0,
+    "balance": 110546.54
+   },
+   {
+    "date": "24/08/2026",
+    "description": "ACH D- NETRATV PREM-CRW7E921069278",
+    "debit": 299,
+    "credit": 0,
+    "balance": 112501.54
+   },
+   {
+    "date": "17/08/2026",
+    "description": "SMS CHGS AUG-26",
+    "debit": 17.7,
+    "credit": 0,
+    "balance": 112800.54
+   },
+   {
+    "date": "16/08/2026",
+    "description": "POS 4387XXXXXXXX2866 RAILWAY TICKETS",
+    "debit": 1371,
+    "credit": 0,
+    "balance": 112818.24
+   },
+   {
+    "date": "16/08/2026",
+    "description": "BBPS-BIJLI BOARD-1845594142",
+    "debit": 1135,
+    "credit": 0,
+    "balance": 114189.24
+   },
+   {
+    "date": "09/08/2026",
+    "description": "ACH D- POCKETVAKIL LE-TCC4D482614616",
+    "debit": 199,
+    "credit": 0,
+    "balance": 115324.24
+   },
+   {
+    "date": "08/08/2026",
+    "description": "UPI-HOTEL SAGAR 21-hotel@namuna-NMNA0129807-019209562453-UPI",
+    "debit": 824,
+    "credit": 0,
+    "balance": 115523.24
+   },
+   {
+    "date": "08/08/2026",
+    "description": "UPI-SHREE GENERAL STORES-shree@namuna-NMNA0165842-3150603 73354-UPI",
+    "debit": 1348,
+    "credit": 0,
+    "balance": 116347.24
+   },
+   {
+    "date": "05/08/2026",
+    "description": "EMI 54257894 CHQ S54257894 0826447073",
+    "debit": 7385,
+    "credit": 0,
+    "balance": 117695.24
+   },
+   {
+    "date": "05/08/2026",
+    "description": "UPI-P REDDY-p51@namuna-NMNA0806760-714548620867-UPI",
+    "debit": 21000,
+    "credit": 0,
+    "balance": 125080.24
+   },
+   {
+    "date": "01/08/2026",
+    "description": "NEFT CR-NMNA0000001-NAMUNA TECH SOLUTIONS-SAL AUG26-VRM3K270625844",
+    "debit": 0,
+    "credit": 54000,
+    "balance": 146080.24
+   }
+  ]
+ }
+}

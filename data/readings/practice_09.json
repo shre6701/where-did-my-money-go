@@ -1,0 +1,302 @@
+{
+ "fingerprint": "d17b4d2252c1f565c9c4dc729ed1f06b0d81868faaf9ff3a876aee93601683ab",
+ "result": {
+  "opening_balance": 33181.08,
+  "transactions": [
+   {
+    "date": "01/09/2026",
+    "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 104160345",
+    "debit": 0,
+    "credit": 62500,
+    "balance": 95681.08
+   },
+   {
+    "date": "01/09/2026",
+    "description": "UPI/PETROL PUMP 7/938293147",
+    "debit": 2315,
+    "credit": 0,
+    "balance": 93366.08
+   },
+   {
+    "date": "03/09/2026",
+    "description": "UPI/R KULKARNI/HOUSE RENT/920728678",
+    "debit": 18000,
+    "credit": 0,
+    "balance": 75366.08
+   },
+   {
+    "date": "05/09/2026",
+    "description": "NACH/FITGHAR GYM/553748997",
+    "debit": 1499,
+    "credit": 0,
+    "balance": 73867.08
+   },
+   {
+    "date": "05/09/2026",
+    "description": "ACH D-TEZNET BROADBAND-931301082",
+    "debit": 799,
+    "credit": 0,
+    "balance": 73068.08
+   },
+   {
+    "date": "06/09/2026",
+    "description": "UPI/SABZI MANDI/158168037",
+    "debit": 1125,
+    "credit": 0,
+    "balance": 71943.08
+   },
+   {
+    "date": "06/09/2026",
+    "description": "UPI/SABZI MANDI/890269380",
+    "debit": 1518,
+    "credit": 0,
+    "balance": 70425.08
+   },
+   {
+    "date": "09/09/2026",
+    "description": "UPI/KIRANA KING/229130641",
+    "debit": 627,
+    "credit": 0,
+    "balance": 69798.08
+   },
+   {
+    "date": "12/09/2026",
+    "description": "UPI/AUTOPAY/GAANABOX/194180451",
+    "debit": 119,
+    "credit": 0,
+    "balance": 69679.08
+   },
+   {
+    "date": "13/09/2026",
+    "description": "UPI/AUTOPAY/STREAMKARO/158829621",
+    "debit": 499,
+    "credit": 0,
+    "balance": 69180.08
+   },
+   {
+    "date": "14/09/2026",
+    "description": "UPI/CHAI POINT 24/329165719",
+    "debit": 928,
+    "credit": 0,
+    "balance": 68252.08
+   },
+   {
+    "date": "19/09/2026",
+    "description": "UPI/SABZI MANDI/506888275",
+    "debit": 1366,
+    "credit": 0,
+    "balance": 66886.08
+   },
+   {
+    "date": "21/09/2026",
+    "description": "UPI/CHAI POINT 24/852529441",
+    "debit": 2394,
+    "credit": 0,
+    "balance": 64492.08
+   },
+   {
+    "date": "23/09/2026",
+    "description": "UPI/DAWAI SHOP/131540425",
+    "debit": 226,
+    "credit": 0,
+    "balance": 64266.08
+   },
+   {
+    "date": "25/09/2026",
+    "description": "UPI/AUTOPAY/KHABARPLUS/186774069",
+    "debit": 199,
+    "credit": 0,
+    "balance": 64067.08
+   },
+   {
+    "date": "25/09/2026",
+    "description": "UPI/PETROL PUMP 7/647476495",
+    "debit": 1547,
+    "credit": 0,
+    "balance": 62520.08
+   },
+   {
+    "date": "01/10/2026",
+    "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 721374712",
+    "debit": 0,
+    "credit": 62500,
+    "balance": 125020.08
+   },
+   {
+    "date": "03/10/2026",
+    "description": "NACH/FITGHAR GYM/280848161",
+    "debit": 1499,
+    "credit": 0,
+    "balance": 123521.08
+   },
+   {
+    "date": "04/10/2026",
+    "description": "UPI/R KULKARNI/HOUSE RENT/318026707",
+    "debit": 18000,
+    "credit": 0,
+    "balance": 105521.08
+   },
+   {
+    "date": "07/10/2026",
+    "description": "ACH D-TEZNET BROADBAND-511956985",
+    "debit": 799,
+    "credit": 0,
+    "balance": 104722.08
+   },
+   {
+    "date": "09/10/2026",
+    "description": "UPI/BIRYANI HUB/974776305",
+    "debit": 383,
+    "credit": 0,
+    "balance": 104339.08
+   },
+   {
+    "date": "12/10/2026",
+    "description": "UPI/AUTOPAY/GAANABOX/325367812",
+    "debit": 119,
+    "credit": 0,
+    "balance": 104220.08
+   },
+   {
+    "date": "13/10/2026",
+    "description": "UPI/AUTOPAY/STREAMKARO/627971458",
+    "debit": 499,
+    "credit": 0,
+    "balance": 103721.08
+   },
+   {
+    "date": "16/10/2026",
+    "description": "UPI/BIRYANI HUB/861763891",
+    "debit": 1036,
+    "credit": 0,
+    "balance": 102685.08
+   },
+   {
+    "date": "21/10/2026",
+    "description": "UPI/DAWAI SHOP/210669965",
+    "debit": 2139,
+    "credit": 0,
+    "balance": 100546.08
+   },
+   {
+    "date": "24/10/2026",
+    "description": "UPI/AUTOPAY/KHABARPLUS/695143377",
+    "debit": 199,
+    "credit": 0,
+    "balance": 100347.08
+   },
+   {
+    "date": "01/11/2026",
+    "description": "NEFT CR-NAMUNA SOFTWARE PVT LTD-SALARY 454567483",
+    "debit": 0,
+    "credit": 62500,
+    "balance": 162847.08
+   },
+   {
+    "date": "01/11/2026",
+    "description": "UPI/CHAI POINT 24/715230595",
+    "debit": 2054,
+    "credit": 0,
+    "balance": 160793.08
+   },
+   {
+    "date": "03/11/2026",
+    "description": "NACH/FITGHAR GYM/155119493",
+    "debit": 1499,
+    "credit": 0,
+    "balance": 159294.08
+   },
+   {
+    "date": "03/11/2026",
+    "description": "UPI/R KULKARNI/HOUSE RENT/189661310",
+    "debit": 18000,
+    "credit": 0,
+    "balance": 141294.08
+   },
+   {
+    "date": "07/11/2026",
+    "description": "ACH D-TEZNET BROADBAND-209166721",
+    "debit": 899,
+    "credit": 0,
+    "balance": 140395.08
+   },
+   {
+    "date": "07/11/2026",
+    "description": "UPI/PETROL PUMP 7/173895118",
+    "debit": 1650,
+    "credit": 0,
+    "balance": 138745.08
+   },
+   {
+    "date": "12/11/2026",
+    "description": "UPI/AUTOPAY/GAANABOX/401919469",
+    "debit": 219,
+    "credit": 0,
+    "balance": 138526.08
+   },
+   {
+    "date": "12/11/2026",
+    "description": "UPI/AUTOPAY/STREAMKARO/125214851",
+    "debit": 499,
+    "credit": 0,
+    "balance": 138027.08
+   },
+   {
+    "date": "12/11/2026",
+    "description": "UPI/KAPDA BAZAAR/325518654",
+    "debit": 1667,
+    "credit": 0,
+    "balance": 136360.08
+   },
+   {
+    "date": "12/11/2026",
+    "description": "UPI/KIRANA KING/816728437",
+    "debit": 1209,
+    "credit": 0,
+    "balance": 135151.08
+   },
+   {
+    "date": "17/11/2026",
+    "description": "UPI/CHAI POINT 24/472801181",
+    "debit": 470,
+    "credit": 0,
+    "balance": 134681.08
+   },
+   {
+    "date": "19/11/2026",
+    "description": "UPI/SABZI MANDI/230283130",
+    "debit": 1668,
+    "credit": 0,
+    "balance": 133013.08
+   },
+   {
+    "date": "22/11/2026",
+    "description": "UPI/KIRANA KING/900098446",
+    "debit": 1119,
+    "credit": 0,
+    "balance": 131894.08
+   },
+   {
+    "date": "24/11/2026",
+    "description": "UPI/CHAI POINT 24/556347811",
+    "debit": 965,
+    "credit": 0,
+    "balance": 130929.08
+   },
+   {
+    "date": "25/11/2026",
+    "description": "UPI/AUTOPAY/KHABARPLUS/851724829",
+    "debit": 199,
+    "credit": 0,
+    "balance": 130730.08
+   },
+   {
+    "date": "26/11/2026",
+    "description": "UPI/REFUND/METRO CARD TOPUP/944582746",
+    "debit": 0,
+    "credit": 498,
+    "balance": 131228.08
+   }
+  ]
+ }
+}

@@ -123,6 +123,7 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Score the messy practice statements | `python score.py --messy` |
 | Final score | `python score.py --test` and `python score.py --messy --test` |
 | Open the web page | `uvicorn app:app --port 8000`, then go to http://localhost:8000 |
+| Use your own statement, on your own computer | `python mine.py`, then go to http://localhost:8000 |
 | Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
 | Ask in another language | add `--language ta`, for example |
 | Ask with a recording | `python ask.py data/practice/statement_01.pdf --audio question.wav` |
@@ -148,13 +149,22 @@ Languages: `en` English, `hi` Hindi, `bn` Bengali, `gu` Gujarati, `kn` Kannada, 
 
 None of these folders go to GitHub, and they can be deleted at any time. To make new clips, add `--again`.
 
+## Your own statement
+
+`python mine.py` opens the same page with a "Use my own statement" button. It takes a PDF, JPG or PNG in rupees, and it can open a PDF that has a password. After reading, it says how many rows may have been misread, because their balance doesn't follow from the row before.
+
+- **It runs only on your computer.** The public demo never loads `mine.py`, so it has no upload.
+- **Your statement does go to Sarvam**, because Document AI reads it. Sarvam's guide says files are kept for 45 days by default. The answers, with their amounts, go to Bulbul to be spoken.
+- **This program saves nothing from it.** The rows stay in memory until you stop the program. Any password is removed on your computer and is never sent.
+- **It has not been tried on a real bank's statement yet.** It was tested with the invented ones and a stand-in for Sarvam. Real banks write payments in ways the rules may not know.
+
 ## The web page
 
 It offers practice statements as phone photos, scans and clean PDFs. It has no upload, so nobody can send a real bank statement to a public demo. Questions are limited to 15 a minute and 200 a day to protect the credits. `render.yaml` holds the settings for hosting it on Render. The key is entered there, never in the code.
 
 ## The statements are invented
 
-There are 30 easy ones, 10 to practise on and 20 kept back for the final score, and 18 messy ones. The bank, the companies and the people don't exist. No real bank statement is used in this project. Don't upload yours.
+There are 30 easy ones, 10 to practise on and 20 kept back for the final score, and 18 messy ones. The bank, the companies and the people don't exist. No real bank statement is used to build or test this project.
 
 Some rows are there to cause mistakes: rent, salary and mutual fund payments repeat every month but are not subscriptions, and many people shop in the same place several times.
 

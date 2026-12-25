@@ -45,7 +45,7 @@ def _number(value) -> float:
 
 
 def _date(value) -> str:
-    for form in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y"):
+    for form in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y", "%d-%m-%y", "%d %b %Y", "%d-%b-%Y", "%d %b %y", "%d-%b-%y"):
         try:
             return datetime.strptime(str(value).strip(), form).date().isoformat()
         except ValueError:
@@ -76,6 +76,27 @@ def rows_that_dont_add_up(statement: dict) -> list:
     return min(check(rows), check(rows[::-1]), key=len)
 
 
+def _extract(name: str, content: bytes, kind: str, schema: dict, client, mode: str, wait: float) -> dict:
+    job = client.doc_ai.extract(file=[(name, content, kind)], schema=json.dumps(schema), language="en-IN", mode=mode)
+    for _ in range(200):
+        status = client.doc_ai.get_status(job_id=job.job_id).status
+        if status in FINISHED:
+            break
+        time.sleep(wait)
+    if status != "completed":
+        raise RuntimeError(f"{name}: the job ended as '{status}' (job {job.job_id})")
+    return client.doc_ai.get_results(job_id=job.job_id).result
+
+
+def read_own(content: bytes, kind: str, client, wait: float = 3) -> dict:
+    """Someone's real statement. Banks print dates in many ways, so the schema doesn't promise one. Nothing is saved."""
+    schema = json.loads(json.dumps(SCHEMA).replace(" It is printed as DD/MM/YYYY.", " Indian banks print the day before the month."))
+    schema["properties"]["currency"] = {"type": "string", "description": "Three-letter code of the account's currency, such as INR"}
+    name = "statement" + {"application/pdf": ".pdf", "image/png": ".png", "image/jpeg": ".jpg"}[kind]  # a file's own name can hold an account number
+    result = _extract(name, content, kind, schema, client, "basic", wait)
+    return {**clean(result), "currency": str(result.get("currency") or "").strip().upper()}
+
+
 def read_statement(path, client=None, mode: str = "basic", wait: float = 3) -> dict:
     path = Path(path)
     content = path.read_bytes()
@@ -90,15 +111,7 @@ def read_statement(path, client=None, mode: str = "basic", wait: float = 3) -> d
         if not os.environ.get("SARVAM_API_KEY"):
             raise SystemExit("Add SARVAM_API_KEY to .env first.")
         client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"].strip())
-    job = client.doc_ai.extract(file=[(path.name, content, "application/pdf")], schema=json.dumps(SCHEMA), language="en-IN", mode=mode)
-    for _ in range(200):
-        status = client.doc_ai.get_status(job_id=job.job_id).status
-        if status in FINISHED:
-            break
-        time.sleep(wait)
-    if status != "completed":
-        raise RuntimeError(f"{path.name}: the job ended as '{status}' (job {job.job_id})")
-    result = client.doc_ai.get_results(job_id=job.job_id).result
+    result = _extract(path.name, content, "application/pdf", SCHEMA, client, mode, wait)
     CACHE.mkdir(exist_ok=True)
     saved.write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     return clean(result)

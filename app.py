@@ -3,7 +3,7 @@
     uvicorn app:app --port 8000        then open http://localhost:8000
 
 It only offers invented practice statements: clean PDFs, scans and phone photos. There is no upload, so nobody can send a real bank statement to a
-public demo. A limit on questions protects the credits behind the key.
+public demo. mine.py adds one, for use on your own computer only. A limit on questions protects the credits behind the key.
 """
 import base64
 import json
@@ -39,6 +39,7 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 client = lru_cache(maxsize=1)(connect)
 reading, counting, asked = threading.Lock(), threading.Lock(), deque()
 clips = OrderedDict()  # answers waiting for their word times: id -> (wav, text, language)
+OWN, OWN_ALLOWED = {}, False  # only mine.py changes these
 messages = {}  # cancellation messages already written: (statement, company, language) -> text
 
 
@@ -55,6 +56,8 @@ def allow_question():
 
 
 def rows_of(number: str) -> list:
+    if number in OWN:
+        return OWN[number]
     if number not in STATEMENTS:
         raise HTTPException(404, "There is no such statement.")
     try:
@@ -101,7 +104,7 @@ def page_words():
 
 @app.get("/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "own": OWN_ALLOWED}
 
 
 @app.get("/statement/{number}.pdf")
@@ -131,7 +134,7 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
         raise HTTPException(422, "That language isn't available.")
     if not question.strip() and audio is None:
         raise HTTPException(422, "Type or record a question first.")
-    if statement not in STATEMENTS:
+    if statement not in STATEMENTS and statement not in OWN:
         raise HTTPException(404, "There is no such statement.")
     recording = audio.file.read(MAX_AUDIO + 1) if audio else b""
     if len(recording) > MAX_AUDIO:

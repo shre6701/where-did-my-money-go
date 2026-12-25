@@ -105,6 +105,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .small:disabled{color:var(--soft);border-style:dashed}
 .cancel{grid-column:1/-1;margin-top:8px}.cancel p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
 .cancel textarea{display:block;width:100%;min-height:150px;resize:vertical;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:12px 14px;font:inherit;line-height:1.5}
+#own{flex:1 0 100%}@media(min-width:760px){#own{flex:none}}.tools{flex-wrap:wrap}
+dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);padding:24px}dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 16px}dialog label{display:block;margin:16px 0 6px}dialog input{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:none;border:1px solid var(--quiet);border-radius:10px;padding:10px 12px}dialog p{color:var(--soft);font-size:15.5px;line-height:1.5}
 .meaning{flex-basis:100%;margin:0;color:var(--text);font-size:18px;max-width:60ch}
 .retry{height:44px;border:0;border-radius:22px;background:var(--gold);color:var(--on-gold);font-weight:700;padding:0 22px}
 
@@ -129,8 +132,16 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="tools">
     <label class="vh" for="pick">Statement</label><select id="pick"></select>
     <label class="vh" for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+    <button class="small hide" id="own" type="button">Use my own statement</button>
   </div>
 </header>
+<dialog id="mine" aria-labelledby="mineh"><form id="mineform">
+  <h2 id="mineh">Use my own statement</h2>
+  <label for="minefile">Bank statement in rupees (PDF, JPG or PNG)</label><input id="minefile" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+  <label for="minepass">Password, if the PDF has one</label><input id="minepass" type="password" autocomplete="off" maxlength="100">
+  <p>The file is sent to Sarvam to be read, and Sarvam keeps files for up to 45 days. The answers are sent there too, to be spoken. This program doesn't save your statement, and forgets it when you stop it.</p>
+  <div class="under"><button class="small" id="minego">Send to Sarvam and read it</button><button class="small" id="mineno" type="button">Cancel</button></div>
+</form></dialog>
 <main>
 <div class="lead"><div>
 <section class="stage" id="stage" aria-live="polite"></section>
@@ -171,7 +182,7 @@ const $ = id => document.getElementById(id), T = {
     foot:"बैंक, कंपनियाँ और लोग सब काल्पनिक हैं, और इस demo में आप अपना statement upload नहीं कर सकते। Sarvam PDF पढ़ता है, सवाल समझता है और बोलता है। जोड़ Python करता है, इसलिए AI कोई राशि अपने मन से नहीं बनाता। आवाज़ AI की है।"}};
 const COLOUR = {charges:"var(--coral)", stopped:"var(--sky)"};
 const KINDS = {photo:["m08","m07","m09"], scan:["m05","m04","m06"], clean:["01","02","03","04","05","m01","m02"]};
-let lang = "en", busy = false, data = null, loadId = 0, rec = null, topic = null, view = null, sound = null;
+let own = null, lang = "en", busy = false, data = null, loadId = 0, rec = null, topic = null, view = null, sound = null;
 const LOCALE = () => lang === "hi" ? "hi-IN" : "en-GB";
 const money = n => "₹" + n.toLocaleString("en-IN", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
 const day = iso => { const d = new Date(iso + "T00:00"); return isNaN(d) ? iso : T[lang].months ? `${d.getDate()} ${T[lang].months[d.getMonth()]}` : d.toLocaleDateString(LOCALE(), {day:"numeric", month:"short"}); };
@@ -229,7 +240,8 @@ function stage(v) {
   if (v.kind === "thinking") { const u = el("div", null, "under"); u.append(dots(), t.thinking); if (v.question) out.push(el("p", v.question, "say long")); out.push(u); }
   if (v.kind === "listening") out.push(el("p", t.listening, "say long"));
   if (v.kind === "open") { const p = el("p", null, "say"), n = data.summary.subscriptions.filter(x => x.active).length;
-    if (n) { const [m, rest] = t.open(money(data.summary.monthly), n); p.append(el("b", m), rest); } else p.textContent = t.none; out.push(p); }
+    if (n) { const [m, rest] = t.open(money(data.summary.monthly), n); p.append(el("b", m), rest); } else p.textContent = t.none; out.push(p);
+    if (own?.note && $("pick").value === own.id) out.push(el("p", own.note, "meaning")); }
   if (v.kind === "error") { out.push(el("p", v.text, "say")); if (v.retry) { const u = el("div", null, "under"), b = el("button", t.retry, "retry"); b.type = "button"; b.onclick = v.retry; u.append(b); out.push(u); } }
   if (v.kind === "answer") { const a = v.reply, u = el("div", null, "under"), said = el("p", a.answer, "vh"), lyric = song(a.answer, a.times || [], v.lang); said.lang = v.lang;
     if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
@@ -244,6 +256,7 @@ function words() {
   $("try").replaceChildren(...t.tries.map(q => { const li = el("li"), b = el("button", q); b.type = "button"; b.onclick = () => { $("q").value = ""; send({question: q}); }; li.append(b); return li; }));
   const chosen = $("pick").value || "m08";
   $("pick").replaceChildren(...Object.entries(KINDS).flatMap(([kind, ids]) => ids.map((id, i) => { const o = el("option", `${t.kinds[kind]} ${i + 1}`); o.value = id; return o; })));
+  if (own) { const o = el("option", "My statement"); o.value = own.id; $("pick").prepend(o); }
   $("pick").value = chosen; label(); if (data) draw(); setBusy(busy);
 }
 function draw() {
@@ -287,7 +300,7 @@ async function reply(r) { let j = null; try { j = await r.json(); } catch {}
 
 function label() { const n = $("pick").value; $("shotname").textContent = $("pick").selectedOptions[0].textContent; $("shot").href = `/statement/${n}.pdf`; $("shot").setAttribute("aria-label", T[lang].see); }
 async function load() {
-  const id = ++loadId, n = $("pick").value; data = null; topic = null; hush(); $("found").classList.add("hide"); $("pdf").href = `/statement/${n}.pdf`; $("shotimg").src = `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
+  const id = ++loadId, n = $("pick").value, mine = n === own?.id; $("shot").classList.toggle("hide", mine); $("pdf").classList.toggle("hide", mine); data = null; topic = null; hush(); $("found").classList.add("hide"); $("pdf").href = `/statement/${n}.pdf`; if (!mine) $("shotimg").src = `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
   try { const got = await reply(await fetch(`/api/statement/${n}`)); if (id !== loadId) return;
     data = got; topic = "subscriptions"; $("found").classList.remove("hide"); draw(); light("subscriptions"); $("shot").classList.remove("reading"); stage({kind: "open"});
   } catch (e) { if (id !== loadId) return; $("shot").classList.remove("reading"); stage({kind: "error", text: e.message, retry: load}); }
@@ -334,6 +347,19 @@ fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of 
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
   T[code] = {...T.en, ...w, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d})};
   const o = el("option", w.name); o.value = code; o.lang = code; $("lang").append(o); } }).catch(() => {});
+// Only when the page runs from mine.py, on someone's own computer.
+fetch("/health").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");
+  T.en.foot = "This page runs on your own computer. Sarvam reads the statement, works out the question and speaks. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."; T.hi.foot = "यह page आपके अपने computer पर चल रहा है। Sarvam statement पढ़ता है, सवाल समझता है और बोलता है। जोड़ Python करता है। आवाज़ AI की है।"; for (const c in T) if (c !== "hi") T[c].foot = T.en.foot; $("foot").textContent = T[lang].foot; }).catch(() => {});
+$("own").onclick = () => $("mine").showModal(); $("mineno").onclick = () => $("mine").close();
+$("mineform").onsubmit = async e => {
+  e.preventDefault(); const f = new FormData(); f.append("file", $("minefile").files[0]); f.append("password", $("minepass").value); $("mineform").reset(); $("mine").close();
+  const id = ++loadId; hush(); data = null; $("found").classList.add("hide"); $("shot").classList.add("hide"); stage({kind: "reading"}); setBusy(true); $("own").disabled = true;
+  try { const r = await reply(await fetch("/api/mine", {method: "POST", body: f})), bad = r.doubtful + r.undated; if (id !== loadId) return;
+    own = {id: r.id, note: bad ? `Check this one: ${bad} of ${r.read} rows may have been misread.` : `All ${r.read} rows were read, and every balance follows from the row before.`};
+    words(); $("pick").value = own.id; label(); await load(); }
+  catch (e) { stage({kind: "error", text: e.message, retry: () => $("mine").showModal()}); }
+  finally { $("own").disabled = false; setBusy(false); }
+};
 $("pick").onchange = load; words(); load();
 </script>
 </body>

@@ -73,3 +73,11 @@ def test_errors_do_not_show_details(site, monkeypatch):
 def test_the_limit_on_questions(site):
     codes = [site.post("/api/ask", data={"statement": "01", "question": "a"}).status_code for _ in range(web.PER_MINUTE + 1)]
     assert codes == [200] * web.PER_MINUTE + [429]
+
+
+def test_the_summary_on_the_page(site):
+    got = site.get("/api/statement/01").json()["summary"]
+    assert [(s["name"], s["amounts"], s["price_rise"], s["active"]) for s in got["subscriptions"]] == [
+        ("Fitghar Gym", [1499.0, 1499.0, 1499.0], False, True), ("Streamkaro Media", [499.0, 499.0, 519.0], True, True),
+        ("Khabar Plus News", [199.0, 199.0, 249.0], True, True)]
+    assert got["monthly"] == 2267.0 and got["charges"] == {"count": 2, "total": 312.7}

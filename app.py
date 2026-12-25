@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse
 
 from answers import answer, spoken_name
 from ask import SURE_ENOUGH, choose_topic
-from money import find_subscriptions, is_charge, merchant
+from money import find_fees, find_subscriptions, is_charge, merchant
 from read_statement import read_statement
 from voice import connect, listen, speak
 
@@ -73,6 +73,16 @@ def mark(rows: list) -> list:
     return out
 
 
+def summary(rows: list) -> dict:
+    """What the page shows before anyone asks. Added up here, not in the browser, so there is one place to test."""
+    subs = [{"name": spoken_name(s["merchant"]), "amounts": [p["amount"] for p in s["payments"]], "active": s["still_active"],
+             "price_rise": s["price_rise"], "last": s["payments"][-1]["date"]} for s in find_subscriptions(rows)]
+    subs.sort(key=lambda s: (not s["active"], -s["amounts"][-1]))
+    fees = find_fees(rows)
+    return {"subscriptions": subs, "monthly": round(sum(s["amounts"][-1] for s in subs if s["active"]), 2),
+            "charges": {"count": len(fees), "total": round(sum(f["amount"] for f in fees), 2)}}
+
+
 @app.get("/")
 def page():
     return FileResponse(HERE / "web" / "index.html")
@@ -92,7 +102,8 @@ def pdf(number: str):
 
 @app.get("/api/statement/{number}")
 def statement(number: str):
-    return {"rows": mark(rows_of(number))}
+    rows = rows_of(number)
+    return {"rows": mark(rows), "summary": summary(rows)}
 
 
 @app.post("/api/ask")

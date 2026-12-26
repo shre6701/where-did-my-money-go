@@ -2,6 +2,7 @@
 
     python dub_video.py demo.mp4 --language hi ta bn
 
+Only the narrator should be heard in the video: mute the app's own voice first, or it gets dubbed as if you said it.
 It keeps the sound of the speaker's own voice, so only use a video of yourself or of someone who agreed to it, and say in
 the post that the voice is AI-dubbed. It costs about 40 rupees for each minute of video in each language. The videos are
 saved in videos/, which doesn't go to GitHub.
@@ -17,8 +18,18 @@ from languages import LANGUAGES
 from voice import HERE, connect
 
 
+SPELLED = {"od": "or"}  # the Dubbing API writes Odia as or-IN, the voice APIs as od-IN
+
+
+def short_code(language: str) -> str:
+    """or-IN, or-in or Odia -> od"""
+    first = language.split("-")[0].lower()
+    named = {v["name"].lower(): code for code, v in LANGUAGES.items()} | {v: k for k, v in SPELLED.items()}
+    return named.get(first, first)
+
+
 def dub(video: Path, languages: list, client, folder: Path, wait: float = 10, show=print, fetch=httpx.get) -> list:
-    job = client.dubbing.create(source_language_code="en-IN", target_language_codes=[f"{code}-IN" for code in languages], export_options=["video"],
+    job = client.dubbing.create(source_language_code="en-IN", target_language_codes=[f"{SPELLED.get(code, code)}-IN" for code in languages], export_options=["video"],
                                 voice_cloning=True, num_speakers=1, job_name=video.name).data
     client.dubbing.upload(job.upload_url, video)
     client.dubbing.start(job_id=job.job_id)
@@ -32,8 +43,8 @@ def dub(video: Path, languages: list, client, folder: Path, wait: float = 10, sh
                 show(f"{now.status} {now.progress}%")
             status = now.status
         else:  # finished, but each language can still be rendering
-            for item in client.dubbing.get_export_status(job.job_id).data.exports:
-                code = item.target_language.split("-")[0]
+            for item in client.dubbing.get_export_status(job.job_id, limit=100).data.exports:
+                code = short_code(item.target_language)
                 if item.status == "failed":
                     failed.add(code)
                 elif item.status == "completed" and item.download_url and code not in saved:

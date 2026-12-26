@@ -107,7 +107,7 @@ def test_dubbing_saves_what_finished_and_names_what_did_not(tmp_path):
     items = [N(target_language="hi-IN", status="completed", download_url="https://x/hi"), N(target_language="ta-IN", status="failed", download_url=None)]
     client = N(dubbing=N(create=lambda **kw: N(data=N(job_id="j1", upload_url="https://x/up")), upload=lambda *a: None, start=lambda **kw: None,
                          get_live_status=lambda j: N(data=N(status=next(states), progress=1, error_message=None)),
-                         get_export_status=lambda j: N(data=N(exports=items))))
+                         get_export_status=lambda j, limit: N(data=N(exports=items))))
     fetch = lambda url, **kw: N(raise_for_status=lambda: N(content=b"dubbed"))
     saved = dub_video.dub(video, ["hi", "ta"], client, tmp_path / "videos", wait=0, show=said.append, fetch=fetch)
     assert [p.name for p in saved] == ["demo_hi.mp4"] and saved[0].read_bytes() == b"dubbed" and "Tamil" in said[-1]
@@ -120,3 +120,7 @@ def test_questions_are_translated_only_when_needed():
     assert ask.in_english("What did the bank charge me?", None, "ta") == "What did the bank charge me?"
     assert ask.in_english("बैंक ने कितना charge लिया?", None, "hi") == "बैंक ने कितना charge लिया?"
     assert ask.in_english("எந்த?", None, "ta") == "எந்த?"  # the translator failed
+
+
+def test_dubbing_spells_odia_its_own_way():
+    assert [dub_video.short_code(x) for x in ("or-IN", "Odia", "hi-IN", "Tamil")] == ["od", "od", "hi", "ta"]

@@ -14,6 +14,8 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026. Track: Save Mor
 
 **Try it: https://where-did-my-money-go-lv99.onrender.com**
 
+**[Watch it work (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ)**. The voice says: ₹2,000 left the account on 3 November and came back on 21 November, 18 days later. RBI gives the bank 5 days. If that payment failed, the bank may have to pay you ₹1,300. The statement is invented.
+
 **Status: the main feature works. The final score on the 20 test statements has not been run yet.**
 
 | Part | Sarvam product | State |

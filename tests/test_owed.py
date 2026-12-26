@@ -94,20 +94,33 @@ CASE = find_late_returns(ROWS)[0]
 
 
 def test_the_letter_is_filled_in_by_python():
-    client, seen = talk([LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER[:-12], LETTER])
+    client, seen = talk([LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER[:-12], LETTER, LETTER, LETTER])
     text = claim.write_claim(CASE, ROWS, "en", client)
-    assert [k["model"] for k in seen] == ["sarvam-105b"] * 4 + ["gemma4"] and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
-    assert "ATM REVERSAL 630412" in text and "₹5,000" not in text
+    assert "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
+    assert "ATM REVERSAL 630412" in text and "₹5,000" not in text and "gemma4" in [k["model"] for k in seen]
     assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # neither model sees them
 
 
-def test_the_second_reader_can_ask_for_one_new_letter():
-    better = LETTER.replace("Dear team", "Dear manager")
-    assert "Dear manager" in claim.write_claim(CASE, ROWS, "en", talk([LETTER, better], ["NO, it repeats itself.", "OK"])[0])
-    assert "Dear team" in claim.write_claim(CASE, ROWS, "en", talk([LETTER, better], ["No.", "**NO**: odd."])[0])  # never keeps a person waiting
-    assert "Dear team" in claim.write_claim(CASE, ROWS, "en", talk([LETTER], [RuntimeError("busy")])[0])
-    with pytest.raises(RuntimeError):
-        claim.write_claim(CASE, ROWS, "en", talk(["bad"] * 4)[0])
+def test_the_second_reader_can_ask_for_another_letter():
+    odd, good = LETTER.replace("Dear team", "Dear odd"), LETTER
+    drafts = iter([(odd, False), (None, False), (good, True)])
+    claim_draft = claim.one_draft
+    try:
+        claim.one_draft = lambda *a: next(drafts, (None, False))
+        assert claim.draft("p", "en", None) == good
+        drafts = iter([(odd, False)])
+        assert claim.draft("p", "en", None) == odd  # better than nothing: it passed every check in the code
+        drafts = iter([])
+        with pytest.raises(RuntimeError):
+            claim.draft("p", "en", None)
+    finally:
+        claim.one_draft = claim_draft
+
+
+def test_what_the_second_reader_says_is_understood():
+    said = lambda text: claim.second_reader(LETTER, "en", talk([], [text])[0])[0]
+    assert said("OK") and said("Ok, looks fine.") and said(RuntimeError("busy"))
+    assert not said("NO, it repeats itself.") and not said("**No**: odd.")
 
 
 def test_english_left_in_another_language_is_noticed():

@@ -10,6 +10,7 @@ import argparse
 import logging
 import re
 import sys
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from answers import day, rupees
 from cancel import usable
@@ -70,31 +71,55 @@ def second_reader(letter: str, language: str, client) -> tuple:
     return not re.match(r"\W*NO\b", said, re.I), said
 
 
-def write_claim(case: dict, transactions: list, language: str, client) -> str:
-    """case: one item from owed.find_late_returns"""
+def one_draft(prompt: str, language: str, client) -> tuple:
+    """(letter with its gaps, or None if it broke a rule, whether the second reader liked it)"""
+    reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=8000)
+    text = (reply.choices[0].message.content or "").strip()
+    if not usable(text, language, GAPS) or stray_english(text, language) or CLUMSY.search(text):
+        return None, False
+    fine, said = second_reader(text, language, client)
+    log.info("second reader, %s: %s", language, said)
+    return text, fine
+
+
+def draft(prompt: str, language: str, client) -> str:
+    """Two drafts at a time, because one can take a minute. The first good one wins. Six drafts at most."""
+    spare, error = None, None
+    pool = ThreadPoolExecutor(2)
+    waiting, started = {pool.submit(one_draft, prompt, language, client) for _ in range(2)}, 2
+    try:
+        while waiting:
+            done, waiting = wait(waiting, return_when=FIRST_COMPLETED)
+            for d in done:
+                try:
+                    text, fine = d.result()
+                except Exception as e:
+                    text, fine, error = None, False, e
+                if fine or (text and spare):  # after two doubtful ones, don't keep the person waiting: both passed every check in this code
+                    return text
+                spare = spare or text
+                if started < 6:
+                    waiting.add(pool.submit(one_draft, prompt, language, client))
+                    started += 1
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    if spare:
+        return spare
+    raise RuntimeError("105B didn't write a usable letter in six tries") from error
+
+
+def fill(text: str, case: dict, transactions: list, language: str) -> str:
     words = PHRASES[language]
-    prompt = PROMPT.format(language=LANGUAGES[language]["name"], failed=FAILED[case["kind"]], script="" if language == "en" else ", in its own alphabet")
-    letters = []
-    for _ in range(4):
-        reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=8000)
-        text = (reply.choices[0].message.content or "").strip()
-        if usable(text, language, GAPS) and not stray_english(text, language) and not CLUMSY.search(text):
-            letters.append(text)
-            fine, said = second_reader(text, language, client)
-            log.info("second reader, %s: %s", language, said)
-            if fine:
-                break
-            if len(letters) == 2:  # don't keep the person waiting. The first letter already passed every check in this code
-                text = letters[0]
-                break
-    else:
-        text = letters[0] if letters else None
-    if text is None:
-        raise RuntimeError("105B didn't write a usable letter in four tries")
     for gap, value in zip(GAPS, (rupees(case["amount"]), day(case["paid"], words), day(case["back"], words), rupees(case["owed"]), RULE)):
         text = text.replace(gap, value)
     line = lambda i, sign: f"{transactions[i]['date']}  {transactions[i]['description']}  {sign}{rupees(case['amount'])}"
     return f"{text}\n\n{line(case['row'], '-')}\n{line(case['back_row'], '+')}"  # as printed, so the bank can find them
+
+
+def write_claim(case: dict, transactions: list, language: str, client) -> str:
+    """case: one item from owed.find_late_returns"""
+    prompt = PROMPT.format(language=LANGUAGES[language]["name"], failed=FAILED[case["kind"]], script="" if language == "en" else ", in its own alphabet")
+    return fill(draft(prompt, language, client), case, transactions, language)
 
 
 def main():

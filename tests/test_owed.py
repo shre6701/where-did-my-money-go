@@ -85,3 +85,7 @@ def test_the_letter_is_filled_in_by_python():
     assert len(seen) == 4 and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
     assert "ATM REVERSAL 630412" in text and "₹5,000" not in text
     assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # 105B never sees them
+
+
+def test_english_left_in_another_language_is_noticed():
+    assert claim.stray_english("ATM ने my account से {amount} लिए", "hi") and not claim.stray_english("ATM ने मेरे खाते से {amount} लिए, RBI circular {rule}", "hi")

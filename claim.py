@@ -6,6 +6,7 @@
 letter asks the bank to check. It doesn't accuse it of anything. Nothing is sent: the person reads it and sends it.
 """
 import argparse
+import re
 import sys
 
 from answers import day, rupees
@@ -23,14 +24,23 @@ PROMPT = """Write a short, polite letter in {language} from a customer to their 
 
 Rules:
 - Use each of these exact texts at least once: {{amount}} for the money that was taken, {{paid}} for the day it was taken, {{back}} for the day it came back, {{owed}} for the compensation, {{rule}} for the RBI circular's number.
-- Write "RBI circular" just before {{rule}}, in {language} if it has a common word for circular. Say in a sentence of its own that by my calculation it comes to {{owed}}.
-- You are the customer. Write "my account" and "my calculation", never "the customer". Give each of the three requests its own sentence.
+- Write "RBI circular" just before {{rule}}, in {language} if it has a common word for circular. One sentence of its own says that {{owed}} is what the writer calculated.
+- Write in the first person, as the customer, all the way through. Every word is in {language}, apart from RBI, ATM, UPI and circular. Give each of the three requests its own sentence.
 - Do not write any digits, names, account numbers, phone numbers or email addresses, and do not leave other gaps. The customer has not given you any.
 - Ask, don't accuse. Do not threaten, and do not say the bank broke the law.
 - Do not show whether the customer is a man or a woman. Write requests such as "please check", never "I want".
-- Four to six sentences, in everyday {language}{script}. RBI, ATM and UPI may stay in English.
+- Four to six sentences, in everyday {language}{script}. 
 - End with a full sentence. No sign-off and no name.
 - Reply with the letter only."""
+
+
+ENGLISH = {"rbi", "atm", "upi", "circular", "payment", "bank"}  # the only English words a letter in another language may hold
+
+
+def stray_english(text: str, language: str) -> bool:
+    for gap in GAPS:
+        text = text.replace(gap, "")
+    return language != "en" and any(w.lower() not in ENGLISH for w in re.findall(r"[A-Za-z]+", text))
 
 
 def write_claim(case: dict, transactions: list, language: str, client) -> str:
@@ -40,7 +50,7 @@ def write_claim(case: dict, transactions: list, language: str, client) -> str:
     for _ in range(4):
         reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=8000)
         text = (reply.choices[0].message.content or "").strip()
-        if usable(text, language, GAPS):
+        if usable(text, language, GAPS) and not stray_english(text, language):
             for gap, value in zip(GAPS, (rupees(case["amount"]), day(case["paid"], words), day(case["back"], words), rupees(case["owed"]), RULE)):
                 text = text.replace(gap, value)
             line = lambda i, sign: f"{transactions[i]['date']}  {transactions[i]['description']}  {sign}{rupees(case['amount'])}"

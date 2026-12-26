@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse
 
 import lyrics
 from answers import answer, spoken_name
-from ask import SURE_ENOUGH, choose_topic
+from ask import SURE_ENOUGH, TOPICS, choose_topic
 from cancel import write_message
 from claim import write_claim
 from money import find_fees, find_subscriptions, is_charge, merchant
@@ -138,7 +138,7 @@ def statement(number: str):
 
 
 @app.post("/api/ask")
-def ask(statement: str = Form(), language: str = Form("en"), question: str = Form("", max_length=300), audio: UploadFile | None = File(None)):
+def ask(statement: str = Form(), language: str = Form("en"), question: str = Form("", max_length=300), known: str = Form(""), audio: UploadFile | None = File(None)):
     if language not in PHRASES:
         raise HTTPException(422, "That language isn't available.")
     if not question.strip() and audio is None:
@@ -158,7 +158,7 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
                 question = listen(clip, client(), language)
                 if not question.strip():
                     raise HTTPException(422, "I couldn't hear a question. Please try again.")
-            topic, sure = choose_topic(question, client(), language)
+            topic, sure = (known, 1) if known in TOPICS and not audio else choose_topic(question, client(), language)  # a button knows its topic
             if audio and sure < SURE_ENOUGH:  # people start again halfway. Dictate is told to keep only the question they ended with
                 try:
                     meant = dictate(clip, client(), language, FINAL_QUESTION)

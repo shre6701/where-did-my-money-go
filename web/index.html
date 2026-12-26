@@ -270,7 +270,7 @@ function stage(v) {
   if (v.kind === "error") { out.push(el("p", v.text, "say")); if (v.retry) { const u = el("div", null, "under"), b = el("button", t.retry, "retry"); b.type = "button"; b.onclick = v.retry; u.append(b); out.push(u); } }
   if (v.kind === "answer") { const a = v.reply, u = el("div", null, "under"), said = el("p", a.answer, "vh"), lyric = song(a.answer, a.times || [], v.lang); said.lang = v.lang;
     if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
-    u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice, el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.english && v.lang !== "en") u.append(inEnglish(a.english));
+    u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice); if (v.yes == null) u.append(el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.english && v.lang !== "en") u.append(inEnglish(a.english));
     out.push(el("p", a.question, "you"), said, lyric.box, u); if (v.yes != null && a.topic === "owed") out.push(claimer(data.summary.owed[v.yes])); }
   s.replaceChildren(...out);
 }
@@ -348,7 +348,7 @@ async function load() {
 async function send({question = "", audio = null, yes = null}) {
   if (busy || !data || (!question.trim() && !audio)) return;
   const f = new FormData(), asked = lang; f.append("statement", $("pick").value); f.append("language", lang);
-  if (audio) f.append("audio", audio, "question.wav"); else f.append("question", question);
+  if (audio) f.append("audio", audio, "question.wav"); else f.append("question", question); if (yes != null) f.append("known", "owed");
   hush(); setBusy(true); stage({kind: "thinking", question}); $("stage").scrollIntoView({block: "nearest"});
   try { const a = await reply(await fetch("/api/ask", {method: "POST", body: f})); stage({kind: "answer", reply: a, lang: asked, yes}); light(a.topic); $("q").value = ""; }
   catch (e) { stage({kind: "error", text: e.message}); }

@@ -27,6 +27,7 @@ Rules:
 - Say when the last payment was in a sentence of its own, as something that already happened. Do not ask for a refund or to close an account.
 - Write requests such as "please cancel", never "I want to". Do not show whether the customer is a man or a woman.
 - Three to five sentences, in everyday {language}{script}. Common English words such as subscription and autopay may stay in English.
+- End with a full sentence. No sign-off and no name.
 - Reply with the message only."""
 
 
@@ -38,14 +39,15 @@ def usable(text: str, language: str, gaps: tuple = GAPS) -> bool:
     native = sum(bool(re.match(f"[{SCRIPTS[language]}]", c)) for c in letters) if language != "en" else len(letters)
     return (all(gap in text for gap in gaps) and not re.search(r"[{}\[\]\d@]", without_gaps)
             and not re.search("चाहत[ाी]|करत[ाी] ह", text)  # Hindi that says whether the writer is a man or a woman
-            and 60 <= len(text) <= 1500 and native >= 0.5 * max(1, len(letters)))
+            and 60 <= len(text) <= 2500 and text.rstrip("\"'”’*) ")[-1:] in ".!?।"  # a reply that ran out of room stops in the middle of a sentence
+             and native >= 0.5 * max(1, len(letters)))
 
 
 def write_message(subscription: dict, language: str, client) -> str:
     """subscription: one item from money.find_subscriptions"""
     prompt = PROMPT.format(language=LANGUAGES[language]["name"], script="" if language == "en" else ", in its own alphabet")
     for _ in range(3):
-        reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=3000)
+        reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=6000)
         text = (reply.choices[0].message.content or "").strip()
         if usable(text, language):
             last = subscription["payments"][-1]

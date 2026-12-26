@@ -163,3 +163,9 @@ def test_a_claim_letter(site, monkeypatch):
     row = case["summary"]["owed"][0]["row"]
     assert ask(row).json() == ask(row).json() == {"message": "Please check."} and calls == [1300]
     assert ask(0).status_code == ask(row, statement="o03").status_code == 404 and ask(row, "xx").status_code == 422
+
+
+def test_a_button_that_knows_its_topic_does_not_ask_prism(site, monkeypatch):
+    monkeypatch.setattr(web, "choose_topic", lambda *a: 1 / 0)
+    ask = lambda known: site.post("/api/ask", data={"statement": "01", "question": "a", "known": known})
+    assert ask("charges").json()["topic"] == "charges" and ask("made up").status_code == 502

@@ -79,9 +79,9 @@ LETTER = ("Dear team, {amount} was taken on {paid} but the ATM gave no cash, and
 
 
 def test_the_letter_is_filled_in_by_python():
-    seen, left = [], [LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER]
+    seen, left = [], [LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER[:-12], LETTER]
     client = N(chat=N(completions_v2=lambda **kw: seen.append(kw) or N(choices=[N(message=N(content=left.pop(0)))])))
     text = claim.write_claim(find_late_returns(ROWS)[0], ROWS, "en", client)
-    assert len(seen) == 3 and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
+    assert len(seen) == 4 and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
     assert "ATM REVERSAL 630412" in text and "₹5,000" not in text
     assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # 105B never sees them

@@ -22,11 +22,13 @@ PROMPT = """Write a short, polite letter in {language} from a customer to their 
 3. reply in writing
 
 Rules:
-- Use each of these exact texts at least once: {{amount}} for the money that was taken, {{paid}} for the day it was taken, {{back}} for the day it came back, {{owed}} for the compensation the customer calculated, {{rule}} for the RBI circular's number.
+- Use each of these exact texts at least once: {{amount}} for the money that was taken, {{paid}} for the day it was taken, {{back}} for the day it came back, {{owed}} for the compensation, {{rule}} for the RBI circular's number.
+- Write "RBI circular" just before {{rule}}, in {language} if it has a common word for circular. Say in a sentence of its own that {{owed}} is the customer's own calculation.
 - Do not write any digits, names, account numbers, phone numbers or email addresses, and do not leave other gaps. The customer has not given you any.
 - Ask, don't accuse. Do not threaten, and do not say the bank broke the law.
 - Do not show whether the customer is a man or a woman. Write requests such as "please check", never "I want".
 - Four to six sentences, in everyday {language}{script}. RBI, ATM and UPI may stay in English.
+- End with a full sentence. No sign-off and no name.
 - Reply with the letter only."""
 
 
@@ -34,15 +36,15 @@ def write_claim(case: dict, transactions: list, language: str, client) -> str:
     """case: one item from owed.find_late_returns"""
     words = PHRASES[language]
     prompt = PROMPT.format(language=LANGUAGES[language]["name"], failed=FAILED[case["kind"]], script="" if language == "en" else ", in its own alphabet")
-    for _ in range(3):
-        reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=4000)
+    for _ in range(4):
+        reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=8000)
         text = (reply.choices[0].message.content or "").strip()
         if usable(text, language, GAPS):
             for gap, value in zip(GAPS, (rupees(case["amount"]), day(case["paid"], words), day(case["back"], words), rupees(case["owed"]), RULE)):
                 text = text.replace(gap, value)
             line = lambda i, sign: f"{transactions[i]['date']}  {transactions[i]['description']}  {sign}{rupees(case['amount'])}"
             return f"{text}\n\n{line(case['row'], '-')}\n{line(case['back_row'], '+')}"  # as printed, so the bank can find them
-    raise RuntimeError("105B didn't write a usable letter in three tries")
+    raise RuntimeError("105B didn't write a usable letter in four tries")
 
 
 def main():

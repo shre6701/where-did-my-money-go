@@ -34,6 +34,7 @@ Rules:
 - Reply with the letter only."""
 
 
+CLUMSY = re.compile(r"calculat\w*[^.]*calculat|ਚਾਹੁੰਦਾ|ਚਾਹੁੰਦੀ|ਕਰਦਾ ਹਾਂ|ਕਰਦੀ ਹਾਂ", re.I)  # said twice, or Punjabi that says whether the writer is a man or a woman
 ENGLISH = {"rbi", "atm", "upi", "circular", "payment", "bank"}  # the only English words a letter in another language may hold
 
 
@@ -50,7 +51,7 @@ def write_claim(case: dict, transactions: list, language: str, client) -> str:
     for _ in range(4):
         reply = client.chat.completions_v2(model="sarvam-105b", messages=[{"role": "user", "content": prompt}], reasoning_effort="low", max_tokens=8000)
         text = (reply.choices[0].message.content or "").strip()
-        if usable(text, language, GAPS) and not stray_english(text, language):
+        if usable(text, language, GAPS) and not stray_english(text, language) and not CLUMSY.search(text):
             for gap, value in zip(GAPS, (rupees(case["amount"]), day(case["paid"], words), day(case["back"], words), rupees(case["owed"]), RULE)):
                 text = text.replace(gap, value)
             line = lambda i, sign: f"{transactions[i]['date']}  {transactions[i]['description']}  {sign}{rupees(case['amount'])}"

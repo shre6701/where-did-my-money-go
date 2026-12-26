@@ -22,7 +22,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026. Track: Save Mor
 | Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
 | Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements that Sarvam read, one of them a phone photo. Not tried on a real person's statement |
-| Writing the letter to the bank | Sarvam 105B | Works on the live site. One letter in each of the 11 languages on 26 December, all with the right amounts and dates. Speakers of the languages have not checked the wording |
+| Writing the letter to the bank | Sarvam 105B | Works on the live site. Python writes the sentences with the dates and amounts, and 105B writes the request. See "The letter" |
 | Checking the letter before you see it | Token Factory (Gemma 4) | A second model reads each letter to the bank and can ask for a new one. Tested with stand-ins |
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
@@ -48,6 +48,14 @@ What it leaves out, on purpose:
 - **Whether the bank has another reason.** The dates on a statement can differ from the real ones. The letter asks the bank to check. It doesn't accuse anyone. This is not legal advice.
 
 Other tools may do something similar. We looked for one that reads an Indian statement, works out this amount and writes the letter, and didn't find one we could open and check.
+
+## The letter
+
+The first version let Sarvam 105B write the whole letter around gaps for the dates and amounts. It passed every check in the code. Then we read all 11 letters, and the one in Odia had the two dates the wrong way round. A second model had read it too and didn't stop it.
+
+So the facts no longer depend on an AI. Python writes the first two sentences: what was taken, when it came back, and the 5-day limit. 105B writes only the request that follows, with gaps for the compensation and the rule's number. The code throws away a request with numbers of its own, English left in another language, or a sentence cut short. Gemma 4 then reads it and can ask for a new one. Two are written at the same time, because one can take a minute.
+
+You still have to read the letter before you send it. Speakers of the languages have not checked the wording.
 
 ## How it works
 

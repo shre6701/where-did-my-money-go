@@ -74,8 +74,8 @@ def test_the_answer_says_may_and_has_every_number(language):
     assert "₹" not in answer("owed", [], language)
 
 
-LETTER = ("Dear team, {amount} was taken on {paid} but the ATM gave no cash, and it came back on {back}. Please check this transaction. "
-          "Under circular {rule}, please credit any compensation due, which I calculate as {owed}. Please reply in writing.")
+LETTER = ("The cash machine gave no cash. Please check this transaction. Please credit the compensation due under RBI circular {rule}, "
+          "which by my calculation is {owed}. Please reply in writing.")
 
 
 def talk(letters, reviews=()):
@@ -96,25 +96,22 @@ CASE = find_late_returns(ROWS)[0]
 def test_the_letter_is_filled_in_by_python():
     client, seen = talk([LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER[:-12], LETTER, LETTER, LETTER])
     text = claim.write_claim(CASE, ROWS, "en", client)
-    assert "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
+    assert text.startswith("₹2,000 left my account on 3 November and came back on 21 November, 18 days later. RBI gives banks 5 days. The cash") and "₹1,300" in text and "629/02.01.014" in text and "{" not in text
     assert "ATM REVERSAL 630412" in text and "₹5,000" not in text and "gemma4" in [k["model"] for k in seen]
     assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # neither model sees them
 
 
-def test_the_second_reader_can_ask_for_another_letter():
-    odd, good = LETTER.replace("Dear team", "Dear odd"), LETTER
-    drafts = iter([(odd, False), (None, False), (good, True)])
-    claim_draft = claim.one_draft
-    try:
-        claim.one_draft = lambda *a: next(drafts, (None, False))
-        assert claim.draft("p", "en", None) == good
-        drafts = iter([(odd, False)])
-        assert claim.draft("p", "en", None) == odd  # better than nothing: it passed every check in the code
-        drafts = iter([])
-        with pytest.raises(RuntimeError):
-            claim.draft("p", "en", None)
-    finally:
-        claim.one_draft = claim_draft
+def test_the_second_reader_can_ask_for_another_letter(monkeypatch):
+    odd, good = LETTER.replace("Please check", "Please do check"), LETTER
+
+    def draft(*results):
+        left = iter(results)
+        monkeypatch.setattr(claim, "one_draft", lambda *a: next(left, (None, False)))
+        return claim.draft("p", "en", None)
+    assert draft((odd, False), (None, False), (good, True)) == good
+    assert draft((odd, False)) == odd  # better than nothing: it passed every check in the code
+    with pytest.raises(RuntimeError):
+        draft()
 
 
 def test_what_the_second_reader_says_is_understood():
@@ -124,4 +121,10 @@ def test_what_the_second_reader_says_is_understood():
 
 
 def test_english_left_in_another_language_is_noticed():
-    assert claim.stray_english("ATM ने my account से {amount} लिए", "hi") and not claim.stray_english("ATM ने मेरे खाते से {amount} लिए, RBI circular {rule}", "hi")
+    assert claim.stray_english("ATM ने my account से {owed} लिए", "hi") and not claim.stray_english("ATM ने मेरे खाते से {owed} लिए, RBI circular {rule}", "hi")
+
+
+@pytest.mark.parametrize("language", PHRASES)
+def test_the_facts_come_from_python_in_every_language(language):
+    said = claim.facts(CASE, language)
+    assert all(x in said for x in ("₹2,000", "18", "5", "RBI")) and "₹1,300" not in said and "{" not in said and said[-1] in ".।"

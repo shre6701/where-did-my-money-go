@@ -101,6 +101,12 @@ td.in{color:#8fe0b4}
 .dim .hit td:last-child{color:var(--lit)}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:16px;max-width:78ch}
 .hide{display:none!important}
+.days{margin:20px 0 0;max-width:760px}.dayrow{display:flex;gap:3px}
+.dayrow i{flex:1;min-width:0;height:46px;display:grid;place-items:center;border-radius:6px;background:var(--quiet);color:var(--text);font:600 14px/1 var(--display);animation:day .3s var(--t) both}
+.dayrow i.over{background:var(--gold);color:var(--on-gold)}@keyframes day{from{opacity:.12;transform:translateY(10px)}}
+.daykey{display:grid;gap:3px 12px;margin-top:8px;color:var(--soft);font-size:15px}.daykey .over{color:var(--gold)}
+.under a{color:var(--sky)}.yesno button{min-width:104px;height:48px;border-radius:24px;font-size:18px}.stage .cancel{max-width:760px;margin-top:16px}
+@media(max-width:560px){.dayrow{gap:2px}.dayrow i{height:38px;font-size:11px;border-radius:4px}}@media(prefers-reduced-motion:reduce){.dayrow i{animation:none}}
 .small{min-height:44px;border:1px solid var(--quiet);border-radius:22px;background:none;padding:4px 18px;font-weight:500}
 .small:disabled{color:var(--soft);border-style:dashed}
 .cancel{grid-column:1/-1;margin-top:8px}.cancel p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
@@ -182,19 +188,19 @@ dialog h2{margin:0 0 18px}dialog p{margin:16px 0 0;color:var(--soft);font-size:1
 <script>
 const $ = id => document.getElementById(id), T = {
   en: {ph:"Ask a question", rec:"Record your question", stop:"Stop and send", reading:"Sarvam is reading the statement.", wait:"The first time can take up to a minute.", thinking:"Checking the rows",
-    listening:"Listening. Tap the microphone again to send.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", retry:"Try again", novoice:"The voice isn't available right now.",
+    listening:"Listening. Tap the microphone again to send.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", late:"{m} came back {d} days later.", askcash:"Did the cash never come out?", askpay:"Did this payment fail?", yes:"Yes", no:"No", mayowe:"Your bank may owe you {m}.", claim:"Write my claim", allowed:"{n} days allowed", latedays:"{n} days late × ₹100", rule:"Read the RBI rule", retry:"Try again", novoice:"The voice isn't available right now.",
     open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", trail:"Payments, month by month", kinds:{photo:"Phone photo", scan:"Scan", clean:"Clean PDF"}, see:"Open the original", hover:"Taller bars are bigger payments", subs:"What keeps charging you", rows:"The statement", pdf:"Open the PDF",
     head:["Date","Description","Amount"], went:(a,b)=>`Went up from ${a} to ${b}`, same:"Same price every month", less:(a,b)=>`Went down from ${a} to ${b}`, off:d=>`No payment since ${d}`, fee:n=>`${n} bank charge${n>1?"s":""}`, feem:"Taken by the bank in this statement",
-    tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?"],
+    tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?","What does my bank owe me?"],
     foot:"The bank, the companies and the people are invented, and you can't upload your own statement to this demo. Sarvam read these sample PDFs earlier. It works out your question and speaks the answer live. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."},
   hi: {ph:"सवाल पूछें", rec:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", reading:"Sarvam statement पढ़ रहा है।", wait:"पहली बार में एक मिनट तक लग सकता है।", thinking:"Statement देख रहे हैं",
-    listening:"सुन रहे हैं। भेजने के लिए माइक फिर दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
+    listening:"सुन रहे हैं। भेजने के लिए माइक फिर दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", late:"{m} वापस आए, {d} दिन बाद।", askcash:"क्या ATM से cash निकला ही नहीं था?", askpay:"क्या यह payment फेल हुआ था?", yes:"हाँ", no:"नहीं", mayowe:"बैंक को आपको {m} देने पड़ सकते हैं।", claim:"मेरा claim लिखें", allowed:"{n} दिन की छूट", latedays:"{n} दिन देर × ₹100", rule:"RBI का नियम पढ़ें", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
     open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", trail:"हर महीने के भुगतान", kinds:{photo:"फ़ोन की फ़ोटो", scan:"स्कैन", clean:"साफ़ PDF"}, see:"असली PDF खोलें", hover:"जितनी ऊँची पट्टी, उतना बड़ा भुगतान", subs:"जो बार-बार पैसे लेते हैं", rows:"Bank statement", pdf:"PDF खोलें",
     head:["तारीख","विवरण","राशि"], went:(a,b)=>`${a} से बढ़कर ${b}`, same:"हर महीने एक ही कीमत", less:(a,b)=>`${a} से घटकर ${b}`, off:d=>`${d} के बाद कोई भुगतान नहीं`, fee:n=>`${n} बैंक charge`, feem:"इस statement में बैंक ने लिए",
-    tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?"],
+    tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?","बैंक को मुझे कितने पैसे देने हैं?"],
     foot:"बैंक, कंपनियाँ और लोग सब काल्पनिक हैं, और इस demo में आप अपना statement upload नहीं कर सकते। Sarvam ने ये नमूने पहले पढ़े हैं। सवाल समझना और बोलना अभी होता है। जोड़ Python करता है, इसलिए AI कोई राशि अपने मन से नहीं बनाता। आवाज़ AI की है।"}};
-const COLOUR = {charges:"var(--coral)", stopped:"var(--sky)"};
-const KINDS = {photo:["m08","m07","m09"], scan:["m05","m04","m06"], clean:["01","02","03","04","05","m01","m02"]};
+const COLOUR = {charges:"var(--coral)", stopped:"var(--sky)"}, RULE = "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0";
+const KINDS = {photo:["o01","m08","m07","m09"], scan:["m05","m04","m06"], clean:["o02","o03","01","02","03","04","05","m01","m02"]};
 let own = null, lang = "en", busy = false, data = null, loadId = 0, rec = null, topic = null, view = null, sound = null;
 const LOCALE = () => lang === "hi" ? "hi-IN" : "en-GB";
 const money = n => "₹" + n.toLocaleString("en-IN", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
@@ -255,19 +261,25 @@ function stage(v) {
   if (v.kind === "open") { const p = el("p", null, "say"), n = data.summary.subscriptions.filter(x => x.active).length;
     if (n) { const [m, rest] = t.open(money(data.summary.monthly), n); p.append(el("b", m), rest); } else p.textContent = t.none; out.push(p);
     if (own?.note && $("pick").value === own.id) out.push(el("p", own.note, "meaning")); }
+  // The person is asked first, because a statement shows that money came back, not why. Only a yes shows an amount.
+  if (v.kind === "late") { const c = data.summary.owed[v.i], p = el("p", null, "say"), u = el("div", null, "under yesno"), yes = el("button", t.yes, "retry"), no = el("button", t.no, "small"); p.append(...parts(t.late, money(c.amount), {d: c.days})); yes.type = no.type = "button";
+    yes.onclick = () => stage({kind: "owed", i: v.i}); no.onclick = () => { if (data.summary.owed[v.i + 1]) return stage({kind: "late", i: v.i + 1}); stage({kind: "open"}); light("subscriptions"); };
+    u.append(yes, no); out.push(p, el("p", c.kind === "cash" ? t.askcash : t.askpay, "meaning"), u); }
+  if (v.kind === "owed") { const c = data.summary.owed[v.i], p = el("p", null, "say"), u = el("div", null, "under"), hear = el("button", t.play, "retry"), a = el("a", t.rule), bits = parts(t.mayowe, money(c.owed)); p.append(...bits); hear.type = "button"; hear.onclick = () => send({question: t.tries[4], yes: v.i}); a.href = RULE; a.target = "_blank"; a.rel = "noopener";
+    u.append(hear, a); out.push(p, strip(c, bits[1], !v.seen), u, claimer(c)); v.seen = true; }
   if (v.kind === "error") { out.push(el("p", v.text, "say")); if (v.retry) { const u = el("div", null, "under"), b = el("button", t.retry, "retry"); b.type = "button"; b.onclick = v.retry; u.append(b); out.push(u); } }
   if (v.kind === "answer") { const a = v.reply, u = el("div", null, "under"), said = el("p", a.answer, "vh"), lyric = song(a.answer, a.times || [], v.lang); said.lang = v.lang;
     if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
     u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice, el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.english && v.lang !== "en") u.append(inEnglish(a.english));
-    out.push(el("p", a.question, "you"), said, lyric.box, u); }
+    out.push(el("p", a.question, "you"), said, lyric.box, u); if (v.yes != null && a.topic === "owed") out.push(claimer(data.summary.owed[v.yes])); }
   s.replaceChildren(...out);
 }
 function words() {
   const t = T[lang]; document.documentElement.lang = lang; $("q").placeholder = t.ph; $("mic").innerHTML = rec ? STOP : MIC; $("mic").setAttribute("aria-label", rec ? t.stop : t.rec); $("mic").title = rec ? t.stop : t.rec;
   $("tTrail").textContent = t.trail; $("tSubs").textContent = t.subs; $("tRows").textContent = t.rows; $("pdf").textContent = t.pdf; $("read").textContent = t.hover; $("foot").textContent = t.foot;
   $("head").replaceChildren(...t.head.map(h => { const c = el("th", h); c.scope = "col"; return c; }));
-  $("try").replaceChildren(...t.tries.map(q => { const li = el("li"), b = el("button", q); b.type = "button"; b.onclick = () => { $("q").value = ""; send({question: q}); }; li.append(b); return li; }));
-  const chosen = $("pick").value || "m08";
+  $("try").replaceChildren(...[t.tries[4], ...t.tries.slice(0, 4)].map(q => { const li = el("li"), b = el("button", q); b.type = "button"; b.onclick = () => { $("q").value = ""; send({question: q}); }; li.append(b); return li; }));
+  const chosen = $("pick").value || "o01";
   $("pick").replaceChildren(...Object.entries(KINDS).flatMap(([kind, ids]) => ids.map((id, i) => { const o = el("option", `${t.kinds[kind]} ${i + 1}`); o.value = id; return o; })));
   if (own) { const o = el("option", "My statement"); o.value = own.id; $("pick").prepend(o); }
   $("pick").value = chosen; if (!$("pick").value) $("pick").value = own.id; label(); if (data) draw(); setBusy(busy);
@@ -288,17 +300,28 @@ function draw() {
   if (summary.charges.count) { const li = el("li", null, "fee"); li.append(el("span", t.fee(summary.charges.count), "n"), el("span", money(summary.charges.total), "a"), el("span", t.feem, "m")); items.push(li); }
   $("subs").replaceChildren(...items); light(topic, false);
 }
-// Under each subscription: a button, then the message to copy.
-function canceller(company) {
-  const t = T[lang], code = lang, n = $("pick").value, box = el("div", null, "cancel"), b = el("button", t.cancel, "small"); b.type = "button"; b.setAttribute("aria-label", `${t.cancel}: ${company}`); box.append(b);
+// A button that turns into a letter to copy: a cancellation, or a claim.
+function letter(name, about, url, fields) {
+  const t = T[lang], code = lang, box = el("div", null, "cancel"), b = el("button", name, "small"); b.type = "button"; b.setAttribute("aria-label", about ? `${name}: ${about}` : name); box.append(b);
   b.onclick = async () => {
-    b.disabled = true; b.textContent = t.writing; box.querySelector("p")?.remove(); const f = new FormData(); f.append("statement", n); f.append("company", company); f.append("language", code);
-    try { const {message} = await reply(await fetch("/api/cancel", {method: "POST", body: f})), text = el("textarea"), copy = el("button", t.copy, "small"); copy.type = "button";
-      text.value = message; text.lang = code; text.setAttribute("aria-label", `${t.cancel}: ${company}`);
+    b.disabled = true; b.textContent = t.writing; box.querySelector("p")?.remove(); const f = new FormData(); for (const [k, v] of Object.entries({...fields, language: code})) f.append(k, v);
+    try { const {message} = await reply(await fetch(url, {method: "POST", body: f})), text = el("textarea"), copy = el("button", t.copy, "small"); copy.type = "button";
+      text.value = message; text.lang = code; text.setAttribute("aria-label", about ? `${name}: ${about}` : name);
       copy.onclick = async () => { try { await navigator.clipboard.writeText(text.value); } catch { text.select(); document.execCommand("copy"); } copy.textContent = t.copied; setTimeout(() => copy.textContent = t.copy, 1800); };
       box.replaceChildren(text, copy, el("p", t.check)); text.style.height = text.scrollHeight + 4 + "px"; text.focus({preventScroll: true});
-    } catch (e) { b.disabled = false; b.textContent = t.cancel; box.append(el("p", e.message)); } };
+    } catch (e) { b.disabled = false; b.textContent = name; box.append(el("p", e.message)); } };
   return box;
+}
+const canceller = company => letter(T[lang].cancel, company, "/api/cancel", {statement: $("pick").value, company});
+const claimer = c => letter(T[lang].claim, "", "/api/claim", {statement: $("pick").value, row: c.row});
+const parts = (s, m, rest = {}) => { const [a, b = ""] = Object.entries(rest).reduce((x, [k, v]) => x.replace(`{${k}}`, v), s).split("{m}"); return [a, el("b", m), b]; };
+// One block for each day the bank kept the money. The days it is allowed are quiet, and each late day adds 100 rupees.
+function strip(c, total, moving) {
+  const t = T[lang], box = el("div", null, "days"), row = el("div", null, "dayrow"), key = el("div", null, "daykey"), quick = calm || !moving, step = Math.min(150, 2600 / c.late), first = 500; row.setAttribute("aria-hidden", "true");
+  for (let i = 1; i <= c.days; i++) { const d = el("i", c.days <= 31 ? i : null, i > c.days - c.late ? "over" : ""); d.style.setProperty("--t", quick ? "0s" : (i > c.days - c.late ? first + (i - c.days + c.late) * step : i * 60) / 1000 + "s"); row.append(d); }
+  key.append(el("span", t.allowed.replace("{n}", c.days - c.late)), el("span", t.latedays.replace("{n}", c.late), "over")); key.style.gridTemplateColumns = `minmax(max-content,${c.days - c.late}fr) minmax(max-content,${c.late}fr)`;
+  if (!quick) { const start = performance.now(), tick = now => { if (!total.isConnected && now - start > 400) return; const n = Math.max(0, Math.min(1, (now - start - first) / (c.late * step))); total.textContent = money(Math.round(c.owed * n / 100) * 100 || 0); if (n < 1) requestAnimationFrame(tick); else total.textContent = money(c.owed); }; total.textContent = money(0); requestAnimationFrame(tick); }
+  box.append(row, key); return box;
 }
 function light(which, move = true) {
   topic = which; document.documentElement.style.setProperty("--lit", COLOUR[which] || "var(--gold)");
@@ -318,16 +341,16 @@ async function load() {
       own.note = bad ? `Check this one: ${bad} of ${r.read} rows may have been misread.` : `All ${r.read} rows were read, and every balance follows from the row before.`; }
     if (id !== loadId) return;
     const got = await reply(await fetch(`/api/statement/${n}`)); if (id !== loadId) return;
-    data = got; topic = "subscriptions"; $("found").classList.remove("hide"); draw(); light("subscriptions"); $("shot").classList.remove("reading"); stage({kind: "open"});
+    data = got; const late = got.summary.owed.length > 0; topic = late ? "owed" : "subscriptions"; $("found").classList.remove("hide"); draw(); light(topic); $("shot").classList.remove("reading"); stage(late ? {kind: "late", i: 0} : {kind: "open"});
   } catch (e) { if (id !== loadId) return; $("shot").classList.remove("reading"); stage({kind: "error", text: e.message, retry: load}); }
   setBusy(false);
 }
-async function send({question = "", audio = null}) {
+async function send({question = "", audio = null, yes = null}) {
   if (busy || !data || (!question.trim() && !audio)) return;
   const f = new FormData(), asked = lang; f.append("statement", $("pick").value); f.append("language", lang);
   if (audio) f.append("audio", audio, "question.wav"); else f.append("question", question);
   hush(); setBusy(true); stage({kind: "thinking", question}); $("stage").scrollIntoView({block: "nearest"});
-  try { const a = await reply(await fetch("/api/ask", {method: "POST", body: f})); stage({kind: "answer", reply: a, lang: asked}); light(a.topic); $("q").value = ""; }
+  try { const a = await reply(await fetch("/api/ask", {method: "POST", body: f})); stage({kind: "answer", reply: a, lang: asked, yes}); light(a.topic); $("q").value = ""; }
   catch (e) { stage({kind: "error", text: e.message}); }
   setBusy(false);
 }
@@ -361,7 +384,7 @@ $("lang").onchange = () => { lang = $("lang").value; words(); if (view && view.k
 // Nine more languages. Anything not translated there stays in English.
 fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of Object.entries(more)) {
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
-  T[code] = {...T.en, ...w, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d})};
+  T[code] = {...T.en, ...w, rule: T.en.rule, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d})};
   const o = el("option", w.name); o.value = code; o.lang = code; $("lang").append(o); } }).catch(() => {});
 // Only when the page runs from mine.py, on someone's own computer.
 fetch("/setup.json").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");

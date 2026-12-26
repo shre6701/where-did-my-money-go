@@ -59,7 +59,7 @@ def run(monkeypatch, tmp_path, capsys, choice, probability, *arguments):
         body = request.read()
         seen.append((request.url.path, body))
         if request.url.path == "/v2/systemone":
-            others = {t: (1 - probability) / 4 for t in ask.TOPICS if t != choice}
+            others = {t: (1 - probability) / (len(ask.TOPICS) - 1) for t in ask.TOPICS if t != choice}
             return httpx.Response(200, json={"model": "sarvam-prism", "usage": {"input_tokens": 9, "output_tokens": 0}, "answers": {
                 "topic": {"type": "choice", "choice": choice, "confidence": probability, "probabilities": {choice: probability, **others}}}})
         if request.url.path == "/speech-to-text":

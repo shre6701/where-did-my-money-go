@@ -1,0 +1,185 @@
+{
+ "holder": "Savitri Pillai",
+ "account": "XXXXXXXX5518",
+ "opening_balance": 21480.0,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N055009018*PENSION--",
+   "debit": 0.0,
+   "credit": 24600.0,
+   "balance": 46080.0
+  },
+  {
+   "date": "2026-09-04",
+   "description": "TO TRANSFER-UPI/DR/640055109009/BHAKTI TV/NMNA/bhaktitv.r/Mandate--",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 45981.0
+  },
+  {
+   "date": "2026-09-08",
+   "description": "TO TRANSFER-UPI/DR/640055209000/MEDPLUS N/NMNA/q71022984@/Payment--",
+   "debit": 640.0,
+   "credit": 0.0,
+   "balance": 45341.0
+  },
+  {
+   "date": "2026-09-13",
+   "description": "BIL/640055308991/BIJLI VITARAN--",
+   "debit": 720.0,
+   "credit": 0.0,
+   "balance": 44621.0
+  },
+  {
+   "date": "2026-09-17",
+   "description": "ATM WDL-ATM CASH 630117 MG ROAD KOCHI--",
+   "debit": 3000.0,
+   "credit": 0.0,
+   "balance": 41621.0
+  },
+  {
+   "date": "2026-09-24",
+   "description": "TO TRANSFER-UPI/DR/640055408982/KIRANA ST/NMNA/q55810273@/Payment--",
+   "debit": 1310.0,
+   "credit": 0.0,
+   "balance": 40311.0
+  },
+  {
+   "date": "2026-10-01",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N061110021*PENSION--",
+   "debit": 0.0,
+   "credit": 24600.0,
+   "balance": 64911.0
+  },
+  {
+   "date": "2026-10-04",
+   "description": "TO TRANSFER-UPI/DR/640061210012/BHAKTI TV/NMNA/bhaktitv.r/Mandate--",
+   "debit": 129.0,
+   "credit": 0.0,
+   "balance": 64782.0
+  },
+  {
+   "date": "2026-10-08",
+   "description": "TO TRANSFER-UPI/DR/640061310003/MEDPLUS N/NMNA/q71022984@/Payment--",
+   "debit": 815.0,
+   "credit": 0.0,
+   "balance": 63967.0
+  },
+  {
+   "date": "2026-10-13",
+   "description": "BIL/640061409994/BIJLI VITARAN--",
+   "debit": 655.0,
+   "credit": 0.0,
+   "balance": 63312.0
+  },
+  {
+   "date": "2026-10-16",
+   "description": "ATM WDL-ATM CASH 630288 MG ROAD KOCHI--",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 61312.0
+  },
+  {
+   "date": "2026-10-24",
+   "description": "TO TRANSFER-UPI/DR/640061509985/KIRANA ST/NMNA/q55810273@/Payment--",
+   "debit": 980.0,
+   "credit": 0.0,
+   "balance": 60332.0
+  },
+  {
+   "date": "2026-10-28",
+   "description": "SMS CHARGES--",
+   "debit": 17.7,
+   "credit": 0.0,
+   "balance": 60314.3
+  },
+  {
+   "date": "2026-11-01",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N067211024*PENSION--",
+   "debit": 0.0,
+   "credit": 24600.0,
+   "balance": 84914.3
+  },
+  {
+   "date": "2026-11-03",
+   "description": "ATM WDL-ATM CASH 630412 MG ROAD KOCHI--",
+   "debit": 2000.0,
+   "credit": 0.0,
+   "balance": 82914.3
+  },
+  {
+   "date": "2026-11-04",
+   "description": "TO TRANSFER-UPI/DR/640067311015/BHAKTI TV/NMNA/bhaktitv.r/Mandate--",
+   "debit": 129.0,
+   "credit": 0.0,
+   "balance": 82785.3
+  },
+  {
+   "date": "2026-11-08",
+   "description": "TO TRANSFER-UPI/DR/640067411006/MEDPLUS N/NMNA/q71022984@/Payment--",
+   "debit": 590.0,
+   "credit": 0.0,
+   "balance": 82195.3
+  },
+  {
+   "date": "2026-11-13",
+   "description": "BIL/640067510997/BIJLI VITARAN--",
+   "debit": 610.0,
+   "credit": 0.0,
+   "balance": 81585.3
+  },
+  {
+   "date": "2026-11-21",
+   "description": "BY TRANSFER-ATM REVERSAL 630412 MG ROAD KOCHI--",
+   "debit": 0.0,
+   "credit": 2000.0,
+   "balance": 83585.3
+  },
+  {
+   "date": "2026-11-24",
+   "description": "TO TRANSFER-UPI/DR/640067610988/KIRANA ST/NMNA/q55810273@/Payment--",
+   "debit": 1465.0,
+   "credit": 0.0,
+   "balance": 82120.3
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "Bhakti TV",
+   "payments": [
+    {
+     "date": "2026-09-04",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-10-04",
+     "amount": 129.0
+    },
+    {
+     "date": "2026-11-04",
+     "amount": 129.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [
+  {
+   "name": "SMS CHARGES--",
+   "date": "2026-10-28",
+   "amount": 17.7
+  }
+ ],
+ "owed": [
+  {
+   "kind": "cash",
+   "amount": 2000,
+   "paid": "2026-11-03",
+   "back": "2026-11-21",
+   "days": 18,
+   "owed": 1300
+  }
+ ]
+}

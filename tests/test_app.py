@@ -105,8 +105,8 @@ def test_the_page_keeps_its_guess_if_timing_fails(site, monkeypatch):
 
 def test_every_statement_on_the_page_has_a_pdf_and_a_picture_and_none_is_from_a_test_set(site):
     import re
-    ids = re.findall(r'"(m?\d\d)"', re.search(r"const KINDS = .*", site.get("/").text).group())
-    assert len(ids) == 13
+    ids = re.findall(r'"([mo]?\d\d)"', re.search(r"const KINDS = .*", site.get("/").text).group())
+    assert len(ids) == 16
     for i in ids:
         assert site.get(f"/statement/{i}.pdf").status_code == 200 and site.get(f"/preview/{i}.jpg").status_code == 200
     assert all("test" not in str(p) for p in web.STATEMENTS.values()) and site.get("/preview/99.jpg").status_code == 404
@@ -117,7 +117,7 @@ def test_the_page_words_are_complete(site):
     more = site.get("/words.json").json()
     assert {"en", "hi", *more} == set(PHRASES)
     for w in more.values():
-        assert len(w["months"]) == 12 and len(w["tries"]) == 4 and "{m}" in w["open"] and "{n}" in w["open"] and "{a}" in w["went"] and "{b}" in w["went"] and "{d}" in w["off"]
+        assert len(w["months"]) == 12 and len(w["tries"]) == 5 and "{m}" in w["late"] and "{d}" in w["late"] and "{m}" in w["mayowe"] and "{n}" in w["allowed"] and "{n}" in w["latedays"] and "{m}" in w["open"] and "{n}" in w["open"] and "{a}" in w["went"] and "{b}" in w["went"] and "{d}" in w["off"]
         assert w.keys() == more["bn"].keys()
 
 
@@ -151,3 +151,15 @@ def test_a_cancellation_message(site, monkeypatch):
     assert ask("My Bank").status_code == 404 and ask("Streamkaro Media", "xx").status_code == 422
     monkeypatch.setattr(web, "write_message", lambda *a: 1 / 0)
     assert ask("Khabar Plus News").status_code == 502
+
+
+def test_a_claim_letter(site, monkeypatch):
+    calls = []
+    monkeypatch.setattr(web, "write_claim", lambda c, rows, language, k: calls.append(c["owed"]) or "Please check.")
+    monkeypatch.setattr(web, "read_statement", lambda path, c: json.loads(path.with_suffix(".json").read_text(encoding="utf-8")))
+    case = site.get("/api/statement/o01").json()
+    assert case["summary"]["owed"][0]["owed"] == 1300 and sum("owed" in r["topics"] for r in case["rows"]) == 2
+    ask = lambda row, language="en", statement="o01": site.post("/api/claim", data={"statement": statement, "row": row, "language": language})
+    row = case["summary"]["owed"][0]["row"]
+    assert ask(row).json() == ask(row).json() == {"message": "Please check."} and calls == [1300]
+    assert ask(0).status_code == ask(row, statement="o03").status_code == 404 and ask(row, "xx").status_code == 422

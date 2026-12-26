@@ -30,15 +30,15 @@ Rules:
 - Reply with the message only."""
 
 
-def usable(text: str, language: str) -> bool:
+def usable(text: str, language: str, gaps: tuple = GAPS) -> bool:
     without_gaps = text
-    for gap in GAPS:
+    for gap in gaps:
         without_gaps = without_gaps.replace(gap, "")
     letters = [c for c in without_gaps if c.isalpha()]
     native = sum(bool(re.match(f"[{SCRIPTS[language]}]", c)) for c in letters) if language != "en" else len(letters)
-    return (all(gap in text for gap in GAPS) and not re.search(r"[{}\[\]\d@]", without_gaps)
+    return (all(gap in text for gap in gaps) and not re.search(r"[{}\[\]\d@]", without_gaps)
             and not re.search("चाहत[ाी]|करत[ाी] ह", text)  # Hindi that says whether the writer is a man or a woman
-            and 60 <= len(text) <= 1200 and native >= 0.5 * max(1, len(letters)))
+            and 60 <= len(text) <= 1500 and native >= 0.5 * max(1, len(letters)))
 
 
 def write_message(subscription: dict, language: str, client) -> str:

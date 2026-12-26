@@ -9,6 +9,10 @@ from ask import SURE_ENOUGH, choose_topic
 from voice import HERE, connect
 
 QUESTIONS = [
+    ("What does my bank owe me?", "owed", "en"),
+    ("The ATM gave no cash and the money came back late. Can I claim something?", "owed", "en"),
+    ("बैंक को मुझे कितने पैसे देने हैं?", "owed", "hi"),
+    ("ATM se cash nahi nikla tha, paisa late aaya, kya bank compensation dega?", "owed", "en"),
     ("What am I subscribed to?", "subscriptions", "en"),
     ("How much goes on autopay every month?", "subscriptions", "en"),
     ("मैं हर महीने किन चीज़ों के पैसे देता हूँ?", "subscriptions", "hi"),
@@ -33,7 +37,7 @@ QUESTIONS = [
 
 # The four suggested questions on the page, in the other nine languages
 for code, words in json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8")).items():
-    QUESTIONS += [(question, topic, code) for question, topic in zip(words["tries"], ("price_rises", "charges", "subscriptions", "stopped"))]
+    QUESTIONS += [(question, topic, code) for question, topic in zip(words["tries"], ("price_rises", "charges", "subscriptions", "stopped", "owed"))]
 
 
 def main():

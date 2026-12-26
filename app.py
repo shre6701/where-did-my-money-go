@@ -23,14 +23,16 @@ import lyrics
 from answers import answer, spoken_name
 from ask import SURE_ENOUGH, choose_topic
 from cancel import write_message
+from claim import write_claim
 from money import find_fees, find_subscriptions, is_charge, merchant
+from owed import find_late_returns
 from phrases import PHRASES
 from read_statement import read_statement
 from voice import FINAL_QUESTION, connect, dictate, listen, listen_words, speak
 
 HERE = Path(__file__).parent
-# 01 to 10 are the easy ones, m01 to m09 the messy ones. The test sets are not here.
-STATEMENTS = {prefix + p.stem[-2:]: p for prefix, folder in (("", "practice"), ("m", "messy_practice")) for p in sorted((HERE / "data" / folder).glob("*.pdf"))}
+# 01 to 10 are the easy ones, m01 to m09 the messy ones, o01 to o03 have money that came back. The test sets are not here.
+STATEMENTS = {prefix + p.stem[-2:]: p for prefix, folder in (("", "practice"), ("m", "messy_practice"), ("o", "owed_practice")) for p in sorted((HERE / "data" / folder).glob("*.pdf"))}
 PER_MINUTE, PER_DAY = 15, 200
 MAX_AUDIO = 2_000_000  # bytes. 30 seconds of the page's recording is about 1 MB
 log = logging.getLogger("uvicorn.error")
@@ -40,7 +42,7 @@ client = lru_cache(maxsize=1)(connect)
 reading, counting, asked = threading.Lock(), threading.Lock(), deque()
 clips = OrderedDict()  # answers waiting for their word times: id -> (wav, text, language)
 OWN, OWN_ALLOWED = {}, False  # only mine.py changes these
-messages = {}  # cancellation messages already written: (statement, company, language) -> text
+messages = {}  # letters already written: (statement, company or row, language) -> text
 
 
 def allow_question():
@@ -76,6 +78,8 @@ def mark(rows: list) -> list:
         if s["still_active"] and s["price_rise"]:
             found.append("price_rises")
         topics.update({p["row"]: found for p in s["payments"]})
+    late = {row for c in find_late_returns(rows) for row in (c["row"], c["back_row"])}
+    topics.update({row: ["owed"] for row in late})
     return [{**r, "topics": ["charges"] if is_charge(r) else topics.get(i, []), "name": spoken_name(merchant(r["description"]))}
             for i, r in enumerate(rows)]
 
@@ -86,7 +90,7 @@ def summary(rows: list) -> dict:
              "price_rise": s["price_rise"], "last": s["payments"][-1]["date"]} for s in find_subscriptions(rows)]
     subs.sort(key=lambda s: (not s["active"], -s["amounts"][-1]))
     fees = find_fees(rows)
-    return {"subscriptions": subs, "monthly": round(sum(s["amounts"][-1] for s in subs if s["active"]), 2),
+    return {"owed": find_late_returns(rows), "subscriptions": subs, "monthly": round(sum(s["amounts"][-1] for s in subs if s["active"]), 2),
             "charges": {"count": len(fees), "total": round(sum(f["amount"] for f in fees), 2)}}
 
 
@@ -209,12 +213,27 @@ def cancel(statement: str = Form(), company: str = Form(max_length=80), language
     subscription = next((s for s in find_subscriptions(rows_of(statement)) if s["still_active"] and spoken_name(s["merchant"]) == company), None)
     if subscription is None:
         raise HTTPException(404, "That isn't an active subscription on this statement.")
-    key = (statement, company, language)
+    return {"message": letter((statement, company, language), lambda: write_message(subscription, language, client()))}
+
+
+@app.post("/api/claim")
+def claim(statement: str = Form(), row: int = Form(), language: str = Form("en")):
+    """A letter to the bank to copy. The page only offers it after the person says the payment failed. Nothing is sent."""
+    if language not in PHRASES:
+        raise HTTPException(422, "That language isn't available.")
+    rows = rows_of(statement)
+    case = next((c for c in find_late_returns(rows) if c["row"] == row), None)
+    if case is None:
+        raise HTTPException(404, "That payment didn't come back late on this statement.")
+    return {"message": letter((statement, row, language), lambda: write_claim(case, rows, language, client()))}
+
+
+def letter(key: tuple, write) -> str:
     if key not in messages:
         allow_question()
         try:
-            messages[key] = write_message(subscription, language, client())
+            messages[key] = write()
         except Exception:
-            log.exception("writing a cancellation message")
+            log.exception("writing a letter")
             raise HTTPException(502, "Sarvam couldn't write this just now. Please try again.") from None
-    return {"message": messages[key]}
+    return messages[key]

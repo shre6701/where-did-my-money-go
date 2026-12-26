@@ -6,7 +6,7 @@
 
 Languages: en hi bn gu kn ml mr od pa ta te
 
-Sarvam Prism picks which of five topics the question is about. It writes no text and only sees the question, never
+Sarvam Prism picks which of six topics the question is about. It writes no text and only sees the question, never
 the statement. The answer itself comes from money.py.
 """
 import argparse
@@ -23,6 +23,7 @@ TOPICS = {
     "price_rises": "Which subscriptions got more expensive, have a higher price now, or changed price",
     "stopped": "Which subscriptions have stopped, ended or were cancelled",
     "charges": "Bank charges, fees or penalties, such as for a failed autopay or a low balance",
+    "owed": "Money the bank may owe the person: compensation, a claim, or a failed payment that was returned late",
     "other": "Anything else, such as salary, balance, shopping, advice or small talk",
 }
 SURE_ENOUGH = 0.6  # below this, ask again instead of answering the wrong question

@@ -1,4 +1,4 @@
-"""Keep what Sarvam read from the 19 practice statements in the repo, so the web page opens them at once.
+"""Keep what Sarvam read from the 22 practice statements in the repo, so the web page opens them at once.
 
     python save_readings.py
 
@@ -13,7 +13,7 @@ import read_statement as rs
 def main():
     client, total, copied = None, 0, 0
     rs.READINGS.mkdir(parents=True, exist_ok=True)
-    for folder in ("practice", "messy_practice"):
+    for folder in ("practice", "messy_practice", "owed_practice"):
         for pdf in sorted((rs.HERE / "data" / folder).glob("*.pdf")):
             target, content, total = rs.reading_file(pdf), pdf.read_bytes(), total + 1
             target.unlink(missing_ok=True)  # so the result comes from Sarvam, not from an older copy

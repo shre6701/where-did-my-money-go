@@ -1,0 +1,184 @@
+{
+ "holder": "Noor Jahan Sheikh",
+ "account": "XXXXXXXX8842",
+ "opening_balance": 11975.0,
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N055009018*PENSION--",
+   "debit": 0.0,
+   "credit": 24600.0,
+   "balance": 36575.0
+  },
+  {
+   "date": "2026-09-04",
+   "description": "TO TRANSFER-UPI/DR/660055109009/BHAKTI TV/NMNA/bhaktitv.r/Mandate--",
+   "debit": 99.0,
+   "credit": 0.0,
+   "balance": 36476.0
+  },
+  {
+   "date": "2026-09-08",
+   "description": "TO TRANSFER-UPI/DR/660055209000/MEDPLUS N/NMNA/q71022984@/Payment--",
+   "debit": 640.0,
+   "credit": 0.0,
+   "balance": 35836.0
+  },
+  {
+   "date": "2026-09-13",
+   "description": "BIL/660055308991/BIJLI VITARAN--",
+   "debit": 720.0,
+   "credit": 0.0,
+   "balance": 35116.0
+  },
+  {
+   "date": "2026-09-14",
+   "description": "ATM WDL-ATM CASH 820551 MG ROAD KOCHI--",
+   "debit": 1500.0,
+   "credit": 0.0,
+   "balance": 33616.0
+  },
+  {
+   "date": "2026-09-19",
+   "description": "BY TRANSFER-ATM REVERSAL 820551 MG ROAD KOCHI--",
+   "debit": 0.0,
+   "credit": 1500.0,
+   "balance": 35116.0
+  },
+  {
+   "date": "2026-09-24",
+   "description": "TO TRANSFER-UPI/DR/660055408982/KIRANA ST/NMNA/q55810273@/Payment--",
+   "debit": 1310.0,
+   "credit": 0.0,
+   "balance": 33806.0
+  },
+  {
+   "date": "2026-10-01",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N061110021*PENSION--",
+   "debit": 0.0,
+   "credit": 24600.0,
+   "balance": 58406.0
+  },
+  {
+   "date": "2026-10-04",
+   "description": "TO TRANSFER-UPI/DR/660061210012/BHAKTI TV/NMNA/bhaktitv.r/Mandate--",
+   "debit": 129.0,
+   "credit": 0.0,
+   "balance": 58277.0
+  },
+  {
+   "date": "2026-10-08",
+   "description": "TO TRANSFER-UPI/DR/660061310003/MEDPLUS N/NMNA/q71022984@/Payment--",
+   "debit": 815.0,
+   "credit": 0.0,
+   "balance": 57462.0
+  },
+  {
+   "date": "2026-10-09",
+   "description": "TO TRANSFER-UPI/DR/662700518842/GEETA STO/NMNA/q88120045@/Payment--",
+   "debit": 760.0,
+   "credit": 0.0,
+   "balance": 56702.0
+  },
+  {
+   "date": "2026-10-13",
+   "description": "BIL/660061409994/BIJLI VITARAN--",
+   "debit": 655.0,
+   "credit": 0.0,
+   "balance": 56047.0
+  },
+  {
+   "date": "2026-10-21",
+   "description": "BY TRANSFER-UPI/REV/662700518842/GEETA STO/NMNA--",
+   "debit": 0.0,
+   "credit": 760.0,
+   "balance": 56807.0
+  },
+  {
+   "date": "2026-10-22",
+   "description": "BY TRANSFER-TAT COMPENSATION 662700518842--",
+   "debit": 0.0,
+   "credit": 700.0,
+   "balance": 57507.0
+  },
+  {
+   "date": "2026-10-24",
+   "description": "TO TRANSFER-UPI/DR/660061509985/KIRANA ST/NMNA/q55810273@/Payment--",
+   "debit": 980.0,
+   "credit": 0.0,
+   "balance": 56527.0
+  },
+  {
+   "date": "2026-11-01",
+   "description": "BY TRANSFER-NEFT*NMNA0000113*N067211024*PENSION--",
+   "debit": 0.0,
+   "credit": 24600.0,
+   "balance": 81127.0
+  },
+  {
+   "date": "2026-11-02",
+   "description": "TO TRANSFER-UPI/DR/663000112093/YATRA BUS/NMNA/yatrabus@n/Ticket--",
+   "debit": 450.0,
+   "credit": 0.0,
+   "balance": 80677.0
+  },
+  {
+   "date": "2026-11-04",
+   "description": "TO TRANSFER-UPI/DR/660067311015/BHAKTI TV/NMNA/bhaktitv.r/Mandate--",
+   "debit": 129.0,
+   "credit": 0.0,
+   "balance": 80548.0
+  },
+  {
+   "date": "2026-11-08",
+   "description": "TO TRANSFER-UPI/DR/660067411006/MEDPLUS N/NMNA/q71022984@/Payment--",
+   "debit": 590.0,
+   "credit": 0.0,
+   "balance": 79958.0
+  },
+  {
+   "date": "2026-11-13",
+   "description": "BIL/660067510997/BIJLI VITARAN--",
+   "debit": 610.0,
+   "credit": 0.0,
+   "balance": 79348.0
+  },
+  {
+   "date": "2026-11-19",
+   "description": "BY TRANSFER-UPI/CR/663000112093/YATRA BUS/NMNA/CANCELLED--",
+   "debit": 0.0,
+   "credit": 450.0,
+   "balance": 79798.0
+  },
+  {
+   "date": "2026-11-24",
+   "description": "TO TRANSFER-UPI/DR/660067610988/KIRANA ST/NMNA/q55810273@/Payment--",
+   "debit": 1465.0,
+   "credit": 0.0,
+   "balance": 78333.0
+  }
+ ],
+ "subscriptions": [
+  {
+   "name": "Bhakti TV",
+   "payments": [
+    {
+     "date": "2026-09-04",
+     "amount": 99.0
+    },
+    {
+     "date": "2026-10-04",
+     "amount": 129.0
+    },
+    {
+     "date": "2026-11-04",
+     "amount": 129.0
+    }
+   ],
+   "price_rise": true,
+   "still_active": true
+  }
+ ],
+ "fees": [],
+ "owed": []
+}

@@ -33,7 +33,7 @@ from voice import FINAL_QUESTION, HERE, connect, dictate, listen, speak
 ORDER = ("price_rises", "charges", "subscriptions", "stopped")  # of the four suggested questions on the page
 CLEAN = {"en": ["Which subscriptions got more expensive?", "What did the bank charge me?", "What am I subscribed to?", "Has anything stopped charging me?"],
          "hi": ["कौन सा subscription महंगा हुआ?", "बैंक ने कितना charge लिया?", "मेरे कौन से subscription चल रहे हैं?", "कौन सा subscription बंद हो गया?"]}
-CLEAN |= {code: w["tries"] for code, w in json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8")).items()}
+CLEAN |= {code: w["tries"][:4] for code, w in json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8")).items()}
 CHANGED = {
     "en": ["Um, what did the bank, no sorry, which subscriptions got more expensive?", "Which subscriptions, uh, actually no, how much did the bank take in charges?",
            "Has anything stopped, wait, no, what am I, what am I subscribed to right now?", "What did the bank charge, sorry, I mean, has any subscription stopped charging me?",

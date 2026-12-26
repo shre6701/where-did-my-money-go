@@ -1,0 +1,87 @@
+"""Money that came back late: what counts, and above all what must not."""
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace as N
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import claim
+from answers import answer
+from owed import find_late_returns
+from phrases import PHRASES
+
+DATA = Path(__file__).parents[1] / "data"
+ROWS = json.loads((DATA / "owed_practice" / "statement_01.json").read_text(encoding="utf-8"))["transactions"]
+
+
+def row(date, text, debit=0.0, credit=0.0):
+    return {"date": date, "description": text, "debit": debit, "credit": credit, "balance": 0.0}
+
+
+OUT = row("2026-11-03", "ATW-524181XXXXXX4471-S1ANPU04-PUNE", 2000.0)
+
+
+def owed(*rows):
+    return [(c["days"], c["owed"]) for c in find_late_returns(list(rows))]
+
+
+@pytest.mark.parametrize("path", sorted(DATA.glob("*/*.json")), ids=lambda p: f"{p.parent.name}/{p.stem}")
+def test_every_statement_in_the_repo(path):
+    key = json.loads(path.read_text(encoding="utf-8"))
+    rows = key["result"]["transactions"] if "result" in key else key["transactions"]
+    if "owed" in key:
+        assert [{k: c[k] for k in ("kind", "amount", "paid", "back", "days", "owed")} for c in find_late_returns(rows)] == key["owed"]
+    elif "owed" not in path.stem and "result" not in key:
+        assert not find_late_returns(rows)
+
+
+@pytest.mark.parametrize("back, amount", [("2026-11-05", None), ("2026-11-08", None), ("2026-11-09", 100), ("2026-11-21", 1300)])
+def test_the_first_five_days_are_free(back, amount):
+    assert owed(OUT, row(back, "REV-ATW-524181XXXXXX4471-S1ANPU04-PUNE", credit=2000.0)) == ([(int(back[-2:]) - 3, amount)] if amount else [])
+
+
+@pytest.mark.parametrize("out, back", [
+    ("UPI-SAREE HOUSE-Q301@YBL-NMNA0YBLUPI-652990417716-PAYMENT", "REV-UPI-SAREE HOUSE-Q301@YBL-NMNA0YBLUPI-652990417716-PAYMENT"),
+    ("UPI/DR/652990417716/SAREE HOU/NMNA", "UPI/REVERSAL/652990417716"), ("POS 652990 TAZA MART", "RVSL POS 652990 TAZA MART"),
+    ("TO TRANSFER-UPI/DR/652990417716/SAREE HOU", "BY TRANSFER-UPI/REV/652990417716/SAREE HOU")])
+def test_ways_banks_write_a_return(out, back):
+    assert owed(row("2026-10-12", out, 1240.0), row("2026-10-26", back, credit=1240.0)) == [(14, 900)]
+
+
+@pytest.mark.parametrize("text, credit", [
+    ("UPI/CR/652990417716/SAREE HOU/REFUND", 1240.0), ("UPI/REV/652990417716/ORDER CANCELLED REFUND", 1240.0),  # the shop's own refund
+    ("UPI/REV/111111111111/OTHER", 1240.0), ("UPI/REV/652990417716", 1200.0),  # another payment, another amount
+    ("SAREE HOUSE 652990417716", 1240.0), ("REV SMS CHARGES 652990417716", 1240.0), ("IMPS REV 652990417716", 1240.0)])
+def test_what_must_not_become_a_claim(text, credit):
+    assert owed(row("2026-10-12", "UPI/DR/652990417716/SAREE HOU/NMNA", 1240.0), row("2026-10-26", text, credit=credit)) == []
+
+
+def test_what_the_bank_already_paid_is_taken_off():
+    back, paid = row("2026-11-21", "REV-" + OUT["description"], credit=2000.0), lambda n: row("2026-11-22", "TAT COMPENSATION", credit=n)
+    assert owed(OUT, back, paid(1300.0)) == [] and owed(OUT, back, paid(500.0)) == [(18, 800)]
+
+
+def test_two_withdrawals_that_look_the_same_give_the_smaller_amount():
+    assert owed(OUT, {**OUT, "date": "2026-11-10"}, row("2026-11-21", "REV-" + OUT["description"], credit=2000.0)) == [(11, 600)]
+
+
+@pytest.mark.parametrize("language", PHRASES)
+def test_the_answer_says_may_and_has_every_number(language):
+    text = answer("owed", ROWS, language)
+    assert all(x in text for x in ("₹2,000", "₹1,300", "18", "5")) and "{" not in text
+    assert "₹" not in answer("owed", [], language)
+
+
+LETTER = ("Dear team, {amount} was taken on {paid} but the ATM gave no cash, and it came back on {back}. Please check this transaction. "
+          "Under circular {rule}, please credit any compensation due, which I calculate as {owed}. Please reply in writing.")
+
+
+def test_the_letter_is_filled_in_by_python():
+    seen, left = [], [LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER]
+    client = N(chat=N(completions_v2=lambda **kw: seen.append(kw) or N(choices=[N(message=N(content=left.pop(0)))])))
+    text = claim.write_claim(find_late_returns(ROWS)[0], ROWS, "en", client)
+    assert len(seen) == 3 and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
+    assert "ATM REVERSAL 630412" in text and "₹5,000" not in text
+    assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # 105B never sees them

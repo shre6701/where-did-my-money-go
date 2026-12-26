@@ -5,6 +5,7 @@ from datetime import date
 
 from check_voice import indian
 from money import find_fees, find_subscriptions
+from owed import LIMIT, find_late_returns
 from phrases import PHRASES
 
 KINDS = {"RTN": 0, "RETURN": 0, "MIN BAL": 1, "AMB": 1, "DEBIT CARD": 2, "SMS": 3, "ALERT": 3}  # how a charge is written -> its place in "kinds"
@@ -50,4 +51,8 @@ def answer(topic: str, transactions: list, language: str = "en") -> str:
         kind = lambda f: words["kinds"][next((n for code, n in KINDS.items() if code in f["description"].upper()), 4)]
         items = join([words["fee"].format(amount=rupees(f["amount"]), kind=kind(f), day=day(f["date"], words)) for f in fees], words)
         return words["fees"].format(total=rupees(sum(f["amount"] for f in fees)), items=items) if fees else words["no_fees"]
+    if topic == "owed":
+        late = [words["owed"].format(amount=rupees(c["amount"]), paid=day(c["paid"], words), back=day(c["back"], words), days=c["days"], limit=LIMIT, owed=rupees(c["owed"]))
+                for c in find_late_returns(transactions)]
+        return " ".join(late[:2]) or words["no_owed"]
     return words["other"]

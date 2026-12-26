@@ -1,6 +1,10 @@
 # Where did my money go?
 
-Give it a bank statement PDF. It lists the subscriptions you are paying for, the ones that got more expensive, and the bank charges you may have missed. It is meant to tell you the answer out loud, in your language.
+**Your bank may owe you money, and your statement can show it.**
+
+In India, when a cash machine takes your money but gives no cash, the bank has 5 days to return it. After that it must pay you ₹100 for every day of delay, [without being asked](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0). The same goes for a failed UPI or card payment to a shop.
+
+This app reads a bank statement, even from a phone photo. It finds failed payments that came back late, counts the days, tells you out loud in 11 languages what you may be owed, and writes the letter to your bank. It also finds your subscriptions, the ones that got more expensive, and the bank's charges.
 
 Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 
@@ -11,6 +15,8 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Fake statements with an answer key | - | Done: 30 easy and 18 messy statements |
 | Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
+| Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements with correct rows. Not tried on a real person's statement |
+| Writing the letter to the bank | Sarvam 105B | Built and tested with stand-ins |
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
@@ -21,12 +27,26 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
+## What the bank may owe you
+
+`owed.py` looks for a payment and its return: the same amount, with the same reference number or the same text, and a word such as REVERSAL. It counts the days, takes off the 5 that RBI allows, and multiplies the rest by ₹100. If the bank already paid compensation, that is taken off too.
+
+A statement shows that money came back, not why. So the page asks first: "Did the cash never come out?" Only a yes shows an amount, and the wording stays "may owe you". A shop's refund, a cancelled order and a return on the fifth day are not counted, and there are tests for each.
+
+What it leaves out, on purpose:
+
+- **UPI payments to a person** have a shorter limit, 1 day. A statement doesn't say which kind a payment was, so all UPI payments get 5 days. The amount can be too low because of this, not too high.
+- **IMPS, NACH and wallets**, which have their own rules, and money that never came back.
+- **Whether the bank has another reason.** The dates on a statement can differ from the real ones. The letter asks the bank to check. It doesn't accuse anyone. This is not legal advice.
+
+Other tools may do something similar. We looked for one that reads an Indian statement, works out this amount and writes the letter, and didn't find one we could open and check.
+
 ## How it works
 
 1. Document AI reads the rows of the statement.
 2. Python checks that every balance follows from the row before. If one doesn't, something was misread.
-3. Python finds the subscriptions, price rises and charges.
-4. You ask a question. If it is not in English or Hindi, Sarvam Translate turns it into English first. Prism picks which of five topics it is about. If it is less than 60% sure, the app asks again instead of guessing.
+3. Python finds late returns, subscriptions, price rises and charges.
+4. You ask a question. If it is not in English or Hindi, Sarvam Translate turns it into English first. Prism picks which of six topics it is about. If it is less than 60% sure, the app asks again instead of guessing.
 5. Python fills in the answer, and Bulbul speaks it.
 
 On the web page, the words light up as they are spoken, like song lyrics. Saaras supplies the time of each word. Until those times arrive, the page uses a guess based on how long each word is.
@@ -138,6 +158,7 @@ Put your key in `.env`. That file is never uploaded to GitHub.
 | Final score | `python score.py --test` and `python score.py --messy --test` |
 | Open the web page | `uvicorn app:app --port 8000`, then go to http://localhost:8000 |
 | Save Sarvam's readings of the practice statements | `python save_readings.py` |
+| Write the letter to the bank | `python claim.py data/owed_practice/statement_01.pdf --language ta` |
 | Use your own statement, on your own computer | `python mine.py`, then go to http://localhost:8000 |
 | Ask a question | `python ask.py data/practice/statement_01.pdf "Which subscriptions got more expensive?"` |
 | Ask in another language | add `--language ta`, for example |
@@ -176,7 +197,7 @@ None of these folders go to GitHub, and they can be deleted at any time. To make
 
 ## Why the samples open quickly
 
-The free server forgets what it has read whenever it restarts, and Document AI needs 10 seconds or more for a statement. So `save_readings.py` puts what Sarvam really returned for the 19 practice statements in `data/readings`, mistakes included, and the page uses that. A statement whose file has changed, or that has no saved reading, is read by Sarvam live. Questions, answers and voices are always live, and so is a statement you upload yourself.
+The free server forgets what it has read whenever it restarts, and Document AI needs 10 seconds or more for a statement. So `save_readings.py` puts what Sarvam really returned for the 22 practice statements in `data/readings`, mistakes included, and the page uses that. A statement whose file has changed, or that has no saved reading, is read by Sarvam live. Questions, answers and voices are always live, and so is a statement you upload yourself.
 
 ## The web page
 

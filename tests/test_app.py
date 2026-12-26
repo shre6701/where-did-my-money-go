@@ -29,7 +29,7 @@ def site(monkeypatch):
 
 
 def test_the_page_and_the_pdf_open(site):
-    assert "Where did my money go?" in site.get("/").text
+    assert "Bakaya" in site.get("/").text
     assert site.get("/").headers["cache-control"] == "no-cache"
     assert site.get("/statement/01.pdf").content[:4] == b"%PDF"
     assert site.get("/statement/99.pdf").status_code == 404 and site.get("/api/statement/..%2f..%2f.env").status_code == 404

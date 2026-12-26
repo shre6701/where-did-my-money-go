@@ -1,12 +1,18 @@
-# Where did my money go?
+# Bakaya
 
-**Your bank may owe you money, and your statement can show it.**
+**What your bank owes you.**
+
+*Bakaya* means money that is still owed. Usually it's you who owes it. Sometimes it's your bank, and your statement can show it.
 
 In India, when a cash machine takes your money but gives no cash, the bank has 5 days to return it. After that it must pay you ₹100 for every day of delay, [without being asked](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0). The same goes for a failed UPI or card payment to a shop.
 
-This app reads a bank statement, even from a phone photo. It finds failed payments that came back late, counts the days, tells you out loud in 11 languages what you may be owed, and writes the letter to your bank. It also finds your subscriptions, the ones that got more expensive, and the bank's charges.
+**Why it matters.** RBI's ombudsman offices received 3,67,855 complaints in 2025-26, up 24% in a year ([Moneylife](https://www.moneylife.in/article/digital-payment-failures-and-loan-closure-woes-drive-rbi-ombudsman-complaints-to-368-lakh/82351.html)). Payments were the largest group in RBI's study of the complaints. Of those, about 23% were payments that failed after the money had left the account, and 16% were disputes over cash withdrawals. The rule exists, but you have to know about it, spot two lines weeks apart, count the days and write to the bank. This app does those four things.
 
-Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
+Bakaya reads a bank statement, even from a phone photo. It finds failed payments that came back late, counts the days, tells you out loud in 11 languages what you may be owed, and writes the letter to your bank. It also finds your subscriptions, the ones that got more expensive, and the bank's charges.
+
+Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026. Track: Save More Money. It started as "Where did my money go?", a subscription finder, which is why the repo and the link have that name.
+
+**Try it: https://where-did-my-money-go-lv99.onrender.com**
 
 **Status: the main feature works. The final score on the 20 test statements has not been run yet.**
 
@@ -17,6 +23,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
 | Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements that Sarvam read, one of them a phone photo. Not tried on a real person's statement |
 | Writing the letter to the bank | Sarvam 105B | Works on the live site. One letter in each of the 11 languages on 26 December, all with the right amounts and dates. Speakers of the languages have not checked the wording |
+| Checking the letter before you see it | Token Factory (Gemma 4) | A second model reads each letter to the bank and can ask for a new one. Tested with stand-ins |
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
@@ -35,7 +42,8 @@ A statement shows that money came back, not why. So the page asks first: "Did th
 
 What it leaves out, on purpose:
 
-- **UPI payments to a person** have a shorter limit, 1 day. A statement doesn't say which kind a payment was, so all UPI payments get 5 days. The amount can be too low because of this, not too high.
+- **UPI payments to a person** have a shorter limit, 1 day. A statement doesn't say which kind a payment was, so all UPI payments get 5 days. The amount can be too low because of this.
+- **Working days.** The rule says 5 days, but not whether they are calendar days or working days. This counts calendar days. A bank that counts working days would come to a smaller amount.
 - **IMPS, NACH and wallets**, which have their own rules, and money that never came back.
 - **Whether the bank has another reason.** The dates on a statement can differ from the real ones. The letter asks the bank to check. It doesn't accuse anyone. This is not legal advice.
 

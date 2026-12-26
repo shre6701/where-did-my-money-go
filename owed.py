@@ -8,7 +8,9 @@ money within 5 days of the payment. After that it must pay 100 rupees for each d
 What this can't know, so the page asks the person before it shows an amount:
 - A statement shows that money came back, not why.
 - UPI payments to a person have a shorter limit, 1 day. A statement doesn't say which kind it was, so this uses 5 days for
-  all of them. The amount can be too low because of that, but not too high.
+  all of them. The amount can be too low because of that.
+- The rule doesn't say whether the 5 days are calendar days or working days. This counts calendar days, so a bank that
+  counts working days would come to a smaller amount.
 - IMPS, NACH and wallets have other rules and are left out. So is money that never came back.
 """
 import re

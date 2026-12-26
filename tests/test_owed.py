@@ -78,13 +78,36 @@ LETTER = ("Dear team, {amount} was taken on {paid} but the ATM gave no cash, and
           "Under circular {rule}, please credit any compensation due, which I calculate as {owed}. Please reply in writing.")
 
 
+def talk(letters, reviews=()):
+    seen, letters, reviews = [], list(letters), list(reviews)
+
+    def reply(**kw):
+        seen.append(kw)
+        text = (reviews.pop(0) if reviews else "OK") if kw["model"] == "gemma4" else letters.pop(0)
+        if isinstance(text, Exception):
+            raise text
+        return N(choices=[N(message=N(content=text))])
+    return N(chat=N(completions_v2=reply)), seen
+
+
+CASE = find_late_returns(ROWS)[0]
+
+
 def test_the_letter_is_filled_in_by_python():
-    seen, left = [], [LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER[:-12], LETTER]
-    client = N(chat=N(completions_v2=lambda **kw: seen.append(kw) or N(choices=[N(message=N(content=left.pop(0)))])))
-    text = claim.write_claim(find_late_returns(ROWS)[0], ROWS, "en", client)
-    assert len(seen) == 4 and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
+    client, seen = talk([LETTER.replace("{owed}", "₹5,000"), LETTER + " Call 98765.", LETTER[:-12], LETTER])
+    text = claim.write_claim(CASE, ROWS, "en", client)
+    assert [k["model"] for k in seen] == ["sarvam-105b"] * 4 + ["gemma4"] and "₹1,300" in text and "3 November" in text and "21 November" in text and "629/02.01.014" in text and "{" not in text
     assert "ATM REVERSAL 630412" in text and "₹5,000" not in text
-    assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # 105B never sees them
+    assert not any(x in str(seen) for x in ("1,300", "2,000", "630412", "November"))  # neither model sees them
+
+
+def test_the_second_reader_can_ask_for_one_new_letter():
+    better = LETTER.replace("Dear team", "Dear manager")
+    assert "Dear manager" in claim.write_claim(CASE, ROWS, "en", talk([LETTER, better], ["NO, it repeats itself.", "OK"])[0])
+    assert "Dear team" in claim.write_claim(CASE, ROWS, "en", talk([LETTER, better], ["No.", "**NO**: odd."])[0])  # never keeps a person waiting
+    assert "Dear team" in claim.write_claim(CASE, ROWS, "en", talk([LETTER], [RuntimeError("busy")])[0])
+    with pytest.raises(RuntimeError):
+        claim.write_claim(CASE, ROWS, "en", talk(["bad"] * 4)[0])
 
 
 def test_english_left_in_another_language_is_noticed():

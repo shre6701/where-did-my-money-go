@@ -2,6 +2,8 @@
 
 **What your bank owes you.**
 
+![Bakaya showing that ₹2,000 came back 18 days late and the bank may owe ₹1,300, with each Hindi word lighting up as it is spoken](docs/demo.gif)
+
 *Bakaya* means money that is still owed. Usually it's you who owes it. Sometimes it's your bank, and your statement can show it.
 
 In India, when a cash machine takes your money but gives no cash, the bank has 5 days to return it. After that it must pay you ₹100 for every day of delay, [without being asked](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0). The same goes for a failed UPI or card payment to a shop.
@@ -14,7 +16,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026. Track: Save Mor
 
 **Try it: https://where-did-my-money-go-lv99.onrender.com**
 
-**[Watch it work (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ)**. The voice says: ₹2,000 left the account on 3 November and came back on 21 November, 18 days later. RBI gives the bank 5 days. If that payment failed, the bank may have to pay you ₹1,300. The statement is invented.
+**[Watch it with sound (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ)**. The voice says: ₹2,000 left the account on 3 November and came back on 21 November, 18 days later. RBI gives the bank 5 days. If that payment failed, the bank may have to pay you ₹1,300. The statement is invented.
 
 **Status: the main feature works. The final score on the 20 test statements has not been run yet.**
 
@@ -247,3 +249,7 @@ A second run gave the same four $ signs, now caught, so 86 of 90 passed. The rew
 - `check_translations.py` finds sentences that say the wrong thing. It can't tell whether a correct sentence sounds natural.
 - The voice check uses one AI to test another. A mismatch can be the listener's mistake, so failed clips are kept for a person to hear.
 - The test sentences in the nine languages other than English and Hindi have not been checked by someone who speaks them. If Saaras writes a number in words in one of those languages or in Hindi, the result is "unclear", not wrong.
+
+---
+
+<img src="docs/hackathon-card.png" width="480" alt="Sarvam Year-End Hackathon card: Shreyansh Agrawal, building Bakaya, Save More Money">

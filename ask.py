@@ -23,7 +23,7 @@ TOPICS = {
     "price_rises": "Which subscriptions got more expensive, have a higher price now, or changed price",
     "stopped": "Which subscriptions have stopped, ended or were cancelled",
     "charges": "Bank charges, fees or penalties, such as for a failed autopay or a low balance",
-    "owed": "Money the bank may owe the person: compensation, a claim, or a failed payment that was returned late",
+    "owed": "Money the bank owes the person, or has to give, pay or return to them, such as compensation or a claim for a failed payment that came back late",
     "other": "Anything else, such as salary, balance, shopping, advice or small talk",
 }
 SURE_ENOUGH = 0.6  # below this, ask again instead of answering the wrong question

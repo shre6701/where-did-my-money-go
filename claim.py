@@ -23,7 +23,8 @@ PROMPT = """Write a short, polite letter in {language} from a customer to their 
 
 Rules:
 - Use each of these exact texts at least once: {{amount}} for the money that was taken, {{paid}} for the day it was taken, {{back}} for the day it came back, {{owed}} for the compensation, {{rule}} for the RBI circular's number.
-- Write "RBI circular" just before {{rule}}, in {language} if it has a common word for circular. Say in a sentence of its own that {{owed}} is the customer's own calculation.
+- Write "RBI circular" just before {{rule}}, in {language} if it has a common word for circular. Say in a sentence of its own that by my calculation it comes to {{owed}}.
+- You are the customer. Write "my account" and "my calculation", never "the customer". Give each of the three requests its own sentence.
 - Do not write any digits, names, account numbers, phone numbers or email addresses, and do not leave other gaps. The customer has not given you any.
 - Ask, don't accuse. Do not threaten, and do not say the bank broke the law.
 - Do not show whether the customer is a man or a woman. Write requests such as "please check", never "I want".

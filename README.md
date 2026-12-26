@@ -15,8 +15,8 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026.
 | Fake statements with an answer key | - | Done: 30 easy and 18 messy statements |
 | Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
 | Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
-| Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements with correct rows. Not tried on a real person's statement |
-| Writing the letter to the bank | Sarvam 105B | Built and tested with stand-ins |
+| Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements that Sarvam read, one of them a phone photo. Not tried on a real person's statement |
+| Writing the letter to the bank | Sarvam 105B | Works on the live site. One letter in each of the 11 languages on 26 December, all with the right amounts and dates. Speakers of the languages have not checked the wording |
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |

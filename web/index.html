@@ -69,15 +69,6 @@ h1{font:800 24px/1.1 var(--display);margin:0;letter-spacing:-.01em}h1 span{font-
 .try button{min-height:44px;border:1px solid var(--line);border-radius:22px;background:none;padding:6px 18px;text-align:left;line-height:1.25}
 .try button:disabled{color:var(--soft)}
 
-.trail{margin:36px 0 0}
-.traillabel{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.traillabel p{margin:0;color:var(--soft);min-height:1.5em;font-variant-numeric:tabular-nums}
-.bars{position:relative;height:clamp(110px,16vw,168px);border-bottom:2px solid var(--line)}
-.bars i{position:absolute;bottom:0;border-radius:3px 3px 0 0;background:var(--quiet);transition:background-color .3s,opacity .3s;transition-delay:var(--d,0s)}
-.bars.on i{opacity:.55}.bars.on i.hit{background:var(--lit);opacity:1;z-index:1;min-width:4px}
-.months{display:grid;margin-top:8px;color:var(--soft)}
-.months span{min-width:0;overflow:hidden;white-space:nowrap;border-left:2px solid var(--line);padding-left:8px;margin-top:-8px;padding-top:8px}
-
 .cols{display:grid;gap:36px;margin-top:40px;grid-template-columns:minmax(0,1fr)}
 .subs{list-style:none;margin:14px 0 0;padding:0}
 .subs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
@@ -98,6 +89,7 @@ th:last-child,td:last-child{padding-right:16px;text-align:right;white-space:nowr
 td:nth-child(2){overflow-wrap:anywhere;font-size:15.5px}
 td.in{color:#8fe0b4}
 .dim td{color:#86a79b}
+.few tbody tr:not(.hit){display:none}#all{margin-top:12px}
 .dim .hit td{color:var(--text);background:color-mix(in srgb,var(--lit) 17%,var(--panel));font-weight:700}
 .dim .hit td:first-child{box-shadow:inset 5px 0 var(--lit)}
 .dim .hit td:last-child{color:var(--lit)}
@@ -129,7 +121,7 @@ dialog h2{margin:0 0 18px}dialog p{margin:16px 0 0;color:var(--soft);font-size:1
 .retry{height:44px;border:0;border-radius:22px;background:var(--gold);color:var(--on-gold);font-weight:700;padding:0 22px}
 
 @media(min-width:700px){.wrap{padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}header{margin-bottom:40px}.ask{max-width:780px}h1{font-size:26px}}
-@media(min-width:960px){.cols{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
 @media(max-width:480px){header .tools{width:100%}.tools select{flex:1;min-width:0}.tools select{padding:0 30px 0 14px;background-position:right 12px center}.ask input{padding-left:14px}th,td{padding-top:9px;padding-bottom:9px}td:nth-child(2){font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .lead{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
@@ -140,12 +132,26 @@ dialog h2{margin:0 0 18px}dialog p{margin:16px 0 0;color:var(--soft);font-size:1
 @keyframes sweep{from{transform:translateY(-100%)}to{transform:translateY(195%)}}
 @media(max-width:959px){.shot{order:-1}.shot:not(.reading){display:none}}
 @media(min-width:960px){.lead{grid-template-columns:minmax(0,1fr) 262px;gap:48px;align-items:start}.shot{height:350px}}
+.brand{color:inherit;text-decoration:none}
+body.home .app,body:not(.home) #home,body.home .tools select{display:none}
+.hero{display:grid;gap:32px}.hero h2{font-size:clamp(33px,5.6vw,60px);font-weight:800;line-height:1.1;letter-spacing:-.02em;max-width:17ch;text-wrap:balance}
+.hero>*{min-width:0}.hero h2{overflow-wrap:anywhere}@media(max-width:560px){#hero{font-size:30px}}
+.hero p{margin:18px 0 0;max-width:56ch;font-size:18.5px}.hero .soft{margin-top:12px;color:var(--soft);font-size:16px}
+.start{display:inline-grid;place-items:center;min-height:56px;margin-top:24px;padding:6px 30px;border-radius:28px;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:20px;text-decoration:none}
+.speak{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.speak button{min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:22px;background:none}.speak [aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
+.hero figure{margin:0;padding:20px;border-radius:18px;background:var(--panel);align-self:center}.hero figure img{display:block;width:100%;height:190px;object-fit:cover;object-position:top;border-radius:10px}
+.hero figcaption{margin-top:16px;font:700 22px/1.3 var(--display)}.hero figcaption b,.owes b{color:var(--gold)}.owes{display:block;margin-top:14px;font:700 22px/1.3 var(--display)}
+.how{display:grid;gap:22px 40px;margin:48px 0 0;padding:28px 0 0;border-top:1px solid var(--line);list-style:none;counter-reset:n}
+.how li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;font-size:18.5px}.how li::before{content:counter(n);font:800 28px/1.05 var(--display);color:var(--gold)}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}@media(min-width:960px){.hero{grid-template-columns:minmax(0,1fr) 420px;gap:64px}}
+.hero .daykey{display:flex;flex-wrap:wrap}
+.ms{color:var(--soft);margin:6px 0 0}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Bakaya <span>what your bank owes you</span></h1>
+  <h1><a class="brand" href="#">Bakaya</a> <span>what your bank owes you</span></h1>
   <div class="tools">
     <label class="vh" for="pick">Statement</label><select id="pick"></select>
     <label class="vh" for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select>
@@ -164,6 +170,12 @@ dialog h2{margin:0 0 18px}dialog p{margin:16px 0 0;color:var(--soft);font-size:1
   <div class="ends"><button id="mineno" type="button">Cancel</button><button class="gold" id="minego" disabled>Read my statement</button></div>
 </form></dialog>
 <main>
+<section id="home">
+  <div class="hero"><div><h2 id="hero"></h2><p id="why"></p><a class="start" id="start" href="#try"></a><p class="soft" id="safe"></p><div class="speak" id="speak" role="group" aria-label="Language"></div></div>
+    <figure><img src="/preview/o01.jpg" alt="A phone photo of a printed bank statement"><figcaption id="eg"></figcaption><div id="egdays"></div></figure></div>
+  <ol class="how"><li id="s1"></li><li id="s2"></li><li id="s3"></li></ol>
+</section>
+<div class="app">
 <div class="lead"><div>
 <section class="stage" id="stage" aria-live="polite"></section>
 <form class="ask" id="form">
@@ -176,28 +188,29 @@ dialog h2{margin:0 0 18px}dialog p{margin:16px 0 0;color:var(--soft);font-size:1
 <a class="shot" id="shot" target="_blank" rel="noopener"><img id="shotimg" alt=""><span id="shotname"></span></a>
 </div>
 <div id="found" class="hide">
-  <section class="trail"><div class="traillabel"><h2 id="tTrail"></h2><p id="read"></p></div>
-    <div class="bars" id="bars" aria-hidden="true"></div><div class="months" id="months" aria-hidden="true"></div></section>
   <div class="cols">
-    <section><h2 id="tSubs"></h2><ul class="subs" id="subs"></ul></section>
     <section><div class="rowhead"><h2 id="tRows"></h2><a id="pdf" target="_blank" rel="noopener"></a></div>
-      <div class="scroll" id="scroll" tabindex="0" role="region" aria-labelledby="tRows"><table id="table"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div></section>
+      <div class="scroll" id="scroll" tabindex="0" role="region" aria-labelledby="tRows"><table id="table"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div><button class="small" id="all" type="button"></button></section>
+    <section><h2 id="tSubs"></h2><p class="ms" id="monthly"></p><ul class="subs" id="subs"></ul></section>
   </div>
+</div>
 </div>
 </main>
 <footer id="foot"></footer>
 </div>
 <script>
 const $ = id => document.getElementById(id), T = {
-  en: {ph:"Ask a question", rec:"Record your question", stop:"Stop and send", reading:"Sarvam is reading the statement.", wait:"The first time can take up to a minute.", thinking:"Checking the rows",
+  en: {hero:"Did your money come back late? Your bank may owe you.", why:"If an ATM takes your money but gives no cash, the bank has 5 days to put it back. After that, the RBI rule says ₹100 for every extra day. Bakaya finds this in a bank statement and tells you in your language.", start:"Try a sample statement", s1:"Show it a bank statement. A PDF or a phone photo works.", s2:"It finds money that came back late, subscriptions that went up, and bank charges.", s3:"Hear the answer in your language, and get a letter to send to the bank.", sample:"The sample is made up, so nothing here is anyone's real account.", proof:"The payments behind this answer", all:"Show all {n} rows",
+    ph:"Ask a question", rec:"Record your question", stop:"Stop and send", reading:"Sarvam is reading the statement.", wait:"The first time can take up to a minute.", thinking:"Checking the rows",
     listening:"Listening. Tap the microphone again to send.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", late:"{m} came back {d} days later.", askcash:"Did the cash never come out?", askpay:"Did this payment fail?", yes:"Yes", no:"No", mayowe:"Your bank may owe you {m}.", claim:"Write my claim", allowed:"{n} days allowed", latedays:"{n} days late × ₹100", rule:"Read the RBI rule", retry:"Try again", novoice:"The voice isn't available right now.",
-    open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", trail:"Payments, month by month", kinds:{photo:"Phone photo", scan:"Scan", clean:"Clean PDF"}, see:"Open the original", hover:"Taller bars are bigger payments", subs:"What keeps charging you", rows:"The statement", pdf:"Open the PDF",
+    open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", kinds:{photo:"Phone photo", scan:"Scan", clean:"Clean PDF"}, see:"Open the original", subs:"What keeps charging you", pdf:"Open the PDF",
     head:["Date","Description","Amount"], went:(a,b)=>`Went up from ${a} to ${b}`, same:"Same price every month", less:(a,b)=>`Went down from ${a} to ${b}`, off:d=>`No payment since ${d}`, fee:n=>`${n} bank charge${n>1?"s":""}`, feem:"Taken by the bank in this statement",
     tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?","What does my bank owe me?"],
     foot:"The bank, the companies and the people are invented, and you can't upload your own statement to this demo. Sarvam read these sample PDFs earlier. It works out your question and speaks the answer live. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."},
-  hi: {ph:"सवाल पूछें", rec:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", reading:"Sarvam statement पढ़ रहा है।", wait:"पहली बार में एक मिनट तक लग सकता है।", thinking:"Statement देख रहे हैं",
+  hi: {hero:"पैसे देर से वापस आए? बैंक को आपको पैसे देने पड़ सकते हैं।", why:"ATM से cash न निकले और पैसे कट जाएँ, तो बैंक के पास उन्हें लौटाने के लिए 5 दिन होते हैं। उसके बाद RBI के नियम से हर दिन के ₹100 बनते हैं। Bakaya यह आपके bank statement में ढूँढता है और आपकी भाषा में बताता है।", start:"नमूना statement आज़माएँ", s1:"Bank statement दिखाएँ। PDF या फ़ोन की फ़ोटो, दोनों चलेंगे।", s2:"यह देर से लौटे पैसे, महंगे हुए subscription और बैंक के charge ढूँढता है।", s3:"जवाब अपनी भाषा में सुनें और बैंक को भेजने के लिए चिट्ठी पाएँ।", sample:"यह नमूना काल्पनिक है, किसी का असली खाता नहीं।", proof:"यह जवाब इन भुगतानों से आया", all:"सभी {n} पंक्तियाँ दिखाएँ",
+    ph:"सवाल पूछें", rec:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", reading:"Sarvam statement पढ़ रहा है।", wait:"पहली बार में एक मिनट तक लग सकता है।", thinking:"Statement देख रहे हैं",
     listening:"सुन रहे हैं। भेजने के लिए माइक फिर दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", late:"{m} वापस आए, {d} दिन बाद।", askcash:"क्या ATM से cash निकला ही नहीं था?", askpay:"क्या यह payment फेल हुआ था?", yes:"हाँ", no:"नहीं", mayowe:"बैंक को आपको {m} देने पड़ सकते हैं।", claim:"मेरा claim लिखें", allowed:"{n} दिन की छूट", latedays:"{n} दिन देर × ₹100", rule:"RBI का नियम पढ़ें", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
-    open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", trail:"हर महीने के भुगतान", kinds:{photo:"फ़ोन की फ़ोटो", scan:"स्कैन", clean:"साफ़ PDF"}, see:"असली PDF खोलें", hover:"जितनी ऊँची पट्टी, उतना बड़ा भुगतान", subs:"जो बार-बार पैसे लेते हैं", rows:"Bank statement", pdf:"PDF खोलें",
+    open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", kinds:{photo:"फ़ोन की फ़ोटो", scan:"स्कैन", clean:"साफ़ PDF"}, see:"असली PDF खोलें", subs:"जो बार-बार पैसे लेते हैं", pdf:"PDF खोलें",
     head:["तारीख","विवरण","राशि"], went:(a,b)=>`${a} से बढ़कर ${b}`, same:"हर महीने एक ही कीमत", less:(a,b)=>`${a} से घटकर ${b}`, off:d=>`${d} के बाद कोई भुगतान नहीं`, fee:n=>`${n} बैंक charge`, feem:"इस statement में बैंक ने लिए",
     tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?","बैंक को मुझे कितने पैसे देने हैं?"],
     foot:"बैंक, कंपनियाँ और लोग सब काल्पनिक हैं, और इस demo में आप अपना statement upload नहीं कर सकते। Sarvam ने ये नमूने पहले पढ़े हैं। सवाल समझना और बोलना अभी होता है। जोड़ Python करता है, इसलिए AI कोई राशि अपने मन से नहीं बनाता। आवाज़ AI की है।"}};
@@ -274,14 +287,25 @@ function stage(v) {
     if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
     u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice); if (v.yes == null) u.append(el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.english && v.lang !== "en") u.append(inEnglish(a.english));
     out.push(el("p", a.question, "you"), said, lyric.box, u); if (v.yes != null && a.topic === "owed") out.push(claimer(data.summary.owed[v.yes])); }
+  if (["late", "open"].includes(v.kind) && $("pick").value !== own?.id) out.unshift(el("p", t.sample, "you"));
   s.replaceChildren(...out);
 }
+// The first page: what this is, before any statement. The example is the same one the sample shows.
+let met = false;
+function home() {
+  const t = T[lang], eg = {days: 18, late: 13, owed: 1300}, owes = el("span", null, "owes"), bits = parts(t.mayowe, money(eg.owed)); owes.append(...bits);
+  for (const [id, k] of [["hero", "hero"], ["why", "why"], ["start", "start"], ["safe", "sample"], ["s1", "s1"], ["s2", "s2"], ["s3", "s3"]]) $(id).replaceChildren(el("span", t[k]));
+  $("eg").replaceChildren(...parts(t.late, money(2000), {d: eg.days})); $("egdays").replaceChildren(strip(eg, bits[1], !met), owes); met = true;
+  $("speak").replaceChildren(...[...$("lang").options].map(o => { const b = el("button", o.textContent); b.type = "button"; b.lang = o.value; b.setAttribute("aria-pressed", o.value === lang); b.onclick = () => { $("lang").value = o.value; $("lang").onchange(); $("speak").querySelector("[aria-pressed=true]").focus(); }; return b; }));
+}
+function show() { document.body.classList.toggle("home", location.hash !== "#try"); hush(); scrollTo(0, 0); }
+addEventListener("hashchange", show);
 function words() {
   const t = T[lang]; document.documentElement.lang = lang; $("q").placeholder = t.ph; $("mic").innerHTML = rec ? STOP : MIC; $("mic").setAttribute("aria-label", rec ? t.stop : t.rec); $("mic").title = rec ? t.stop : t.rec;
-  $("tTrail").textContent = t.trail; $("tSubs").textContent = t.subs; $("tRows").textContent = t.rows; $("pdf").textContent = t.pdf; $("read").textContent = t.hover; $("foot").textContent = t.foot;
+  $("tSubs").textContent = t.subs; $("tRows").textContent = t.proof; $("pdf").textContent = t.pdf; $("foot").textContent = t.foot;
   $("head").replaceChildren(...t.head.map(h => { const c = el("th", h); c.scope = "col"; return c; }));
   $("try").replaceChildren(...[t.tries[4], ...t.tries.slice(0, 4)].map(q => { const li = el("li"), b = el("button", q); b.type = "button"; b.onclick = () => { $("q").value = ""; send({question: q}); }; li.append(b); return li; }));
-  const chosen = $("pick").value || "o01";
+  home(); const chosen = $("pick").value || "o01";
   $("pick").replaceChildren(...Object.entries(KINDS).flatMap(([kind, ids]) => ids.map((id, i) => { const o = el("option", `${t.kinds[kind]} ${i + 1}`); o.value = id; return o; })));
   if (own) { const o = el("option", "My statement"); o.value = own.id; $("pick").prepend(o); }
   $("pick").value = chosen; if (!$("pick").value) $("pick").value = own.id; label(); if (data) draw(); setBusy(busy);
@@ -289,17 +313,10 @@ function words() {
 function draw() {
   const t = T[lang], {rows, summary} = data;
   $("body").replaceChildren(...rows.map(r => { const tr = el("tr"); tr.append(el("td", day(r.date)), el("td", r.description), el("td", r.credit ? "+" + money(r.credit) : money(r.debit), r.credit ? "in" : "")); return tr; }));
-  // One slot per day. Two payments on one day stand side by side. Heights use a square root, or rent would flatten everything else.
-  const paid = rows.map((r, i) => ({...r, i, t: Date.parse(r.date)})).filter(r => r.debit && !isNaN(r.t)), first = new Date(Math.min(...paid.map(r => r.t))), last = new Date(Math.max(...paid.map(r => r.t)));
-  const from = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1), to = Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 1), days = (to - from) / 864e5, top = Math.sqrt(Math.max(...paid.map(r => r.debit))), slot = 100 / days, perDay = {};
-  for (const r of paid) (perDay[r.date] ||= []).push(r);
-  $("bars").replaceChildren(...paid.map(r => { const same = perDay[r.date], w = slot * .82 / same.length, b = el("i"), at = (r.t - from) / 864e5 * slot; b.dataset.i = r.i;
-    b.style.cssText = `left:${at + same.indexOf(r) * w}%;width:${w * .9}%;height:${Math.max(5, Math.sqrt(r.debit) / top * 100)}%;--d:${(at / 100 * .5).toFixed(2)}s`; return b; }));
-  const months = []; for (let m = from; m < to;) { const d = new Date(m), next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); months.push([T[lang].months?.[d.getUTCMonth()] ?? d.toLocaleDateString(LOCALE(), {month: innerWidth < 600 ? "short" : "long", timeZone: "UTC"}), (next - m) / 864e5]); m = next; }
-  $("months").style.gridTemplateColumns = months.map(m => m[1] + "fr").join(" "); $("months").replaceChildren(...months.map(m => el("span", m[0])));
   const items = summary.subscriptions.map(s => { const li = el("li", null, s.active ? "" : "off"), a = s.amounts, z = a.at(-1), up = s.price_rise;
     li.append(el("span", s.name, "n"), el("span", money(z), "a"), el("span", !s.active ? t.off(day(s.last)) : up ? t.went(money(a[0]), money(z)) : z < a[0] ? t.less(money(a[0]), money(z)) : t.same, "m" + (up && s.active ? " up" : ""))); if (s.active) li.append(canceller(s.name)); return li; });
   if (summary.charges.count) { const li = el("li", null, "fee"); li.append(el("span", t.fee(summary.charges.count), "n"), el("span", money(summary.charges.total), "a"), el("span", t.feem, "m")); items.push(li); }
+  const n = summary.subscriptions.filter(x => x.active).length; $("monthly").textContent = n ? t.open(money(summary.monthly), n).join("") : "";
   $("subs").replaceChildren(...items); light(topic, false);
 }
 // A button that turns into a letter to copy: a cancellation, or a claim.
@@ -329,8 +346,8 @@ function light(which, move = true) {
   topic = which; document.documentElement.style.setProperty("--lit", COLOUR[which] || "var(--gold)");
   const hit = data.rows.map(r => r.topics.includes(which)), any = hit.includes(true), trs = $("body").rows; let first = null;
   hit.forEach((h, i) => { trs[i].className = h ? "hit" : ""; if (h && !first) first = trs[i]; });
-  for (const b of $("bars").children) b.className = hit[b.dataset.i] ? "hit" : "";
-  $("table").className = any ? "dim" : ""; $("bars").className = "bars" + (any ? " on" : "");
+  $("table").className = any ? "dim few" : "few"; $("scroll").classList.toggle("hide", !any);  // only the rows behind the answer, until someone asks for the rest
+  $("all").textContent = T[lang].all.replace("{n}", hit.length); $("all").classList.toggle("hide", !hit.includes(false));
   if (move) $("scroll").scrollTop = first ? Math.max(0, first.offsetTop - 90) : 0;
 }
 async function reply(r) { let j = null; try { j = await r.json(); } catch {}
@@ -379,15 +396,14 @@ $("mic").onclick = async () => {
     try { await send({audio: await toWav(new Blob(parts, {type}))}); } catch { stage({kind: "error", text: "That recording didn't work. Please try again."}); } };
   rec.start(); $("mic").classList.add("on"); busy = true; stage({kind: "listening"}); words();
 };
-$("bars").onpointermove = $("bars").onpointerdown = e => { const i = e.target.dataset?.i, r = i && data?.rows[i]; $("read").textContent = r ? `${day(r.date)}  ${r.name}  ${money(r.debit)}` : T[lang].hover; };
-$("bars").onpointerleave = () => $("read").textContent = T[lang].hover;
+$("all").onclick = () => { $("table").classList.remove("few"); $("scroll").classList.remove("hide"); $("all").classList.add("hide"); $("scroll").focus({preventScroll: true}); };
 $("form").onsubmit = e => { e.preventDefault(); $("q").blur(); send({question: $("q").value}); };
 $("lang").onchange = () => { lang = $("lang").value; words(); if (view && view.kind !== "answer") stage(view); };
 // Nine more languages. Anything not translated there stays in English.
 fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of Object.entries(more)) {
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
   T[code] = {...T.en, ...w, rule: T.en.rule, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d})};
-  const o = el("option", w.name); o.value = code; o.lang = code; $("lang").append(o); } }).catch(() => {});
+  const o = el("option", w.name); o.value = code; o.lang = code; $("lang").append(o); } home(); }).catch(() => {});
 // Only when the page runs from mine.py, on someone's own computer.
 fetch("/setup.json").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");
   T.en.foot = "This page runs on your own computer. Sarvam reads the statement, works out the question and speaks. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."; T.hi.foot = "यह page आपके अपने computer पर चल रहा है। Sarvam statement पढ़ता है, सवाल समझता है और बोलता है। जोड़ Python करता है। आवाज़ AI की है।"; for (const c in T) if (c !== "hi") T[c].foot = T.en.foot; $("foot").textContent = T[lang].foot; }).catch(() => {});
@@ -406,11 +422,11 @@ for (const [on, over] of [["dragover", true], ["dragleave", false], ["drop", fal
 $("own").onclick = () => { $("mineform").reset(); showPass(false); chosen(); $("mine").showModal(); }; $("mineno").onclick = () => $("mine").close();
 $("mineform").onsubmit = async e => {
   e.preventDefault(); const f = new FormData(); f.append("file", $("minefile").files[0]); f.append("password", $("minepass").value); wrong(); $("minego").disabled = true; $("minego").textContent = "Opening the file";
-  try { const r = await reply(await fetch("/api/mine", {method: "POST", body: f})); own = {id: r.id}; $("mineform").reset(); $("mine").close(); words(); $("pick").value = own.id; load(); }
+  try { const r = await reply(await fetch("/api/mine", {method: "POST", body: f})); own = {id: r.id}; $("mineform").reset(); $("mine").close(); words(); $("pick").value = own.id; location.hash = "try"; load(); }
   catch (x) { wrong(x.message); if (x.status === 423) { $("passbox").classList.remove("hide"); $("minepass").select(); } }
   finally { $("minego").disabled = false; $("minego").textContent = "Read my statement"; }
 };
-$("pick").onchange = load; words(); load();
+$("pick").onchange = load; show(); words(); load();
 </script>
 </body>
 </html>

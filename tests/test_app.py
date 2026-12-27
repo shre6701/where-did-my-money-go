@@ -169,3 +169,10 @@ def test_a_button_that_knows_its_topic_does_not_ask_prism(site, monkeypatch):
     monkeypatch.setattr(web, "choose_topic", lambda *a: 1 / 0)
     ask = lambda known: site.post("/api/ask", data={"statement": "01", "question": "a", "known": known})
     assert ask("charges").json()["topic"] == "charges" and ask("made up").status_code == 502
+
+
+def test_a_new_visitor_sees_what_it_is_first(site):
+    page = site.get("/").text
+    assert page.index('id="home"') < page.index('id="stage"') and 'href="#try"' in page
+    for w in site.get("/words.json").json().values():
+        assert all(w[k] for k in ("hero", "why", "start", "s1", "s2", "s3", "sample", "proof")) and "{n}" in w["all"] and "₹100" in w["why"] and "5" in w["why"]

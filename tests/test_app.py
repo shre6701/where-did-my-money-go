@@ -175,4 +175,4 @@ def test_a_new_visitor_sees_what_it_is_first(site):
     page = site.get("/").text
     assert page.index('id="home"') < page.index('id="stage"') and 'href="#try"' in page
     for w in site.get("/words.json").json().values():
-        assert all(w[k] for k in ("hero", "why", "start", "s1", "s2", "s3", "sample", "proof")) and "{n}" in w["all"] and "₹100" in w["why"] and "5" in w["why"]
+        assert all(w[k] for k in ("hero", "why", "start", "s1", "s2", "s3", "sample", "proof")) and "{n}" in w["all"] and "{n}" in w["fee"] and "{p}" in w["sure"] and "₹100" in w["why"] and "5" in w["why"]

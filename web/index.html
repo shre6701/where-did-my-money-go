@@ -402,7 +402,7 @@ $("lang").onchange = () => { lang = $("lang").value; words(); if (view && view.k
 // Nine more languages. Anything not translated there stays in English.
 fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of Object.entries(more)) {
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
-  T[code] = {...T.en, ...w, rule: T.en.rule, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d})};
+  T[code] = {...T.en, ...w, rule: T.en.rule, open: (m, n) => [m, fill(w.open.replace("{m}", ""), {n})], went: (a, b) => fill(w.went, {a, b}), off: d => fill(w.off, {d}), fee: n => fill(w.fee, {n})};
   const o = el("option", w.name); o.value = code; o.lang = code; $("lang").append(o); } home(); }).catch(() => {});
 // Only when the page runs from mine.py, on someone's own computer.
 fetch("/setup.json").then(r => r.json()).then(h => { if (!h.own) return; $("own").classList.remove("hide");

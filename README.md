@@ -2,7 +2,7 @@
 
 **What your bank owes you.**
 
-![Bakaya showing that ₹2,000 came back 18 days late and the bank may owe ₹1,300, with each Hindi word lighting up as it is spoken](docs/demo.gif)
+![Bakaya showing that ₹2,000 came back 18 days late and the bank may owe ₹1,300, then saying it in Gujarati with each word lighting up as it is spoken](docs/demo.gif)
 
 *Bakaya* means money that is still owed. Usually it's you who owes it. Sometimes it's your bank, and your statement can show it.
 

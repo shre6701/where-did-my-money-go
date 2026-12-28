@@ -202,14 +202,14 @@ body.home .app,body:not(.home) #home,body.home .tools select{display:none}
 const $ = id => document.getElementById(id), T = {
   en: {hero:"Did your money come back late? Your bank may owe you.", why:"If an ATM takes your money but gives no cash, the bank has 5 days to put it back. After that, the RBI rule says ₹100 for every extra day. Bakaya finds this in a bank statement and tells you in your language.", start:"Try a sample statement", s1:"Show it a bank statement. A PDF or a phone photo works.", s2:"It finds money that came back late, subscriptions that went up, and bank charges.", s3:"Hear the answer in your language, and get a letter to send to the bank.", sample:"The sample is made up, so nothing here is anyone's real account.", proof:"The payments behind this answer", all:"Show all {n} rows",
     ph:"Ask a question", rec:"Record your question", stop:"Stop and send", reading:"Sarvam is reading the statement.", wait:"The first time can take up to a minute.", thinking:"Checking the rows",
-    listening:"Listening. Tap the microphone again to send.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", late:"{m} came back {d} days later.", askcash:"Did the cash never come out?", askpay:"Did this payment fail?", yes:"Yes", no:"No", mayowe:"Your bank may owe you {m}.", claim:"Write my claim", allowed:"{n} days allowed", latedays:"{n} days late × ₹100", rule:"Read the RBI rule", retry:"Try again", novoice:"The voice isn't available right now.",
+    listening:"Listening. It sends when you stop talking, or tap the microphone.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", late:"{m} came back {d} days later.", askcash:"Did the cash never come out?", askpay:"Did this payment fail?", yes:"Yes", no:"No", mayowe:"Your bank may owe you {m}.", claim:"Write my claim", allowed:"{n} days allowed", latedays:"{n} days late × ₹100", rule:"Read the RBI rule", retry:"Try again", novoice:"The voice isn't available right now.",
     open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", kinds:{photo:"Phone photo", scan:"Scan", clean:"Clean PDF"}, see:"Open the original", subs:"What keeps charging you", pdf:"Open the PDF",
     head:["Date","Description","Amount"], went:(a,b)=>`Went up from ${a} to ${b}`, same:"Same price every month", less:(a,b)=>`Went down from ${a} to ${b}`, off:d=>`No payment since ${d}`, fee:n=>`${n} bank charge${n>1?"s":""}`, feem:"Taken by the bank in this statement",
     tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?","What does my bank owe me?"],
     foot:"The bank, the companies and the people are invented, and you can't upload your own statement to this demo. Sarvam read these sample PDFs earlier. It works out your question and speaks the answer live. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."},
   hi: {hero:"पैसे देर से वापस आए? बैंक को आपको पैसे देने पड़ सकते हैं।", why:"ATM से cash न निकले और पैसे कट जाएँ, तो बैंक के पास उन्हें लौटाने के लिए 5 दिन होते हैं। उसके बाद RBI के नियम से हर दिन के ₹100 बनते हैं। Bakaya यह आपके bank statement में ढूँढता है और आपकी भाषा में बताता है।", start:"नमूना statement आज़माएँ", s1:"Bank statement दिखाएँ। PDF या फ़ोन की फ़ोटो, दोनों चलेंगे।", s2:"यह देर से लौटे पैसे, महंगे हुए subscription और बैंक के charge ढूँढता है।", s3:"जवाब अपनी भाषा में सुनें और बैंक को भेजने के लिए चिट्ठी पाएँ।", sample:"यह नमूना काल्पनिक है, किसी का असली खाता नहीं।", proof:"यह जवाब इन भुगतानों से आया", all:"सभी {n} पंक्तियाँ दिखाएँ",
     ph:"सवाल पूछें", rec:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", reading:"Sarvam statement पढ़ रहा है।", wait:"पहली बार में एक मिनट तक लग सकता है।", thinking:"Statement देख रहे हैं",
-    listening:"सुन रहे हैं। भेजने के लिए माइक फिर दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", late:"{m} वापस आए, {d} दिन बाद।", askcash:"क्या ATM से cash निकला ही नहीं था?", askpay:"क्या यह payment फेल हुआ था?", yes:"हाँ", no:"नहीं", mayowe:"बैंक को आपको {m} देने पड़ सकते हैं।", claim:"मेरा claim लिखें", allowed:"{n} दिन की छूट", latedays:"{n} दिन देर × ₹100", rule:"RBI का नियम पढ़ें", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
+    listening:"सुन रहे हैं। बोलना बंद करते ही भेज देंगे, या माइक दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", late:"{m} वापस आए, {d} दिन बाद।", askcash:"क्या ATM से cash निकला ही नहीं था?", askpay:"क्या यह payment फेल हुआ था?", yes:"हाँ", no:"नहीं", mayowe:"बैंक को आपको {m} देने पड़ सकते हैं।", claim:"मेरा claim लिखें", allowed:"{n} दिन की छूट", latedays:"{n} दिन देर × ₹100", rule:"RBI का नियम पढ़ें", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
     open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", kinds:{photo:"फ़ोन की फ़ोटो", scan:"स्कैन", clean:"साफ़ PDF"}, see:"असली PDF खोलें", subs:"जो बार-बार पैसे लेते हैं", pdf:"PDF खोलें",
     head:["तारीख","विवरण","राशि"], went:(a,b)=>`${a} से बढ़कर ${b}`, same:"हर महीने एक ही कीमत", less:(a,b)=>`${a} से घटकर ${b}`, off:d=>`${d} के बाद कोई भुगतान नहीं`, fee:n=>`${n} बैंक charge`, feem:"इस statement में बैंक ने लिए",
     tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?","बैंक को मुझे कितने पैसे देने हैं?"],
@@ -385,14 +385,25 @@ async function toWav(blob) {
   pcm.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
   return new Blob([v], {type: "audio/wav"});
 }
+// Sends the question by itself: calls done() after 1.8 quiet seconds, but only once someone has spoken.
+function whenQuiet(stream, done) {
+  const ctx = new AudioContext(), ear = ctx.createAnalyser(), wave = new Float32Array(2048); ear.fftSize = 2048; ctx.createMediaStreamSource(stream).connect(ear); ctx.resume();
+  let room = .02, spoke = 0, quiet = 0;
+  const tick = setInterval(() => {
+    ear.getFloatTimeDomainData(wave); const loud = Math.sqrt(wave.reduce((a, x) => a + x * x, 0) / wave.length);
+    room = Math.min(loud, room * 1.01);  // the hum of the room: drops at once, climbs slowly
+    if (loud > Math.max(.008, room * 3)) { spoke += 100; quiet = 0; } else if (spoke >= 300 && (quiet += 100) >= 1800) done();
+  }, 100);
+  return () => { clearInterval(tick); ctx.close(); };
+}
 $("mic").onclick = async () => {
   if (rec) return rec.stop();
   if (busy || !data) return;
   let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
   catch { return stage({kind: "error", text: lang === "hi" ? "Browser ने माइक की अनुमति नहीं दी। आप सवाल लिखकर पूछ सकते हैं।" : "The browser didn't allow the microphone. You can type your question instead."}); }
-  const parts = []; hush(); rec = new MediaRecorder(stream); const timer = setTimeout(() => rec?.stop(), 25000);
+  const parts = []; hush(); rec = new MediaRecorder(stream); const timer = setTimeout(() => rec?.stop(), 25000), deaf = whenQuiet(stream, () => rec?.state === "recording" && rec.stop());
   rec.ondataavailable = e => parts.push(e.data);
-  rec.onstop = async () => { clearTimeout(timer); stream.getTracks().forEach(t => t.stop()); const type = rec.mimeType; rec = null; $("mic").classList.remove("on"); busy = false; words();
+  rec.onstop = async () => { clearTimeout(timer); deaf(); stream.getTracks().forEach(t => t.stop()); const type = rec.mimeType; rec = null; $("mic").classList.remove("on"); busy = false; words();
     try { await send({audio: await toWav(new Blob(parts, {type}))}); } catch { stage({kind: "error", text: "That recording didn't work. Please try again."}); } };
   rec.start(); $("mic").classList.add("on"); busy = true; stage({kind: "listening"}); words();
 };

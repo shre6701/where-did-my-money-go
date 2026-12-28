@@ -13,7 +13,7 @@
 ![11 languages](https://img.shields.io/badge/languages-11-ffb938?labelColor=123029)
 ![263 tests passing](https://img.shields.io/badge/tests-263_passing-1f883d?logo=pytest&logoColor=white)
 
-[**Try it live**](https://where-did-my-money-go-lv99.onrender.com) · [Watch it (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ) · [How it works](#how-it-works) · [Run it](#run-it) · [Limits](#limits)
+[**Try it live**](https://where-did-my-money-go-lv99.onrender.com) · [Watch it (57 seconds, in Hindi with English captions)](https://youtu.be/nPLLj-TzqsE) · [How it works](#how-it-works) · [Run it](#run-it) · [Limits](#limits)
 
 ![Sliding over the days to see what a bank may owe, then Bakaya saying in Hindi that ₹2,000 came back 18 days later and the bank may owe ₹1,300, with each word lighting up as it is spoken](docs/demo.gif)
 

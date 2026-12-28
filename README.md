@@ -11,7 +11,7 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![11 languages](https://img.shields.io/badge/languages-11-ffb938?labelColor=123029)
-![269 tests passing](https://img.shields.io/badge/tests-269_passing-1f883d?logo=pytest&logoColor=white)
+![270 tests passing](https://img.shields.io/badge/tests-270_passing-1f883d?logo=pytest&logoColor=white)
 
 [**Try it live**](https://where-did-my-money-go-lv99.onrender.com) · [Watch it (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ) · [How it works](#how-it-works) · [Run it](#run-it) · [Limits](#limits)
 

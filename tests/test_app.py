@@ -214,3 +214,8 @@ def test_the_payments_come_right_after_the_answer(site):
 def test_a_link_to_the_sample_opens_at_the_top(site):
     page = site.get("/").text
     assert '"#try"' in page and 'id="try"' not in page  # an element with that id would make the browser jump past the answer
+
+
+def test_every_headline_has_a_question_and_a_line_that_can_turn(site):
+    heads = [w["hero"] for w in site.get("/words.json").json().values()]
+    assert len(heads) == 9 and all(len(h.split("? ")) == 2 for h in heads)

@@ -140,6 +140,9 @@ body.home .app,body:not(.home) #home,body.home .tools select{display:none}
 .start{display:inline-grid;place-items:center;min-height:56px;margin-top:24px;padding:6px 30px;border-radius:28px;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:20px;text-decoration:none}
 .speak{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.speak button{min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:22px;background:none}.speak [aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
 .speak button{display:inline-flex;align-items:center;gap:8px}.speak svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}.speak .on svg{opacity:1}.speak .on path+path{animation:wave .9s infinite}@keyframes wave{50%{opacity:.15}}
+.turns{display:grid;color:var(--gold)}.turns span{grid-area:1/1;opacity:0;transform:translateY(.18em);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}.turns .on{opacity:1;transform:none}
+.hero figure{position:relative;overflow:hidden}.hero figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#ffb9381f,transparent)}@media(hover:hover){.hero figure:hover::after{opacity:1}}
+#egdays .dayrow{touch-action:pan-y;cursor:ew-resize}#egdays .sliding i{animation:none;transition:opacity .15s}#egdays .sliding .later{opacity:.22}
 .heard{margin:18px 0 0;font:700 24px/1.3 var(--display)}.heard b{color:var(--gold)}
 .proof{margin-top:24px;max-width:780px}.proof h2{font-size:18px}.proof .scroll{max-height:min(44vh,330px)}.proof .bare{max-height:min(68vh,620px)}.mineline:empty{display:none}#made+.mineline{margin-top:4px}.mineline{margin:18px 0 0;color:var(--soft);font-size:16px}.mineline a{color:var(--sky);text-underline-offset:4px}
 @media(min-width:960px){.subs{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
@@ -303,12 +306,27 @@ function stage(v) {
   s.replaceChildren(...out);
 }
 // The first page: what this is, before any statement. The example is the same one the sample shows.
-let met = false;
+let met = false, turning = 0, picked = false;
+// The second half of the headline goes through every language once, then rests in English. Choosing a language ends it.
+function headline() {
+  const t = T[lang], cut = x => x.hero.search(/\?\s/) + 1, ask = el("span", t.hero.slice(0, cut(t)) + " "), rest = t.hero.slice(cut(t)).trim(), many = lang === "en" && !picked && !calm && Object.keys(T).length > 2;
+  clearInterval(turning); const line = el("span", null, "turns"), codes = many ? Object.keys(T) : [lang];
+  codes.forEach((c, i) => { const x = el("span", many ? T[c].hero.slice(cut(T[c])).trim() : rest, i ? "" : "on"); x.lang = c; if (i) x.setAttribute("aria-hidden", "true"); line.append(x); });
+  $("hero").replaceChildren(ask, line); if (!many) return;
+  let n = 0; turning = setInterval(() => { line.children[n].classList.remove("on"); n = (n + 1) % codes.length; line.children[n].classList.add("on"); if (!n) clearInterval(turning); }, 1900);
+}
+// Slide over the days of the example to see what the bank would owe if the money had come back on that day.
+function play(eg, total) {
+  const row = $("egdays").querySelector(".dayrow"), when = $("eg"), days = [...row.children], t = T[lang], over = $("egdays").querySelector(".daykey .over");
+  const at = n => { row.classList.toggle("sliding", n < eg.days || row.matches(":hover")); days.forEach((d, i) => d.classList.toggle("later", i >= n)); const late = Math.max(0, n - eg.days + eg.late); total.textContent = money(late * 100); over.textContent = t.latedays.replace("{n}", late); when.replaceChildren(...parts(t.late, money(2000), {d: n})); };
+  row.onpointermove = row.onpointerdown = e => { const b = row.getBoundingClientRect(); total.dataset.held = "1"; at(Math.max(2, Math.min(eg.days, Math.ceil((e.clientX - b.left) / b.width * eg.days)))); };
+  row.onpointerleave = row.onpointercancel = () => at(eg.days);
+}
 function home() {
   const t = T[lang], eg = {days: 18, late: 13, owed: 1300}, owes = el("span", null, "owes"), bits = parts(t.mayowe, money(eg.owed)); owes.append(...bits);
-  for (const [id, k] of [["hero", "hero"], ["why", "why"], ["start", "start"], ["safe", "sample"], ["s1", "s1"], ["s2", "s2"], ["s3", "s3"]]) $(id).replaceChildren(el("span", t[k]));
-  $("eg").replaceChildren(...parts(t.late, money(2000), {d: eg.days})); $("egdays").replaceChildren(strip(eg, bits[1], !met), owes); met = true;
-  $("speak").replaceChildren(...[...$("lang").options].map(o => { const b = el("button"); b.innerHTML = VOICE; b.append(o.textContent); b.type = "button"; b.lang = o.value; b.setAttribute("aria-pressed", o.value === lang); b.onclick = () => { $("lang").value = o.value; $("lang").onchange(); $("speak").querySelector("[aria-pressed=true]").focus(); greet(); }; return b; }));
+  headline(); for (const [id, k] of [["why", "why"], ["start", "start"], ["safe", "sample"], ["s1", "s1"], ["s2", "s2"], ["s3", "s3"]]) $(id).replaceChildren(el("span", t[k]));
+  $("eg").replaceChildren(...parts(t.late, money(2000), {d: eg.days})); $("egdays").replaceChildren(strip(eg, bits[1], !met), owes); play(eg, bits[1]); met = true;
+  $("speak").replaceChildren(...[...$("lang").options].map(o => { const b = el("button"); b.innerHTML = VOICE; b.append(o.textContent); b.type = "button"; b.lang = o.value; b.setAttribute("aria-pressed", o.value === lang); b.onclick = () => { picked = true; $("lang").value = o.value; $("lang").onchange(); $("speak").querySelector("[aria-pressed=true]").focus(); greet(); }; return b; }));
   $("heard").replaceChildren(...parts(t.mayowe, money(eg.owed)));
 }
 // Tap a language on the first page and it says the example in that language.
@@ -318,6 +336,7 @@ function greet() {
 }
 // On a made-up sample the next thing to press has a ring: Yes, then Play, then the letter. Never on someone's own statement.
 const nudge = e => { if ($("pick").value !== own?.id) e.classList.add("next"); return e; };
+document.querySelector(".hero figure").onpointermove = e => { const f = e.currentTarget, b = f.getBoundingClientRect(); f.style.setProperty("--x", e.clientX - b.left + "px"); f.style.setProperty("--y", e.clientY - b.top + "px"); };
 function show() { document.body.classList.toggle("home", location.hash !== "#try"); hush(); scrollTo(0, 0); }
 addEventListener("hashchange", show);
 function words() {
@@ -361,7 +380,7 @@ function strip(c, total, moving) {
   const t = T[lang], box = el("div", null, "days"), row = el("div", null, "dayrow"), key = el("div", null, "daykey"), quick = calm || !moving, step = Math.min(150, 2600 / c.late), first = 500; row.setAttribute("aria-hidden", "true");
   for (let i = 1; i <= c.days; i++) { const d = el("i", c.days <= 31 ? i : null, i > c.days - c.late ? "over" : ""); d.style.setProperty("--t", quick ? "0s" : (i > c.days - c.late ? first + (i - c.days + c.late) * step : i * 60) / 1000 + "s"); row.append(d); }
   key.append(el("span", t.allowed.replace("{n}", c.days - c.late)), el("span", t.latedays.replace("{n}", c.late), "over")); key.style.gridTemplateColumns = `minmax(max-content,${c.days - c.late}fr) minmax(max-content,${c.late}fr)`;
-  if (!quick) { const start = performance.now(), tick = now => { if (!total.isConnected && now - start > 400) return; const n = Math.max(0, Math.min(1, (now - start - first) / (c.late * step))); total.textContent = money(Math.round(c.owed * n / 100) * 100 || 0); if (n < 1) requestAnimationFrame(tick); else total.textContent = money(c.owed); }; total.textContent = money(0); requestAnimationFrame(tick); }
+  if (!quick) { const start = performance.now(), tick = now => { if (total.dataset.held || (!total.isConnected && now - start > 400)) return; const n = Math.max(0, Math.min(1, (now - start - first) / (c.late * step))); total.textContent = money(Math.round(c.owed * n / 100) * 100 || 0); if (n < 1) requestAnimationFrame(tick); else total.textContent = money(c.owed); }; total.textContent = money(0); requestAnimationFrame(tick); }
   box.append(row, key); return box;
 }
 function light(which, move = true) {

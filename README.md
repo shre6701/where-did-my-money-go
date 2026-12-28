@@ -15,7 +15,7 @@
 
 [**Try it live**](https://where-did-my-money-go-lv99.onrender.com) · [Watch it (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ) · [How it works](#how-it-works) · [Run it](#run-it) · [Limits](#limits)
 
-![Bakaya showing that ₹2,000 came back 18 days later and the bank may owe ₹1,300, then saying it in Gujarati with each word lighting up as it is spoken](docs/demo.gif)
+![Sliding over the days to see what a bank may owe, then Bakaya saying in Hindi that ₹2,000 came back 18 days later and the bank may owe ₹1,300, with each word lighting up as it is spoken](docs/demo.gif)
 
 </div>
 

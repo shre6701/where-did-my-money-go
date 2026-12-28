@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d211d">
 <meta name="color-scheme" content="dark">
-<title>Bakaya: what your bank owes you</title>
+<title>Bakaya: what your bank may owe you</title>
 <meta name="description" content="Your bank may owe you money. Show it a bank statement, even a phone photo, and hear the answer in 11 languages.">
-<meta property="og:title" content="Bakaya: what your bank owes you">
+<meta property="og:title" content="Bakaya: what your bank may owe you">
 <meta property="og:description" content="Your bank may owe you money. Show it a bank statement, even a phone photo, and hear the answer in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123029'/%3E%3Cpath d='M7 25V17M13 25V11M19 25V20M25 25V7' stroke='%23ffb938' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,11 +41,11 @@ h1{font:800 24px/1.1 var(--display);margin:0;letter-spacing:-.01em}h1 span{font-
 .song.many{font-size:clamp(23px,3.2vw,35px);max-width:34ch}
 .line{border:0;background:none;padding:0;text-align:left;font:inherit;letter-spacing:inherit;transform-origin:0 50%;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .w{--c:var(--text);--p:120%;display:inline-block;padding:.08em 0;margin:-.08em 0;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(90deg,var(--c) calc(var(--p) - 14%),color-mix(in srgb,var(--c) 30%,var(--night)) var(--p))}
+  background-image:linear-gradient(90deg,var(--c) calc(var(--p) - 14%),color-mix(in srgb,var(--c) 62%,var(--night)) var(--p))}
 .w.amount{--c:var(--lit)}
-.singing .line{opacity:.8;transform:scale(.965)}
+.singing .line{transform:scale(.965)}
 .singing .line.now{opacity:1;transform:none}
-.singing .line.done{opacity:.72}
+.singing .line.done{opacity:.85}
 @media(forced-colors:active){.w{color:CanvasText;background:none}}
 .under{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px;color:var(--soft);font-size:16px}
 .play{display:flex;align-items:center;gap:12px;height:48px;border:0;border-radius:24px;background:var(--lit);color:var(--on-gold);padding:0 20px 0 16px;font-weight:700}
@@ -100,7 +100,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .dayrow i{flex:1;min-width:0;height:46px;display:grid;place-items:center;border-radius:6px;background:var(--quiet);color:var(--text);font:600 14px/1 var(--display);animation:day .3s var(--t) both}
 .dayrow i.over{background:var(--gold);color:var(--on-gold)}@keyframes day{from{opacity:.12;transform:translateY(10px)}}
 .daykey{display:grid;gap:3px 12px;margin-top:8px;color:var(--soft);font-size:15px}.daykey .over{color:var(--gold)}
-.under a{color:var(--sky)}.yesno button{min-width:104px;height:48px;border-radius:24px;font-size:18px}.stage .cancel{max-width:760px;margin-top:16px}
+.under a{color:var(--sky)}.yesno button{color:var(--text);border:2px solid var(--gold);font-weight:700;padding:4px 22px;min-width:104px;height:48px;border-radius:24px;font-size:18px}.stage .cancel{max-width:760px;margin-top:16px}
 @media(max-width:560px){.dayrow{gap:2px}.dayrow i{height:38px;font-size:11px;border-radius:4px}}@media(prefers-reduced-motion:reduce){.dayrow i{animation:none}}
 .small{min-height:44px;border:1px solid var(--quiet);border-radius:22px;background:none;padding:4px 18px;font-weight:500}
 .small:disabled{color:var(--soft);border-style:dashed}
@@ -146,6 +146,7 @@ body.home .app,body:not(.home) #home,body.home .tools select{display:none}
 .heard{margin:18px 0 0;font:700 24px/1.3 var(--display)}.heard b{color:var(--gold)}
 .proof{margin-top:24px;max-width:780px}.proof h2{font-size:18px}.proof .scroll{max-height:min(44vh,330px)}.proof .bare{max-height:min(68vh,620px)}.mineline:empty{display:none}#made+.mineline{margin-top:4px}.mineline{margin:18px 0 0;color:var(--soft);font-size:16px}.mineline a{color:var(--sky);text-underline-offset:4px}
 @media(min-width:960px){.subs{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
+.count{margin:14px 0 0;color:var(--soft);font-size:16px}.cancel .after{color:var(--text);font-size:16.5px;max-width:64ch}.say:focus,.song:focus{outline:0}.daykey{max-width:100%}@media(max-width:560px){.daykey{display:flex;flex-wrap:wrap}}
 .next,.next button{outline:3px solid var(--gold);outline-offset:4px;animation:next 1.1s 4}.next:has(button){outline:0;animation:none}@keyframes next{50%{outline-offset:9px;outline-color:#ffb93855}}
 .hero figure{margin:0;padding:20px;border-radius:18px;background:var(--panel);align-self:start}.hero figure img{display:block;width:100%;height:190px;object-fit:cover;object-position:top;border-radius:10px}
 .hero figcaption{margin-top:16px;font:700 22px/1.3 var(--display)}.hero figcaption b,.owes b{color:var(--gold)}.owes{display:block;margin-top:14px;font:700 22px/1.3 var(--display)}
@@ -159,7 +160,7 @@ body.home .app,body:not(.home) #home,body.home .tools select{display:none}
 <body>
 <div class="wrap">
 <header>
-  <h1><a class="brand" href="#">Bakaya</a> <span>what your bank owes you</span></h1>
+  <h1><a class="brand" href="#">Bakaya</a> <span>what your bank may owe you</span></h1>
   <div class="tools">
     <label class="vh" for="pick">Statement</label><select id="pick"></select>
     <label class="vh" for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select>
@@ -211,23 +212,24 @@ body.home .app,body:not(.home) #home,body.home .tools select{display:none}
 </div>
 <script>
 const $ = id => document.getElementById(id), T = {
-  en: {hero:"Did your money come back late? Your bank may owe you.", why:"If an ATM takes your money but gives no cash, the bank has 5 days to put it back. After that, the RBI rule says ₹100 for every extra day. Bakaya finds this in a bank statement and tells you in your language.", start:"Try a sample statement", s1:"Show it a bank statement. A PDF or a phone photo works.", s2:"It finds money that came back late, subscriptions that went up, and bank charges.", s3:"Hear the answer in your language, and get a letter to send to the bank.", sample:"The sample is made up, so nothing here is anyone's real account.", mine:"Use your own statement, on your own computer", first:"Found in this statement", about:"The payments this is about", askme:"Ask about this statement", proof:"The payments behind this answer", all:"Show all {n} rows",
+  en: {hero:"Did your money come back late? Your bank may owe you.", why:"If an ATM takes your money but gives no cash, the bank has 5 days to put it back. After that, the RBI rule says ₹100 for every extra day. Bakaya finds this in a bank statement and tells you in your language.", start:"Try a sample statement", s1:"Show it a bank statement. A PDF or a phone photo works.", s2:"It finds money that came back late, subscriptions that went up, and bank charges.", s3:"Hear the answer in your language, and get a letter to send to the bank.", sample:"The sample is made up, so nothing here is anyone's real account.", mine:"Use your own statement, on your own computer (needs Python)", first:"Found in this sample statement", about:"The payments this is about", nocash:"No cash came out", gotcash:"I got the cash", change:"Change my answer", failed:"That didn't work. Please try again.", after:"Add your name and the last 4 digits of your account. Give the letter to your branch or send it to your bank's complaints email, and keep proof of the date. If the bank says no, or doesn't reply within 30 days, you can complain free to the RBI Ombudsman at cms.rbi.org.in. For help, call 14448.", count:"This is our count. Your bank may count the days differently.", askme:"Ask about this statement", proof:"The payments behind this answer", all:"Show all {n} rows",
     ph:"Ask a question", rec:"Record your question", stop:"Stop and send", reading:"Sarvam is reading the statement.", wait:"The first time can take up to a minute.", thinking:"Checking the rows",
-    listening:"Listening. It sends when you stop talking, or tap the microphone.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", late:"{m} came back {d} days later.", askcash:"Did the cash never come out?", askpay:"Did this payment fail?", yes:"Yes", no:"No", mayowe:"Your bank may owe you {m}.", claim:"Write my claim", allowed:"{n} days allowed", latedays:"{n} days late × ₹100", rule:"Read the RBI rule", retry:"Try again", novoice:"The voice isn't available right now.",
+    listening:"Listening. It sends when you stop talking, or tap the microphone.", play:"Play answer", pause:"Pause", sure:"Prism matched your question to a topic, {p}% sure.", cancel:"Help me cancel", copy:"Copy", copied:"Copied", writing:"Sarvam 105B is writing…", check:"Written by Sarvam 105B. Read it before you send it.", late:"{m} came back {d} days later.", askcash:"Did the cash come out?", askpay:"Did this payment to a shop fail? If the shop gave you a refund, choose {no}.", yes:"Yes", no:"No", mayowe:"Your bank may owe you {m}.", claim:"Write my claim", allowed:"{n} days allowed", latedays:"{n} days late × ₹100", rule:"Read the RBI rule", retry:"Try again", novoice:"The voice isn't available right now.",
     open:(m,n)=>[m,` leaves every month for ${n} subscription${n>1?"s":""}.`], none:"I found no active subscriptions here.", kinds:{photo:"Phone photo", scan:"Scan", clean:"Clean PDF"}, see:"Open the original", subs:"What keeps charging you", pdf:"Open the PDF",
     head:["Date","Description","Amount"], went:(a,b)=>`Went up from ${a} to ${b}`, same:"Same price every month", less:(a,b)=>`Went down from ${a} to ${b}`, off:d=>`No payment since ${d}`, fee:n=>`${n} bank charge${n>1?"s":""}`, feem:"Taken by the bank in this statement",
     tries:["Which subscriptions got more expensive?","What did the bank charge me?","What am I subscribed to?","Has anything stopped charging me?","What does my bank owe me?"],
     foot:"The bank, the companies and the people are invented, and you can't upload your own statement to this demo. Sarvam read these sample PDFs earlier. It works out your question and speaks the answer live. Plain Python does the adding up, so the AI never makes up an amount. The voice is AI-generated."},
-  hi: {hero:"पैसे देर से वापस आए? बैंक को आपको पैसे देने पड़ सकते हैं।", why:"ATM से cash न निकले और पैसे कट जाएँ, तो बैंक के पास उन्हें लौटाने के लिए 5 दिन होते हैं। उसके बाद RBI के नियम से हर दिन के ₹100 बनते हैं। Bakaya यह आपके bank statement में ढूँढता है और आपकी भाषा में बताता है।", start:"नमूना statement आज़माएँ", s1:"Bank statement दिखाएँ। PDF या फ़ोन की फ़ोटो, दोनों चलेंगे।", s2:"यह देर से लौटे पैसे, महंगे हुए subscription और बैंक के charge ढूँढता है।", s3:"जवाब अपनी भाषा में सुनें और बैंक को भेजने के लिए चिट्ठी पाएँ।", mine:"अपना statement अपने computer पर इस्तेमाल करें", first:"इस statement में यह मिला", about:"इससे जुड़े payments", askme:"इस statement के बारे में पूछें", sample:"यह नमूना काल्पनिक है, किसी का असली खाता नहीं।", proof:"यह जवाब इन भुगतानों से आया", all:"सभी {n} पंक्तियाँ दिखाएँ",
+  hi: {hero:"पैसे देर से वापस आए? बैंक को आपको पैसे देने पड़ सकते हैं।", why:"ATM से cash न निकले और पैसे कट जाएँ, तो बैंक के पास उन्हें लौटाने के लिए 5 दिन होते हैं। उसके बाद RBI के नियम से हर दिन के ₹100 बनते हैं। Bakaya यह आपके bank statement में ढूँढता है और आपकी भाषा में बताता है।", start:"नमूना statement आज़माएँ", s1:"Bank statement दिखाएँ। PDF या फ़ोन की फ़ोटो, दोनों चलेंगे।", s2:"यह देर से लौटे पैसे, महंगे हुए subscription और बैंक के charge ढूँढता है।", s3:"जवाब अपनी भाषा में सुनें और बैंक को भेजने के लिए चिट्ठी पाएँ।", mine:"अपना statement अपने computer पर इस्तेमाल करें (Python चाहिए)", first:"इस नमूना statement में यह मिला", about:"इससे जुड़े payments", nocash:"cash नहीं निकला", gotcash:"cash मिल गया था", change:"जवाब बदलें", failed:"यह नहीं हो पाया। फिर कोशिश करें।", after:"अपना नाम और account के आखिरी 4 अंक जोड़ें। चिट्ठी अपनी branch में दें या बैंक के शिकायत वाले email पर भेजें, और तारीख का सबूत रखें। बैंक मना करे या 30 दिन में जवाब न दे, तो cms.rbi.org.in पर RBI Ombudsman से मुफ़्त शिकायत कर सकते हैं। मदद के लिए 14448 पर call करें।", count:"यह हमारी गिनती है। बैंक दिन अलग तरह से गिन सकता है।", askme:"इस statement के बारे में पूछें", sample:"यह नमूना काल्पनिक है, किसी का असली खाता नहीं।", proof:"यह जवाब इन भुगतानों से आया", all:"सभी {n} पंक्तियाँ दिखाएँ",
     ph:"सवाल पूछें", rec:"अपना सवाल रिकॉर्ड करें", stop:"रोकें और भेजें", reading:"Sarvam statement पढ़ रहा है।", wait:"पहली बार में एक मिनट तक लग सकता है।", thinking:"Statement देख रहे हैं",
-    listening:"सुन रहे हैं। बोलना बंद करते ही भेज देंगे, या माइक दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", late:"{m} वापस आए, {d} दिन बाद।", askcash:"क्या ATM से cash निकला ही नहीं था?", askpay:"क्या यह payment फेल हुआ था?", yes:"हाँ", no:"नहीं", mayowe:"बैंक को आपको {m} देने पड़ सकते हैं।", claim:"मेरा claim लिखें", allowed:"{n} दिन की छूट", latedays:"{n} दिन देर × ₹100", rule:"RBI का नियम पढ़ें", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
+    listening:"सुन रहे हैं। बोलना बंद करते ही भेज देंगे, या माइक दबाएँ।", play:"जवाब सुनें", pause:"रोकें", sure:"Prism ने आपका सवाल {p}% भरोसे के साथ समझा।", cancel:"बंद करने में मदद", copy:"कॉपी करें", copied:"कॉपी हो गया", writing:"Sarvam 105B लिख रहा है…", check:"Sarvam 105B ने लिखा है। भेजने से पहले पढ़ लें।", late:"{m} वापस आए, {d} दिन बाद।", askcash:"क्या ATM से cash निकला था?", askpay:"क्या दुकान को किया यह payment फेल हुआ था? दुकान ने refund दिया हो, तो '{no}' चुनें।", yes:"हाँ", no:"नहीं", mayowe:"बैंक को आपको {m} देने पड़ सकते हैं।", claim:"मेरा claim लिखें", allowed:"{n} दिन की छूट", latedays:"{n} दिन देर × ₹100", rule:"RBI का नियम पढ़ें", retry:"फिर कोशिश करें", novoice:"आवाज़ अभी उपलब्ध नहीं है।",
     open:(m,n)=>[m,` हर महीने ${n} subscription में जाते हैं।`], none:"यहाँ कोई चालू subscription नहीं मिला।", kinds:{photo:"फ़ोन की फ़ोटो", scan:"स्कैन", clean:"साफ़ PDF"}, see:"असली PDF खोलें", subs:"जो बार-बार पैसे लेते हैं", pdf:"PDF खोलें",
     head:["तारीख","विवरण","राशि"], went:(a,b)=>`${a} से बढ़कर ${b}`, same:"हर महीने एक ही कीमत", less:(a,b)=>`${a} से घटकर ${b}`, off:d=>`${d} के बाद कोई भुगतान नहीं`, fee:n=>`${n} बैंक charge`, feem:"इस statement में बैंक ने लिए",
     tries:["कौन सा subscription महंगा हुआ?","बैंक ने कितना charge लिया?","मेरे कौन से subscription चल रहे हैं?","कौन सा subscription बंद हो गया?","बैंक को मुझे कितने पैसे देने हैं?"],
     foot:"बैंक, कंपनियाँ और लोग सब काल्पनिक हैं, और इस demo में आप अपना statement upload नहीं कर सकते। Sarvam ने ये नमूने पहले पढ़े हैं। सवाल समझना और बोलना अभी होता है। जोड़ Python करता है, इसलिए AI कोई राशि अपने मन से नहीं बनाता। आवाज़ AI की है।"}};
 const OWN_GUIDE = "https://github.com/shre6701/where-did-my-money-go#your-own-statement";
-const COLOUR = {charges:"var(--coral)", stopped:"var(--sky)"}, RULE = "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0";
+const COLOUR = {charges:"var(--coral)", stopped:"var(--sky)"}, RULE = "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807";
 const KINDS = {photo:["o01","m08","m07","m09"], scan:["m05","m04","m06"], clean:["o02","o03","01","02","03","04","05","m01","m02"]};
+const saidNo = new Set();  // rows of payments the person says did not fail. No answer may give an amount for them
 let own = null, lang = "en", busy = false, data = null, loadId = 0, rec = null, topic = null, view = null, sound = null;
 const LOCALE = () => lang === "hi" ? "hi-IN" : "en-GB";
 const money = n => "₹" + n.toLocaleString("en-IN", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
@@ -286,24 +288,25 @@ function stage(v) {
   if (v.kind === "thinking") { const u = el("div", null, "under"); u.append(dots(), t.thinking); if (v.question) out.push(el("p", v.question, "say long")); out.push(u); }
   if (v.kind === "listening") out.push(el("p", t.listening, "say long"));
   if (v.kind === "open") { const p = el("p", null, "say"), n = data.summary.subscriptions.filter(x => x.active).length;
-    if (n) { const [m, rest] = t.open(money(data.summary.monthly), n); p.append(el("b", m), rest); } else p.textContent = t.none; out.push(p);
-    if (own?.note && $("pick").value === own.id) out.push(el("p", own.note, "meaning")); }
-  // The person is asked first, because a statement shows that money came back, not why. Only a yes shows an amount.
-  if (v.kind === "late") { const c = data.summary.owed[v.i], p = el("p", null, "say"), u = el("div", null, "under yesno"), yes = el("button", t.yes, "retry"), no = el("button", t.no, "small"); p.append(...parts(t.late, money(c.amount), {d: c.days})); yes.type = no.type = "button";
-    yes.onclick = () => stage({kind: "owed", i: v.i}); no.onclick = () => { if (data.summary.owed[v.i + 1]) return stage({kind: "late", i: v.i + 1}); stage({kind: "open"}); light("subscriptions"); };
-    nudge(yes); u.append(yes, no); out.push(p, el("p", c.kind === "cash" ? t.askcash : t.askpay, "meaning"), u); }
-  if (v.kind === "owed") { const c = data.summary.owed[v.i], p = el("p", null, "say"), u = el("div", null, "under"), hear = el("button", t.play, "retry"), a = el("a", t.rule), bits = parts(t.mayowe, money(c.owed)); p.append(...bits); hear.type = "button"; hear.onclick = () => send({question: t.tries[4], yes: v.i}); a.href = RULE; a.target = "_blank"; a.rel = "noopener";
-    nudge(hear); u.append(hear, a); out.push(p, strip(c, bits[1], !v.seen), u, claimer(c)); v.seen = true; }
+    if (n) { const [m, rest] = t.open(money(data.summary.monthly), n); p.append(el("b", m), rest); } else p.textContent = t.none; out.push(p); if (saidNo.size) { const b = back(0); b.style.display = "block"; out.push(b); }
+  }
+  if (["open", "late", "owed"].includes(v.kind) && own?.note && $("pick").value === own.id) out.push(el("p", own.note, "meaning"));
+  // The person is asked first, because a statement shows that money came back, not why. Yes and No look the same, so the page doesn't push either.
+  if (v.kind === "late") { const c = data.summary.owed[v.i], p = el("p", null, "say"), u = el("div", null, "under yesno"), cash = c.kind === "cash", yes = el("button", cash ? t.nocash : t.yes, "small"), no = el("button", cash ? t.gotcash : t.no, "small"); p.append(...parts(t.late, money(c.amount), {d: c.days})); yes.type = no.type = "button";
+    yes.onclick = () => stage({kind: "owed", i: v.i}); no.onclick = () => { saidNo.add(c.row); if (data.summary.owed[v.i + 1]) return stage({kind: "late", i: v.i + 1}); stage({kind: "open"}); light("subscriptions"); };
+    u.append(yes, no); out.push(p, el("p", c.kind === "cash" ? t.askcash : t.askpay.replace("{no}", t.no), "meaning"), u); }
+  if (v.kind === "owed") { const c = data.summary.owed[v.i], p = el("p", null, "say"), u = el("div", null, "under"), hear = el("button", t.play, "retry"), a = el("a", t.rule), bits = parts(t.mayowe, money(c.owed)); p.append(...bits); p.setAttribute("aria-label", bits.map(b => b.textContent ?? b).join("")); hear.type = "button"; hear.onclick = () => send({question: t.tries[4], yes: v.i}); a.href = RULE; a.target = "_blank"; a.rel = "noopener";
+    nudge(hear); u.append(hear, a); out.push(p, strip(c, bits[1], !v.seen), u, claimer(c), el("p", t.count, "count"), ...another(v.i), back(v.i)); v.seen = true; }
   if (v.kind === "error") { out.push(el("p", v.text, "say")); if (v.retry) { const u = el("div", null, "under"), b = el("button", t.retry, "retry"); b.type = "button"; b.onclick = v.retry; u.append(b); out.push(u); } }
   if (v.kind === "answer") { const a = v.reply, u = el("div", null, "under"), said = el("p", a.answer, "vh"), lyric = song(a.answer, a.times || [], v.lang); said.lang = v.lang;
     if (a.clip) fetch("/api/times/" + a.clip).then(r => r.json()).then(j => lyric.retime(j.times)).catch(() => {});
     u.append(a.audio ? player("data:audio/wav;base64," + a.audio, lyric) : t.novoice); if (v.yes == null) u.append(el("span", t.sure.replace("{p}", Math.round(a.sure * 100)))); if (a.english && v.lang !== "en") u.append(inEnglish(a.english));
-    out.push(el("p", a.question, "you"), said, lyric.box, u); if (v.yes != null && a.topic === "owed") out.push(nudge(claimer(data.summary.owed[v.yes]))); }
+    out.push(el("p", a.question, "you"), said, lyric.box, u); if (v.yes == null && a.topic === "owed" && !saidNo.size) out.push(...another(-1)); if (v.yes != null && a.topic === "owed") out.push(nudge(claimer(data.summary.owed[v.yes])), ...another(v.yes)); }
   // Every statement opens the same way: what was found, the payments it is about, then the question box.
-  const opening = ["late", "open"].includes(v.kind); if (opening) out.unshift(el("p", t.first, "first"));
+  const opening = ["late", "open"].includes(v.kind); if (opening) out.unshift(el("p", $("pick").value === own?.id ? "Found in your statement" : t.first, "first"));
   $("tRows").textContent = opening ? t.about : t.proof; $("made").textContent = $("pick").value === own?.id ? "" : t.sample;
   $("proof").classList.toggle("hide", !["late", "owed", "open", "answer"].includes(v.kind));  // never next to another question
-  s.replaceChildren(...out);
+  const inside = s.contains(document.activeElement); s.replaceChildren(...out); if (inside) { const h = s.querySelector(".say, .song"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } }
 }
 // The first page: what this is, before any statement. The example is the same one the sample shows.
 let met = false, turning = 0, picked = false;
@@ -355,7 +358,7 @@ function words() {
   home(); const chosen = $("pick").value || "o01";
   $("pick").replaceChildren(...Object.entries(KINDS).flatMap(([kind, ids]) => ids.map((id, i) => { const o = el("option", `${t.kinds[kind]} ${i + 1}`); o.value = id; return o; })));
   if (own) { const o = el("option", "My statement"); o.value = own.id; $("pick").prepend(o); }
-  $("pick").value = chosen; if (!$("pick").value) $("pick").value = own.id; label(); if (data) draw(); setBusy(busy);
+  $("pick").value = chosen; if (!$("pick").value) $("pick").value = own.id; label(); if (data && !$("subs").querySelector("textarea")) draw(); setBusy(busy);
 }
 function draw() {
   const t = T[lang], {rows, summary} = data;
@@ -374,11 +377,14 @@ function letter(name, about, url, fields) {
     try { const {message} = await reply(await fetch(url, {method: "POST", body: f})), text = el("textarea"), copy = el("button", t.copy, "small"); copy.type = "button";
       text.value = message; text.lang = code; text.setAttribute("aria-label", about ? `${name}: ${about}` : name);
       copy.onclick = async () => { try { await navigator.clipboard.writeText(text.value); } catch { text.select(); document.execCommand("copy"); } copy.textContent = t.copied; setTimeout(() => copy.textContent = t.copy, 1800); };
-      box.replaceChildren(text, copy, el("p", t.check)); text.style.height = text.scrollHeight + 4 + "px"; text.focus({preventScroll: true});
-    } catch (e) { b.disabled = false; b.textContent = name; box.append(el("p", e.message)); } };
+      box.replaceChildren(text, copy, el("p", t.check)); if (url === "/api/claim") box.append(el("p", t.after, "after")); text.style.height = text.scrollHeight + 4 + "px"; text.focus({preventScroll: true});
+    } catch (e) { b.disabled = false; b.textContent = name; box.append(el("p", code === "en" && e.status ? e.message : t.failed)); } };
   return box;
 }
 const canceller = company => letter(T[lang].cancel, company, "/api/cancel", {statement: $("pick").value, company});
+// More than one payment can come back late. After an answer about one, the next one is a button.
+const back = i => { const b = el("button", T[lang].change, "small"); b.type = "button"; b.style.marginTop = "14px"; b.onclick = () => { saidNo.clear(); stage({kind: "late", i}); light("owed"); }; return b; };
+const another = i => { const c = data.summary.owed[i + 1]; if (!c) return []; const b = el("button", null, "small"); b.type = "button"; b.style.marginTop = "14px"; b.append(...parts(T[lang].late, money(c.amount), {d: c.days})); b.onclick = () => { stage({kind: "late", i: i + 1}); light("owed"); }; return [b]; };
 const claimer = c => letter(T[lang].claim, "", "/api/claim", {statement: $("pick").value, row: c.row});
 const parts = (s, m, rest = {}) => { const [a, b = ""] = Object.entries(rest).reduce((x, [k, v]) => x.replace(`{${k}}`, v), s).split("{m}"); return [a, el("b", m), b]; };
 // One block for each day the bank kept the money. The days it is allowed are quiet, and each late day adds 100 rupees.
@@ -402,7 +408,7 @@ async function reply(r) { let j = null; try { j = await r.json(); } catch {}
 
 function label() { const n = $("pick").value; $("shotname").textContent = $("pick").selectedOptions[0].textContent; $("shot").href = $("pdf").href = n === own?.id ? `/mine/${n}/file` : `/statement/${n}.pdf`; $("shot").setAttribute("aria-label", T[lang].see); }
 async function load() {
-  const id = ++loadId, n = $("pick").value, mine = n === own?.id; data = null; topic = null; hush(); $("found").classList.add("hide"); $("shotimg").src = mine ? `/mine/${n}/page.jpg` : `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
+  const id = ++loadId, n = $("pick").value, mine = n === own?.id; data = null; topic = null; saidNo.clear(); hush(); $("found").classList.add("hide"); $("shotimg").src = mine ? `/mine/${n}/page.jpg` : `/preview/${n}.jpg`; $("shot").classList.add("reading"); label(); stage({kind: "reading"}); setBusy(false);
   try { if (mine && !own.read) { const r = await reply(await fetch(`/api/mine/${n}/read`, {method: "POST"})), bad = r.doubtful + r.undated; own.read = true;
       own.note = bad ? `Check this one: ${bad} of ${r.read} rows may have been misread.` : `All ${r.read} rows were read, and every balance follows from the row before.`; }
     if (id !== loadId) return;
@@ -414,11 +420,11 @@ async function load() {
 async function send({question = "", audio = null, yes = null}) {
   if (busy || !data || (!question.trim() && !audio)) return;
   const f = new FormData(), asked = lang; f.append("statement", $("pick").value); f.append("language", lang);
-  if (audio) f.append("audio", audio, "question.wav"); else f.append("question", question); if (yes != null) f.append("known", "owed");
+  if (audio) f.append("audio", audio, "question.wav"); else f.append("question", question); if (yes != null) { f.append("known", "owed"); f.append("row", data.summary.owed[yes].row); } f.append("said_no", [...saidNo].join());
   hush(); setBusy(true); stage({kind: "thinking", question}); $("stage").scrollIntoView({block: "nearest"});
   try { const a = await reply(await fetch("/api/ask", {method: "POST", body: f})); stage({kind: "answer", reply: a, lang: asked, yes}); light(a.topic); $("q").value = "";
     const row = $("body").querySelector(".hit"); if (row && row.getBoundingClientRect().bottom > innerHeight) $("stage").scrollIntoView({block: "start", behavior: calm ? "auto" : "smooth"}); }
-  catch (e) { stage({kind: "error", text: e.message}); }
+  catch (e) { stage({kind: "error", text: lang === "en" && e.status ? e.message : T[lang].failed, retry: () => send({question, audio, yes})}); }
   setBusy(false);
 }
 // Browsers record in different formats, so the clip is turned into a plain 16 kHz WAV before it is sent.
@@ -457,7 +463,7 @@ $("mic").onclick = async () => {
 };
 $("all").onclick = () => { $("table").classList.remove("few"); $("scroll").classList.remove("hide"); $("scroll").classList.add("bare"); $("all").classList.add("hide"); $("scroll").focus({preventScroll: true}); };
 $("form").onsubmit = e => { e.preventDefault(); $("q").blur(); send({question: $("q").value}); };
-$("lang").onchange = () => { lang = $("lang").value; words(); if (view && view.kind !== "answer") stage(view); };
+$("lang").onchange = () => { lang = $("lang").value; words(); if (view && view.kind !== "answer" && !$("stage").querySelector("textarea")) stage(view); };
 // Nine more languages. Anything not translated there stays in English.
 fetch("/words.json").then(r => r.json()).then(more => { for (const [code, w] of Object.entries(more)) {
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);

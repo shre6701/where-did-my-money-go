@@ -82,8 +82,8 @@ def test_the_balance_check_copes_with_newest_first():
 
 
 def test_every_messy_answer_key_adds_up():
-    files = sorted(Path(__file__).parents[1].glob("data/messy_*/*.json"))
-    assert len(files) == 18
+    files = sorted(Path(__file__).parents[1].glob("data/messy_practice/*.json"))
+    assert len(files) == 9  # the ones kept back stay closed
     for f in files:
         assert rs.rows_that_dont_add_up(json.loads(f.read_text(encoding="utf-8"))) == [], f
 

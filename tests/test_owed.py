@@ -27,7 +27,7 @@ def owed(*rows):
     return [(c["days"], c["owed"]) for c in find_late_returns(list(rows))]
 
 
-@pytest.mark.parametrize("path", sorted(DATA.glob("*/*.json")), ids=lambda p: f"{p.parent.name}/{p.stem}")
+@pytest.mark.parametrize("path", sorted(p for p in DATA.glob("*/*.json") if p.parent.name not in ("test", "messy_test")), ids=lambda p: f"{p.parent.name}/{p.stem}")
 def test_every_statement_in_the_repo(path):
     key = json.loads(path.read_text(encoding="utf-8"))
     rows = key["result"]["transactions"] if "result" in key else key["transactions"]
@@ -128,3 +128,47 @@ def test_english_left_in_another_language_is_noticed():
 def test_the_facts_come_from_python_in_every_language(language):
     said = claim.facts(CASE, language)
     assert all(x in said for x in ("₹2,000", "18", "5", "RBI")) and "₹1,300" not in said and "{" not in said and said[-1] in ".।"
+
+
+@pytest.mark.parametrize("out, back", [
+    ("ATM WDL 630412 MG ROAD", "CASH REV 630412"), ("ATM WDL 630412 MG ROAD", "AUTO REVERSAL 630412"), ("ATM WDL 630412 MG ROAD", "ATM REVERSAL 000000630412"),
+    ("CWDR/630412/PUNE", "CWDR REV 630412"), ("NFS CASH WDL 630412", "NFS CASH REV 630412"), ("UPI/DR/652990417716/SAREE HOU", "UPI_REV_652990417716"),
+    ("UPI/DR/652990417716/SAREE HOU", "UPI/652990417716/RTN"), ("UPI/DR/652990417716/SAREE HOU", "REV/652990417716")])
+def test_more_ways_to_write_a_return(out, back):
+    assert owed(row("2026-11-03", out, 2000.0), row("2026-11-21", back, credit=2000.0)) == [(18, 1300)]
+
+
+@pytest.mark.parametrize("out, back", [
+    ("UPI/DR/652990417716/KAPDA ONL/YESB", "UPI/CR/652990417716/KAPDA ONL/item returned"), ("UPI/DR/652990417716/RAHUL", "UPI/CR/652990417716/RAHUL/returned"),
+    ("UPI/P2A/652990417716/RAHUL/SBIN", "UPI/REV/652990417716/RAHUL"), ("POS 652990 SHOP", "POS CHARGEBACK REV 652990 SHOP"),
+    ("ATM TXN FEE 652990417", "REV ATM TXN FEE 652990417"), ("ATM CASH DEPOSIT 652990", "ATM CASH DEPOSIT REVERSED 652990"), ("UPI/DR/652990417716/IPO", "UPI/REV/652990417716/IPO MANDATE")])
+def test_money_that_came_back_for_another_reason(out, back):
+    assert owed(row("2026-11-03", out, 2000.0), row("2026-11-21", back, credit=2000.0)) == []
+
+
+def test_only_the_banks_own_compensation_is_taken_off():
+    back, paid = row("2026-11-21", "REV-" + OUT["description"], credit=2000.0), lambda text, n: row("2026-11-20", text, credit=n)
+    assert owed(OUT, back, paid("INSURANCE MOTOR ACCIDENT COMPENSATION", 50000.0)) == [(18, 1300)]
+    assert owed(OUT, back, paid("COMPENSATION 222222", 200.0)) == [(18, 1300)] and owed(OUT, back, paid("ATM PENALTY CR", 1300.0)) == []
+
+
+def test_a_payment_the_person_said_no_to_is_never_given_an_amount():
+    three = [r for i, n in enumerate((630411, 630412, 630413)) for r in (row(f"2026-10-0{i + 1}", f"ATM WDL {n}", 1000.0 + i), row(f"2026-10-2{i}", f"ATM REV {n}", credit=1000.0 + i))]
+    rows = [c["row"] for c in find_late_returns(three)]
+    assert len(rows) == 3 and "1 more" in answer("owed", three)
+    for language in PHRASES:
+        assert "₹" not in answer("owed", three, language, None, rows)
+        assert "₹1,002" in answer("owed", three, language, rows[2]) and "₹1,000" not in answer("owed", three, language, rows[2])
+
+
+def test_the_letter_names_the_rule_of_that_day():
+    assert claim.rule("2026-11-21").startswith("DPSS.CO.PD No.629") and "2026-27/484" in claim.rule("2026-11-21")
+    assert claim.rule("2027-01-10") == "RBI/DPSS/2026-27/484"
+
+
+def test_a_letter_that_shows_if_the_writer_is_a_man_or_a_woman_is_refused():
+    from cancel import GENDERED
+    for text in ("मैं अनुरोध कर रहा हूँ।", "मैं बता रही हूँ।", "मैं चाहूँगा कि", "मी विनंती करते.", "ਮੈਂ ਬੇਨਤੀ ਕਰ ਰਿਹਾ ਹਾਂ।", "હું વિનંતી કરું છું, હું કરતો નથી"):
+        assert GENDERED.search(text), text
+    for text in ("मेरा अनुरोध है कि जाँच करें।", "कृपया तपासणी करा.", "ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚ ਕਰੋ।", "કૃપા કરીને તપાસ કરો."):
+        assert not GENDERED.search(text), text

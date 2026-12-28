@@ -32,7 +32,8 @@ def join(parts: list, words: dict) -> str:
     return ", ".join(parts[:-1]) + words["and_"] + parts[-1] if len(parts) > 1 else "".join(parts)
 
 
-def answer(topic: str, transactions: list, language: str = "en") -> str:
+def answer(topic: str, transactions: list, language: str = "en", only: int = None, said_no=()) -> str:
+    """only: the row of the one failed payment to speak about. said_no: rows of payments the person said did not fail."""
     words, subs = PHRASES[language], find_subscriptions(transactions)
     first, last = (lambda s: s["payments"][0]["amount"]), (lambda s: s["payments"][-1]["amount"])
     active = sorted((s for s in subs if s["still_active"]), key=last, reverse=True)
@@ -52,7 +53,10 @@ def answer(topic: str, transactions: list, language: str = "en") -> str:
         items = join([words["fee"].format(amount=rupees(f["amount"]), kind=kind(f), day=day(f["date"], words)) for f in fees], words)
         return words["fees"].format(total=rupees(sum(f["amount"] for f in fees)), items=items) if fees else words["no_fees"]
     if topic == "owed":
+        cases = [c for c in find_late_returns(transactions) if c["row"] not in said_no and only in (None, c["row"])]
         late = [words["owed"].format(amount=rupees(c["amount"]), paid=day(c["paid"], words), back=day(c["back"], words), days=c["days"], limit=LIMIT, owed=rupees(c["owed"]))
-                for c in find_late_returns(transactions)]
-        return " ".join(late[:2]) or words["no_owed"]
+                for c in cases[:2]]
+        if len(cases) > 2:
+            late.append(words["more"].format(n=len(cases) - 2) + ("।" if late[0].endswith("।") else "."))
+        return " ".join(late) or words["no_owed"]
     return words["other"]

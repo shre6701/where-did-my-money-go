@@ -16,16 +16,16 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from answers import day, rupees
 from cancel import usable
 from languages import LANGUAGES
-from owed import LIMIT, RULE, find_late_returns
+from owed import LIMIT, find_late_returns, rule
 from phrases import PHRASES
 
 log = logging.getLogger("uvicorn.error")
 GAPS = ("{owed}", "{rule}")
-FAILED = {"cash": "the cash machine (ATM) gave no cash", "payment": "the payment failed and the shop did not get the money"}
+FAILED = {"cash": "the cash machine (ATM) gave no cash", "payment": "the payment to a shop failed"}
 PROMPT = """You are finishing a short, polite letter in {language} from a customer to their bank. The letter already gives the amount and the dates, so do not mention or guess any date or how long it took. Write the rest, in this order:
 1. Say that {failed}.
 2. Ask the bank to check this transaction.
-3. Ask the bank to credit the compensation that is due under RBI circular {{rule}}, and say that it is {{owed}} by the writer's calculation.
+3. Ask the bank to credit any compensation that is due under RBI circular {{rule}}, and say that it is {{owed}} by the writer's calculation.
 4. Ask for a reply in writing.
 
 Rules:
@@ -117,7 +117,7 @@ def facts(case: dict, language: str) -> str:
 
 
 def fill(text: str, case: dict, transactions: list, language: str) -> str:
-    for gap, value in zip(GAPS, (rupees(case["owed"]), RULE)):
+    for gap, value in zip(GAPS, (rupees(case["owed"]), rule(case["back"]))):
         text = text.replace(gap, value)
     line = lambda i, sign: f"{transactions[i]['date']}  {transactions[i]['description']}  {sign}{rupees(case['amount'])}"
     return f"{facts(case, language)} {text}\n\n{line(case['row'], '-')}\n{line(case['back_row'], '+')}"  # as printed, so the bank can find them
@@ -144,7 +144,10 @@ def main():
     cases = find_late_returns(rows)
     if not cases:
         raise SystemExit("No failed payment came back late on this statement.")
-    for case in cases:
+    for case in cases:  # a statement can't say why money came back, so ask first
+        what = "the cash machine gave no cash" if case["kind"] == "cash" else "this payment to a shop failed, and it was not a refund"
+        if input(f"{rupees(case['amount'])} left on {case['paid']} and came back on {case['back']}. Is it true that {what}? (yes/no) ").strip().lower() not in ("y", "yes"):
+            continue
         print(write_claim(case, rows, args.language, client), "\n")
 
 

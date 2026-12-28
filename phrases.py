@@ -14,7 +14,7 @@ PHRASES = {
         fees="The bank took {total} in charges: {items}.", no_fees="The bank took no charges.", fee="{amount} for {kind} on {day}",
         kinds=("a failed autopay", "a low balance", "the debit card", "SMS alerts", "another charge"),
         owed="{amount} left your account on {paid} and came back on {back}, {days} days later. RBI gives banks {limit} days. If that payment failed, your bank may owe you {owed}.",
-        no_owed="I found no failed payment that came back late.",
+        no_owed="I found no failed payment that came back more than 5 days later. Banks write these in many ways, so I can miss one.",
         other="I can tell you about your subscriptions, price rises, cancelled subscriptions and bank charges. Which one?"),
     "hi": dict(
         months="जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर", day="{d} {m}", and_=" और ", more="{n} और",
@@ -24,7 +24,7 @@ PHRASES = {
         fees="बैंक ने कुल {total} के charge लिए: {items}।", no_fees="बैंक ने कोई charge नहीं लिया।", fee="{day} को {kind} के {amount}",
         kinds=("autopay फेल होने", "कम balance", "debit card", "SMS alerts", "दूसरे charge"),
         owed="{paid} को {amount} कटे और {back} को वापस आए, यानी {days} दिन बाद। RBI बैंक को {limit} दिन देता है। अगर वह payment फेल हुआ था, तो बैंक को आपको {owed} देने पड़ सकते हैं।",
-        no_owed="देर से वापस आया कोई फेल payment नहीं मिला।",
+        no_owed="5 दिन से ज़्यादा देर से वापस आया कोई फेल payment नहीं मिला। बैंक इसे अलग-अलग तरह से लिखते हैं, इसलिए कोई छूट भी सकता है।",
         other="मैं आपके subscription, बढ़ी हुई कीमत, बंद subscription और बैंक charge के बारे में बता सकती हूँ। आप क्या जानना चाहेंगे?"),
     "bn": dict(
         months="জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর", day="{d} {m}", and_=" এবং ", more="আরও {n}টি",
@@ -34,7 +34,7 @@ PHRASES = {
         fees="ব্যাঙ্ক মোট {total} charge নিয়েছে: {items}।", no_fees="ব্যাঙ্ক কোনো charge নেয়নি।", fee="{day} {kind} {amount}",
         kinds=("autopay ব্যর্থ হওয়ার জন্য", "কম balance-এর জন্য", "debit card-এর জন্য", "SMS alerts-এর জন্য", "অন্য charge"),
         owed="{paid} {amount} কেটে নেওয়া হয়েছিল এবং {back} ফেরত এসেছে, মানে {days} দিন পরে। RBI ব্যাঙ্ককে {limit} দিন সময় দেয়। সেই payment ব্যর্থ হয়ে থাকলে ব্যাঙ্কের কাছে আপনার {owed} পাওনা থাকতে পারে।",
-        no_owed="দেরিতে ফেরত আসা কোনো ব্যর্থ payment পাওয়া যায়নি।",
+        no_owed="5 দিনের বেশি দেরিতে ফেরত আসা কোনো ব্যর্থ payment পাওয়া যায়নি। ব্যাঙ্ক এটি নানাভাবে লেখে, তাই কোনোটা বাদ পড়তে পারে।",
         other="আমি আপনার subscription, দাম বাড়া, বন্ধ subscription আর ব্যাঙ্ক charge সম্পর্কে বলতে পারি। আপনি কোনটা জানতে চান?"),
     "gu": dict(
         months="જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઓગસ્ટ સપ્ટેમ્બર ઓક્ટોબર નવેમ્બર ડિસેમ્બર", day="{d} {m}", and_=" અને ", more="બીજા {n}",
@@ -44,7 +44,7 @@ PHRASES = {
         fees="બેંકે કુલ {total} charge લીધો: {items}.", no_fees="બેંકે કોઈ charge લીધો નથી.", fee="{day} ના રોજ {kind} {amount}",
         kinds=("autopay નિષ્ફળ થવા માટે", "ઓછા balance માટે", "debit card માટે", "SMS alerts માટે", "બીજો charge"),
         owed="{paid} ના રોજ {amount} કપાયા અને {back} ના રોજ પાછા આવ્યા, એટલે કે {days} દિવસ પછી. RBI બેંકને {limit} દિવસ આપે છે. જો તે payment નિષ્ફળ ગયું હતું, તો બેંકે તમને {owed} આપવાના હોઈ શકે છે.",
-        no_owed="મોડું પાછું આવેલું કોઈ નિષ્ફળ payment મળ્યું નથી.",
+        no_owed="5 દિવસથી વધુ મોડું પાછું આવેલું કોઈ નિષ્ફળ payment મળ્યું નથી. બેંકો આને જુદી જુદી રીતે લખે છે, તેથી કોઈ રહી ગયું હોઈ શકે.",
         other="હું તમને subscription, વધેલી કિંમત, બંધ થયેલા subscription અને બેંક charge વિશે માહિતી આપી શકું છું. તમારે શું જાણવું છે?"),
     "kn": dict(
         months="ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್", day="{m} {d}", and_=" ಮತ್ತು ", more="ಇನ್ನೂ {n}",
@@ -54,7 +54,7 @@ PHRASES = {
         fees="ಬ್ಯಾಂಕ್ ಒಟ್ಟು {total} charge ತೆಗೆದುಕೊಂಡಿದೆ: {items}.", no_fees="ಬ್ಯಾಂಕ್ ಯಾವುದೇ charge ತೆಗೆದುಕೊಂಡಿಲ್ಲ.", fee="{day} ರಂದು {kind} {amount}",
         kinds=("autopay ವಿಫಲವಾದ ಕಾರಣ", "ಕಡಿಮೆ balance ಗಾಗಿ", "debit card ಗಾಗಿ", "SMS alerts ಗಾಗಿ", "ಇತರ charge"),
         owed="{paid} ರಂದು {amount} ಕಡಿತವಾಯಿತು ಮತ್ತು {back} ರಂದು ವಾಪಸ್ ಬಂತು, ಅಂದರೆ {days} ದಿನಗಳ ನಂತರ. RBI ಬ್ಯಾಂಕಿಗೆ {limit} ದಿನ ಕೊಡುತ್ತದೆ. ಆ payment ವಿಫಲವಾಗಿದ್ದರೆ, ಬ್ಯಾಂಕ್ ನಿಮಗೆ {owed} ಕೊಡಬೇಕಾಗಬಹುದು.",
-        no_owed="ತಡವಾಗಿ ವಾಪಸ್ ಬಂದ ಯಾವುದೇ ವಿಫಲ payment ಸಿಗಲಿಲ್ಲ.",
+        no_owed="5 ದಿನಗಳಿಗಿಂತ ತಡವಾಗಿ ವಾಪಸ್ ಬಂದ ಯಾವುದೇ ವಿಫಲ payment ಸಿಗಲಿಲ್ಲ. ಬ್ಯಾಂಕ್‌ಗಳು ಇದನ್ನು ಬೇರೆ ಬೇರೆ ರೀತಿ ಬರೆಯುತ್ತವೆ, ಆದ್ದರಿಂದ ಒಂದು ತಪ್ಪಿಹೋಗಿರಬಹುದು.",
         other="ನಿಮ್ಮ subscription, ಹೆಚ್ಚಾದ ಬೆಲೆ, ನಿಂತ subscription ಮತ್ತು ಬ್ಯಾಂಕ್ charge ಬಗ್ಗೆ ನಾನು ಹೇಳಬಲ್ಲೆ. ನಿಮಗೆ ಏನು ತಿಳಿಯಬೇಕು?"),
     "ml": dict(
         months="ജനുവരി ഫെബ്രുവരി മാർച്ച് ഏപ്രിൽ മേയ് ജൂൺ ജൂലൈ ഓഗസ്റ്റ് സെപ്റ്റംബർ ഒക്ടോബർ നവംബർ ഡിസംബർ", day="{m} {d}", and_=" പിന്നെ ", more="{n} എണ്ണം കൂടി",
@@ -64,7 +64,7 @@ PHRASES = {
         fees="ബാങ്ക് ആകെ {total} charge എടുത്തു: {items}.", no_fees="ബാങ്ക് ഒരു charge-ഉം എടുത്തിട്ടില്ല.", fee="{day}-ന് {kind} {amount}",
         kinds=("autopay പരാജയപ്പെട്ടതിന്", "കുറഞ്ഞ balance-ന്", "debit card-ന്", "SMS alerts-ന്", "മറ്റൊരു charge"),
         owed="{paid}-ന് {amount} പോയി, {back}-ന് തിരികെ വന്നു, അതായത് {days} ദിവസം കഴിഞ്ഞ്. RBI ബാങ്കിന് {limit} ദിവസമാണ് നൽകുന്നത്. ആ payment പരാജയപ്പെട്ടതാണെങ്കിൽ, ബാങ്ക് നിങ്ങൾക്ക് {owed} നൽകേണ്ടി വന്നേക്കാം.",
-        no_owed="വൈകി തിരികെ വന്ന പരാജയപ്പെട്ട payment ഒന്നും കണ്ടെത്തിയില്ല.",
+        no_owed="5 ദിവസത്തിലധികം വൈകി തിരികെ വന്ന പരാജയപ്പെട്ട payment ഒന്നും കണ്ടെത്തിയില്ല. ബാങ്കുകൾ ഇത് പല രീതിയിൽ എഴുതുന്നതിനാൽ ചിലത് വിട്ടുപോയേക്കാം.",
         other="നിങ്ങളുടെ subscription, കൂടിയ വില, നിർത്തിയ subscription, ബാങ്ക് charge എന്നിവയെക്കുറിച്ച് എനിക്ക് പറയാം. എന്താണ് അറിയേണ്ടത്?"),
     "mr": dict(
         months="जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर", day="{d} {m}", and_=" आणि ", more="आणखी {n}",
@@ -74,7 +74,7 @@ PHRASES = {
         fees="बँकेने एकूण {total} charge घेतला: {items}.", no_fees="बँकेने कोणताही charge घेतला नाही.", fee="{day} रोजी {kind} {amount}",
         kinds=("autopay अयशस्वी झाल्याबद्दल", "कमी balance साठी", "debit card साठी", "SMS alerts साठी", "इतर charge"),
         owed="{paid} रोजी {amount} कापले गेले आणि {back} रोजी परत आले, म्हणजे {days} दिवसांनी. RBI बँकेला {limit} दिवस देते. ते payment अयशस्वी झाले असेल, तर बँकेला तुम्हाला {owed} द्यावे लागू शकतात.",
-        no_owed="उशिरा परत आलेले कोणतेही अयशस्वी payment सापडले नाही.",
+        no_owed="5 दिवसांपेक्षा जास्त उशिरा परत आलेले कोणतेही अयशस्वी payment सापडले नाही. बँका हे वेगवेगळ्या प्रकारे लिहितात, त्यामुळे एखादे सुटू शकते.",
         other="मी तुम्हाला subscription, वाढलेली किंमत, बंद झालेले subscription आणि बँक charge याबद्दल सांगू शकते. तुम्हाला काय जाणून घ्यायचे आहे?"),
     "od": dict(
         months="ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ ମଇ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର", day="{d} {m}", and_=" ଏବଂ ", more="ଆଉ {n}ଟି",
@@ -83,8 +83,8 @@ PHRASES = {
         gone="{name} ଶେଷ ଥର {day} ରେ ଟଙ୍କା ନେଇଥିଲା, ତେଣୁ ଏହା ବନ୍ଦ ହୋଇଥିବା ପରି ଲାଗୁଛି।", no_gone="କୌଣସି subscription ବନ୍ଦ ହୋଇନାହିଁ।",
         fees="ବ୍ୟାଙ୍କ ମୋଟ {total} charge ନେଇଛି: {items}।", no_fees="ବ୍ୟାଙ୍କ କୌଣସି charge ନେଇନାହିଁ।", fee="{day} ରେ {kind} {amount}",
         kinds=("autopay ବିଫଳ ପାଇଁ", "କମ୍ balance ପାଇଁ", "debit card ପାଇଁ", "SMS alerts ପାଇଁ", "ଅନ୍ୟ charge"),
-        owed="{paid} ରେ {amount} କଟିଥିଲା ଏବଂ {back} ରେ ଫେରି ଆସିଲା, ଅର୍ଥାତ୍ {days} ଦିନ ପରେ। RBI ବ୍ୟାଙ୍କକୁ {limit} ଦିନ ଦିଏ। ଯଦି ସେହି payment ବିଫଳ ହୋଇଥିଲା, ତେବେ ବ୍ୟାଙ୍କ ଆପଣଙ୍କୁ {owed} ଦେବାକୁ ପଡ଼ିପାରେ।",
-        no_owed="ଡେରିରେ ଫେରିଥିବା କୌଣସି ବିଫଳ payment ମିଳିଲା ନାହିଁ।",
+        owed="{paid} ରେ {amount} କଟିଥିଲା ଏବଂ {back} ରେ ଫେରି ଆସିଲା, ଅର୍ଥାତ୍ {days} ଦିନ ପରେ। RBI ବ୍ୟାଙ୍କକୁ {limit} ଦିନ ଦିଏ। ଯଦି ସେହି payment ବିଫଳ ହୋଇଥିଲା, ତେବେ ବ୍ୟାଙ୍କକୁ ଆପଣଙ୍କୁ {owed} ଦେବାକୁ ପଡ଼ିପାରେ।",
+        no_owed="5 ଦିନରୁ ଅଧିକ ଡେରିରେ ଫେରିଥିବା କୌଣସି ବିଫଳ payment ମିଳିଲା ନାହିଁ। ବ୍ୟାଙ୍କ ଏହାକୁ ଅଲଗା ଅଲଗା ଢଙ୍ଗରେ ଲେଖନ୍ତି, ତେଣୁ କିଛି ଛାଡ଼ି ହୋଇଯାଇପାରେ।",
         other="ମୁଁ ଆପଣଙ୍କ subscription, ବଢ଼ିଥିବା ଦାମ, ବନ୍ଦ subscription ଏବଂ ବ୍ୟାଙ୍କ charge ବିଷୟରେ କହିପାରିବି। ଆପଣ କଣ ଜାଣିବାକୁ ଚାହାଁନ୍ତି?"),
     "pa": dict(
         months="ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ", day="{d} {m}", and_=" ਅਤੇ ", more="{n} ਹੋਰ",
@@ -94,7 +94,7 @@ PHRASES = {
         fees="ਬੈਂਕ ਨੇ ਕੁੱਲ {total} charge ਲਿਆ: {items}।", no_fees="ਬੈਂਕ ਨੇ ਕੋਈ charge ਨਹੀਂ ਲਿਆ।", fee="{day} ਨੂੰ {kind} {amount}",
         kinds=("autopay ਫੇਲ੍ਹ ਹੋਣ ਲਈ", "ਘੱਟ balance ਲਈ", "debit card ਲਈ", "SMS alerts ਲਈ", "ਹੋਰ charge"),
         owed="{paid} ਨੂੰ {amount} ਕੱਟੇ ਗਏ ਅਤੇ {back} ਨੂੰ ਵਾਪਸ ਆਏ, ਯਾਨੀ {days} ਦਿਨ ਬਾਅਦ। RBI ਬੈਂਕ ਨੂੰ {limit} ਦਿਨ ਦਿੰਦਾ ਹੈ। ਜੇ ਉਹ payment ਫੇਲ੍ਹ ਹੋਈ ਸੀ, ਤਾਂ ਬੈਂਕ ਨੂੰ ਤੁਹਾਨੂੰ {owed} ਦੇਣੇ ਪੈ ਸਕਦੇ ਹਨ।",
-        no_owed="ਦੇਰ ਨਾਲ ਵਾਪਸ ਆਈ ਕੋਈ ਫੇਲ੍ਹ payment ਨਹੀਂ ਮਿਲੀ।",
+        no_owed="5 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਦੇਰ ਨਾਲ ਵਾਪਸ ਆਈ ਕੋਈ ਫੇਲ੍ਹ payment ਨਹੀਂ ਮਿਲੀ। ਬੈਂਕ ਇਸ ਨੂੰ ਵੱਖ-ਵੱਖ ਤਰੀਕੇ ਨਾਲ ਲਿਖਦੇ ਹਨ, ਇਸ ਲਈ ਕੋਈ ਰਹਿ ਵੀ ਸਕਦੀ ਹੈ।",
         other="ਮੈਂ ਤੁਹਾਡੇ subscription, ਵਧੀ ਹੋਈ ਕੀਮਤ, ਬੰਦ subscription ਅਤੇ ਬੈਂਕ charge ਬਾਰੇ ਦੱਸ ਸਕਦੀ ਹਾਂ। ਤੁਸੀਂ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?"),
     "ta": dict(
         months="ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்", day="{m} {d}", and_=" மற்றும் ", more="மேலும் {n}",
@@ -104,7 +104,7 @@ PHRASES = {
         fees="வங்கி மொத்தம் {total} கட்டணம் எடுத்தது: {items}.", no_fees="வங்கி எந்தக் கட்டணமும் எடுக்கவில்லை.", fee="{day} அன்று {kind} {amount}",
         kinds=("autopay தோல்விக்கு", "குறைந்த balance-க்கு", "debit card-க்கு", "SMS alerts-க்கு", "வேறு கட்டணம்"),
         owed="{paid} அன்று {amount} எடுக்கப்பட்டு, {back} அன்று திரும்ப வந்தது, அதாவது {days} நாட்களுக்குப் பிறகு. RBI வங்கிக்கு {limit} நாட்கள் தருகிறது. அந்த payment தோல்வியடைந்திருந்தால், வங்கி உங்களுக்கு {owed} தர வேண்டியிருக்கலாம்.",
-        no_owed="தாமதமாகத் திரும்ப வந்த தோல்வியடைந்த payment எதுவும் இல்லை.",
+        no_owed="5 நாட்களுக்கு மேல் தாமதமாகத் திரும்ப வந்த தோல்வியடைந்த payment எதுவும் கிடைக்கவில்லை. வங்கிகள் இதைப் பல விதமாக எழுதுவதால், ஏதாவது விடுபட்டிருக்கலாம்.",
         other="உங்கள் subscription, விலை உயர்வு, நிறுத்தப்பட்ட subscription மற்றும் வங்கிக் கட்டணம் பற்றி என்னால் சொல்ல முடியும். எதைத் தெரிந்துகொள்ள விரும்புகிறீர்கள்?"),
     "te": dict(
         months="జనవరి ఫిబ్రవరి మార్చి ఏప్రిల్ మే జూన్ జూలై ఆగస్టు సెప్టెంబర్ అక్టోబర్ నవంబర్ డిసెంబర్", day="{m} {d}", and_=" మరియు ", more="మరో {n}",
@@ -113,7 +113,7 @@ PHRASES = {
         gone="{name} చివరిసారి {day} న డబ్బు తీసుకుంది, కాబట్టి అది ఆగిపోయినట్లు ఉంది.", no_gone="ఏ subscription ఆగిపోలేదు.",
         fees="బ్యాంకు మొత్తం {total} charge తీసుకుంది: {items}.", no_fees="బ్యాంకు ఎలాంటి charge తీసుకోలేదు.", fee="{day} న {kind} {amount}",
         kinds=("autopay విఫలమైనందుకు", "తక్కువ balance కు", "debit card కు", "SMS alerts కు", "ఇతర charge"),
-        owed="{paid} న {amount} కట్ అయ్యాయి, {back} న తిరిగి వచ్చాయి, అంటే {days} రోజుల తర్వాత. RBI బ్యాంకుకు {limit} రోజులు ఇస్తుంది. ఆ payment విఫలమైతే, బ్యాంకు మీకు {owed} ఇవ్వాల్సి ఉండవచ్చు.",
-        no_owed="ఆలస్యంగా తిరిగి వచ్చిన విఫలమైన payment ఏదీ లేదు.",
+        owed="{paid} న {amount} కట్ అయ్యాయి, {back} న తిరిగి వచ్చాయి, అంటే {days} రోజుల తర్వాత. RBI బ్యాంకుకు {limit} రోజులు ఇస్తుంది. ఆ payment విఫలమై ఉంటే, బ్యాంకు మీకు {owed} ఇవ్వాల్సి ఉండవచ్చు.",
+        no_owed="5 రోజుల కంటే ఆలస్యంగా తిరిగి వచ్చిన విఫలమైన payment ఏదీ కనిపించలేదు. బ్యాంకులు దీన్ని రకరకాలుగా రాస్తాయి, కాబట్టి ఒకటి తప్పిపోయి ఉండవచ్చు.",
         other="మీ subscription, పెరిగిన ధర, ఆగిపోయిన subscription మరియు బ్యాంకు charge గురించి నేను చెప్పగలను. మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?"),
 }

@@ -174,3 +174,11 @@ def test_charges_in_the_style_of_big_banks_are_named():
     rows = json.loads((Path(__file__).parents[1] / "data" / "bank_style" / "locked.json").read_text(encoding="utf-8"))["transactions"]
     said = answer("charges", rows)
     assert "₹531 for a failed autopay" in said and "₹17.70 for SMS alerts" in said and "₹41.30 for another charge" in said
+
+
+def test_a_loan_or_an_investment_is_not_a_subscription_and_a_school_fee_is_not_a_bank_charge():
+    monthly = lambda text: [{"date": f"2026-{m:02}-05", "description": text, "debit": 1500.0, "credit": 0.0, "balance": 0.0} for m in (9, 10, 11)]
+    for text in ("ACH D-BAJAJ FINANCE LTD-123456", "ACH D-ZERODHA BROKING-123456", "ACH D-LIC OF INDIA-123456", "ACH D-NPS TRUST-123456", "NACH/HDB FINANCIAL SERVICES/1"):
+        assert money.find_subscriptions(monthly(text)) == []
+    assert len(money.find_subscriptions(monthly("ACH D-STREAMKARO MEDIA-123456"))) == 1
+    assert money.find_fees(monthly("BIL/ONL/000123/ST MARYS SCHOOL FEES")) == [] and len(money.find_fees(monthly("SMS CHARGES"))) == 3

@@ -17,10 +17,10 @@ OVERDUE = 35  # days since the last payment before a subscription counts as stop
 
 # How banks write a payment that the company takes by itself. SI is a standing instruction on a card.
 AUTOMATIC = re.compile(r"AUTOPAY|MANDATE|^(ACH|ACHDR|NACH|ECS|SI|CARD)\b", re.I)
-# Also automatic, but saving or borrowing. Mutual fund payments go through a clearing corporation.
-NOT_SUBSCRIPTIONS = re.compile(r"\b(RENT|SALARY|SIP|MUTUAL FUND|MF|CLEARING CORP\w*|EMI|LOAN)\b", re.I)
+# Also automatic, but saving, borrowing or insurance. Stopping one of those can cost a lot, so they never get a cancel button. Mutual fund payments go through a clearing corporation.
+NOT_SUBSCRIPTIONS = re.compile(r"\b(RENT|SALARY|SIP|MUTUAL FUND|MF|CLEARING CORP\w*|EMI|LOANS?|FINANCE|FINANCIAL|FINSERV|HOUSING|CREDIT CARD|BROKING|SECURITIES|BSE|NSE|NPS|APY|RD|CHITS?|CRED|LIC|INSURANCE|ASSURANCE|PREMIUM RECEIPT)\b", re.I)
 CHARGE = re.compile(r"\b(CHR?GE?S?|CHARGES?|FEES?|PENALTY|MARKUP|AMC)\b", re.I)
-PAID_TO_SOMEONE = re.compile(r"^(UPI|CARD|POS|NEFT|IMPS|RTGS|SI|ACH D(?!EBIT)|ACHDR|NACH/|BBPS|EMI)", re.I)
+PAID_TO_SOMEONE = re.compile(r"^(UPI|CARD|POS|NEFT|IMPS|RTGS|SI|ACH D(?!EBIT)|ACHDR|NACH/|BBPS|EMI|BIL/|IB BILLPAY|INB|INF/|MMT|CHQ PAID)|\b(SCHOOL|TUITION|COLLEGE|UNIVERSITY|EXAM|HOSTEL|DOCTOR|CLINIC)\b", re.I)
 
 # Words some banks put before the payment method: TO TRANSFER-UPI/DR/..., DEBIT-ACHDr ..., ME DC SI ...
 BEFORE = re.compile(r"^(TO TRANSFER|BY TRANSFER|DEBIT|ME DC)[\s-]+(?=UPI|ACH|NACH|SI\b|DEBIT CARD)", re.I)

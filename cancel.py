@@ -31,6 +31,9 @@ Rules:
 - Reply with the message only."""
 
 
+GENDERED = re.compile(r"[ाी] हूँ|ूँग[ाी]|(?:कर|इच्छि|माग|शक|कळव)(?:तो|ते)(?=[\s.,]|$)|[ਾੀ] ਹਾਂ|ਾਂਗ[ਾੀ]|(?:તો|તી|્યો|હી) છું|હું [^.]*(?:તો|તી) (?:હતો|હતી|નથી)")  # verbs that say whether the writer is a man or a woman
+
+
 def usable(text: str, language: str, gaps: tuple = GAPS) -> bool:
     without_gaps = text
     for gap in gaps:
@@ -38,7 +41,7 @@ def usable(text: str, language: str, gaps: tuple = GAPS) -> bool:
     letters = [c for c in without_gaps if c.isalpha()]
     native = sum(bool(re.match(f"[{SCRIPTS[language]}]", c)) for c in letters) if language != "en" else len(letters)
     return (all(gap in text for gap in gaps) and not re.search(r"[{}\[\]\d@]", without_gaps)
-            and not re.search("चाहत[ाी]|करत[ाी] ह", text)  # Hindi that says whether the writer is a man or a woman
+            and not re.search("चाहत[ाी]|करत[ाी] ह", text) and not GENDERED.search(text)
             and 60 <= len(text) <= 2500 and text.rstrip("\"'”’*) ")[-1:] in ".!?।"  # a reply that ran out of room stops in the middle of a sentence
              and native >= 0.5 * max(1, len(letters)))
 

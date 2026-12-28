@@ -219,3 +219,21 @@ def test_a_link_to_the_sample_opens_at_the_top(site):
 def test_every_headline_has_a_question_and_a_line_that_can_turn(site):
     heads = [w["hero"] for w in site.get("/words.json").json().values()]
     assert len(heads) == 9 and all(len(h.split("? ")) == 2 for h in heads)
+
+
+def test_no_is_remembered_and_only_the_confirmed_payment_is_spoken(site, monkeypatch):
+    rows = json.loads((web.HERE / "data" / "owed_practice" / "statement_01.json").read_text(encoding="utf-8"))["transactions"]
+    monkeypatch.setattr(web, "read_statement", lambda path, c: {"transactions": rows})
+    monkeypatch.setattr(web, "choose_topic", lambda q, c, language: ("owed", 0.95))
+    row = web.find_late_returns(rows)[0]["row"]
+    ask = lambda **d: site.post("/api/ask", data={"statement": "o01", "question": "What does my bank owe me?", **d}).json()
+    assert "₹1,300" in ask()["answer"] and "₹1,300" in ask(row=row)["answer"]
+    said = ask(said_no=str(row))
+    assert "₹" not in said["answer"] and "₹" not in said["english"]
+
+
+def test_every_language_tells_people_what_to_do_next(site):
+    more = site.get("/words.json").json()
+    for w in more.values():
+        assert all(x in w["after"] for x in ("cms.rbi.org.in", "14448", "30", "4")) and w["nocash"] != w["gotcash"] and "{no}" in w["askpay"] and len(w["head"]) == 3
+    assert "Id=13807" in site.get("/").text and "11693" not in site.get("/").text

@@ -158,7 +158,7 @@ def statement(number: str):
 
 
 @app.post("/api/ask")
-def ask(statement: str = Form(), language: str = Form("en"), question: str = Form("", max_length=300), known: str = Form(""), audio: UploadFile | None = File(None)):
+def ask(statement: str = Form(), language: str = Form("en"), question: str = Form("", max_length=300), known: str = Form(""), row: int | None = Form(None), said_no: str = Form("", max_length=200), audio: UploadFile | None = File(None)):
     if language not in PHRASES:
         raise HTTPException(422, "That language isn't available.")
     if not question.strip() and audio is None:
@@ -168,6 +168,7 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
     recording = audio.file.read(MAX_AUDIO + 1) if audio else b""
     if len(recording) > MAX_AUDIO:
         raise HTTPException(413, "That recording is too long. Keep it under 30 seconds.")
+    declined = {int(n) for n in said_no.split(",") if n.strip().isdigit()}  # payments the person said did not fail
     allow_question()
     rows = rows_of(statement)
     try:
@@ -189,7 +190,7 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
                     log.exception("asking Dictate")
             if sure < SURE_ENOUGH:
                 topic = "other"
-            text = answer(topic, rows, language)
+            text = answer(topic, rows, language, row, declined)
             sound, times, clip_id = None, [], None
             try:
                 wav = speak(text, Path(folder) / "answer.wav", client(), language).read_bytes()
@@ -205,7 +206,7 @@ def ask(statement: str = Form(), language: str = Form("en"), question: str = For
         log.exception("answering")
         raise HTTPException(502, "Sarvam didn't answer just now. Please try again.") from None
     return {"question": question, "topic": topic, "sure": round(sure, 2), "answer": text, "audio": sound, "times": times, "clip": clip_id,
-            "english": answer(topic, rows, "en")}  # from the same numbers, not a translation
+            "english": answer(topic, rows, "en", row, declined)}  # from the same numbers, not a translation
 
 
 @app.get("/api/times/{clip_id}")

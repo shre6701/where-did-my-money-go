@@ -4,22 +4,22 @@
 
 # Bakaya
 
-**What your bank owes you.**
+**What your bank may owe you.**
 
 [![Try it live](https://img.shields.io/badge/Try_it_live-Bakaya-ffb938?style=for-the-badge&labelColor=123029)](https://where-did-my-money-go-lv99.onrender.com)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![11 languages](https://img.shields.io/badge/languages-11-ffb938?labelColor=123029)
-![270 tests passing](https://img.shields.io/badge/tests-270_passing-1f883d?logo=pytest&logoColor=white)
+![263 tests passing](https://img.shields.io/badge/tests-263_passing-1f883d?logo=pytest&logoColor=white)
 
 [**Try it live**](https://where-did-my-money-go-lv99.onrender.com) · [Watch it (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ) · [How it works](#how-it-works) · [Run it](#run-it) · [Limits](#limits)
 
-![Bakaya showing that ₹2,000 came back 18 days late and the bank may owe ₹1,300, then saying it in Gujarati with each word lighting up as it is spoken](docs/demo.gif)
+![Bakaya showing that ₹2,000 came back 18 days later and the bank may owe ₹1,300, then saying it in Gujarati with each word lighting up as it is spoken](docs/demo.gif)
 
 </div>
 
-In India, when a cash machine takes your money but gives no cash, the bank has 5 days to return it. After that it must pay you ₹100 for every day of delay, [without being asked](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0). The same goes for a failed UPI or card payment to a shop.
+In India, when a cash machine takes your money but gives no cash, the bank has 5 days to return it. After that it must pay you ₹100 for every day of delay, [without being asked](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807). The same limit and amount apply to a failed UPI or card payment to a shop. RBI set this in 2019 and issued it again on 24 December 2026, in its Digital Payments – Customer Protection Directions.
 
 Bakaya reads a bank statement, even from a phone photo. It finds failed payments that came back late, counts the days, tells you out loud in 11 languages what you may be owed, and writes the letter to your bank. It also finds your subscriptions, the ones that got more expensive, and the bank's charges.
 
@@ -36,20 +36,21 @@ Bakaya reads a bank statement, even from a phone photo. It finds failed payments
 
 1. Open [the live page](https://where-did-my-money-go-lv99.onrender.com). The first visit can take a minute, because the free server sleeps.
 2. Tap a language to hear the example in it, then press **Try a sample statement**. The statement is invented.
-3. Follow the gold ring: **Yes**, then **Play answer**, then **Write my claim**.
+3. Choose **No cash came out**, then follow the gold ring: **Play answer**, then **Write my claim**.
 
-**Why it matters.** RBI's ombudsman offices received 3,67,855 complaints in 2025-26, up 24% in a year ([Moneylife](https://www.moneylife.in/article/digital-payment-failures-and-loan-closure-woes-drive-rbi-ombudsman-complaints-to-368-lakh/82351.html)). Payments were the largest group in RBI's study of the complaints. Of those, about 23% were payments that failed after the money had left the account, and 16% were disputes over cash withdrawals. The rule exists, but you have to know about it, spot two lines weeks apart, count the days and write to the bank. This app does those four things.
+**Why it matters.** RBI's ombudsman offices received 3,67,855 complaints in 2025-26, up 24% in a year ([Moneylife](https://www.moneylife.in/article/digital-payment-failures-and-loan-closure-woes-drive-rbi-ombudsman-complaints-to-368-lakh/82351.html)). Payments were the largest group in RBI's study of the complaints. Within that group (21.6% of the sample), about 23% were payments that failed after the money had left the account, and 16% were disputes over cash withdrawals. The biggest part, 40.5%, was refunds and chargebacks from shops, which Bakaya doesn't cover. The rule exists, but you have to know about it, spot two lines weeks apart, count the days and write to the bank. This app does those four things.
 
 ## What the bank may owe you
 
 `owed.py` looks for a payment and its return: the same amount, with the same reference number or the same text, and a word such as REVERSAL. It counts the days, takes off the 5 that RBI allows, and multiplies the rest by ₹100. If the bank already paid compensation, that is taken off too.
 
-A statement shows that money came back, not why. So the page asks first: "Did the cash never come out?" Only a yes shows an amount, and the wording stays "may owe you". A shop's refund, a cancelled order and a return on the fifth day are not counted, and there are tests for each.
+A statement shows that money came back, not why. So the page asks first: "Did the cash come out?" The two buttons look the same, so it doesn't push either answer, and you can change yours. If you say the payment didn't fail, no later answer gives an amount for it. If you type "What does my bank owe me?" before answering, the reply starts from "If that payment failed". The wording stays "may owe you". A shop's refund, a cancelled order and a return on the fifth day are not counted, and there are tests for each.
 
 What it leaves out, on purpose:
 
-- **UPI payments to a person** have a shorter limit, 1 day. A statement doesn't say which kind a payment was, so all UPI payments get 5 days. The amount can be too low because of this.
-- **Working days.** The rule says 5 days, but not whether they are calendar days or working days. This counts calendar days. A bank that counts working days would come to a smaller amount.
+- **UPI payments to a person** have a shorter limit, 1 day. A statement doesn't say which kind a payment was, so UPI payments get 5 days. The amount can be too low because of this, and one that came back after 2 to 5 days is missed.
+- **Which days count.** For cash machines, [RBI's own questions and answers](https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=75) say calendar days. We found no such line for UPI and cards. This counts calendar days for all of them, and the page says your bank may count differently.
+- **Which bank pays** for a UPI or card payment. The rule doesn't name it. Your own bank is the place to ask.
 - **IMPS, NACH and wallets**, which have their own rules, and money that never came back.
 - **Whether the bank has another reason.** The dates on a statement can differ from the real ones. The letter asks the bank to check. It doesn't accuse anyone. This is not legal advice.
 
@@ -161,7 +162,7 @@ Document AI read all 474 rows of the practice set correctly, including the scans
 | Listed as a subscription by mistake | 10 | 0 |
 | Bank charges found | 7 of 18 | 18 of 18 |
 
-The fix was made with these 9 statements, so a perfect score on them proves little. Only the 9 messy statements kept back can show whether it really works. They have not been used yet.
+The fix was made with these 9 statements, so a perfect score on them proves little. The 9 messy statements kept back are a fairer test, but the same scripts made them, so they can't show how it does on a real bank's wording. They have not been scored yet.
 
 What changed:
 
@@ -273,9 +274,14 @@ A second run gave the same four $ signs, now caught, so 86 of 90 passed. The rew
 
 ## Limits
 
+- **Finding late money has no score.** It was checked on three statements and with small tests, all written by the same person who wrote the rules. Banks write a returned payment in many ways, and some will be missed. When nothing is found, the app says that it can miss one.
+- If the same machine was used twice, or a fee is inside the amount, a late return can be missed.
+- Charges can be incomplete: GST on a separate line is not added, and a charge that was given back still counts.
+- Two price rises in one subscription, or three plans from one company, are missed.
+- The sample people are a narrow group: mostly salaried, with subscriptions, and the late-payment samples all pay the same devotional TV channel. There is no sample with a very low balance, daily wages or benefits.
 - The rules in `money.py` find payments about a month apart. Yearly and weekly subscriptions are missed, and so is one that changed price after a single payment.
 - A subscription you pay by hand each month, or by an ordinary card payment the bank doesn't mark as automatic, is missed.
-- An automatic payment that isn't a subscription, such as an insurance premium, would be listed as one.
+- Loans, investments and insurance are left out when the text says so. One with an unusual name could still be listed as a subscription. Check before you cancel anything.
 - All the statements were made by scripts, and the scans and photos are imitations. A good score here does not prove that it works on a real bank's statement.
 - The answers and page text in Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu were written by AI. Nobody who speaks those languages has checked them yet. The wording is in `phrases.py` and `web/words.json`.
 - A few labels on the page stay in English in those nine languages.

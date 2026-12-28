@@ -1,43 +1,44 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="88" alt="Bakaya logo">
+
 # Bakaya
 
 **What your bank owes you.**
 
+[![Try it live](https://img.shields.io/badge/Try_it_live-Bakaya-ffb938?style=for-the-badge&labelColor=123029)](https://where-did-my-money-go-lv99.onrender.com)
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![11 languages](https://img.shields.io/badge/languages-11-ffb938?labelColor=123029)
+![268 tests passing](https://img.shields.io/badge/tests-268_passing-1f883d?logo=pytest&logoColor=white)
+
+[**Try it live**](https://where-did-my-money-go-lv99.onrender.com) · [Watch it (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ) · [How it works](#how-it-works) · [Run it](#run-it) · [Limits](#limits)
+
 ![Bakaya showing that ₹2,000 came back 18 days late and the bank may owe ₹1,300, then saying it in Gujarati with each word lighting up as it is spoken](docs/demo.gif)
 
-*Bakaya* means money that is still owed. Usually it's you who owes it. Sometimes it's your bank, and your statement can show it.
+</div>
 
 In India, when a cash machine takes your money but gives no cash, the bank has 5 days to return it. After that it must pay you ₹100 for every day of delay, [without being asked](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0). The same goes for a failed UPI or card payment to a shop.
 
-**Why it matters.** RBI's ombudsman offices received 3,67,855 complaints in 2025-26, up 24% in a year ([Moneylife](https://www.moneylife.in/article/digital-payment-failures-and-loan-closure-woes-drive-rbi-ombudsman-complaints-to-368-lakh/82351.html)). Payments were the largest group in RBI's study of the complaints. Of those, about 23% were payments that failed after the money had left the account, and 16% were disputes over cash withdrawals. The rule exists, but you have to know about it, spot two lines weeks apart, count the days and write to the bank. This app does those four things.
-
 Bakaya reads a bank statement, even from a phone photo. It finds failed payments that came back late, counts the days, tells you out loud in 11 languages what you may be owed, and writes the letter to your bank. It also finds your subscriptions, the ones that got more expensive, and the bank's charges.
 
-Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026. Track: Save More Money. It started as "Where did my money go?", a subscription finder, which is why the repo and the link have that name.
+| | |
+|---|---|
+| **Hackathon** | Sarvam Year-End Hackathon, 25 to 30 December 2026 |
+| **Track** | Save More Money |
+| **State** | Live, and the main feature works. The final score on the 20 test statements has not been run yet |
+| **Sarvam products** | Document AI, Sarvam 105B, Bulbul, Saaras, Prism, Dictate, Sarvam Translate and Token Factory. [What each one does, and how far it was tested](#what-works-today) |
+| **Who does the adding up** | Plain Python, never the AI |
+| **The name** | *Bakaya* means money that is still owed. Usually it's you who owes it. Sometimes it's your bank. The project started as "Where did my money go?", so the repo and the link have that name |
 
-**Try it: https://where-did-my-money-go-lv99.onrender.com**
+## Try it in 30 seconds
 
-**[Watch it with sound (24 seconds, in Hindi)](https://youtu.be/RpOYmlIQ_cQ)**. The voice says: ₹2,000 left the account on 3 November and came back on 21 November, 18 days later. RBI gives the bank 5 days. If that payment failed, the bank may have to pay you ₹1,300. The statement is invented.
+1. Open [the live page](https://where-did-my-money-go-lv99.onrender.com). The first visit can take a minute, because the free server sleeps.
+2. Tap a language to hear the example in it, then press **Try a sample statement**. The statement is invented.
+3. Follow the gold ring: **Yes**, then **Play answer**, then **Write my claim**.
 
-**Status: the main feature works. The final score on the 20 test statements has not been run yet.**
-
-| Part | Sarvam product | State |
-|---|---|---|
-| Fake statements with an answer key | - | Done: 30 easy and 18 messy statements |
-| Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
-| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
-| Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements that Sarvam read, one of them a phone photo. Not tried on a real person's statement |
-| Writing the letter to the bank | Sarvam 105B | Works on the live site. Python writes the sentences with the dates and amounts, and 105B writes the request. See "The letter" |
-| Checking the letter before you see it | Token Factory (Gemma 4) | A second model reads each letter to the bank and can ask for a new one. Tested with stand-ins |
-| Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
-| Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
-| Tapping a language on the first page to hear the example in it | Bulbul | Each clip is made once and kept until the server restarts |
-| Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
-| Trying again when a recorded question is unclear | Dictate | Dictate works in the comparison below. This step on the web page has only been tested with stand-ins |
-| Turning questions into English before matching them | Sarvam Translate | Works on the live site. See "Why questions are translated first" |
-| Writing a message to cancel a subscription | Sarvam 105B | Works on the live site. Tried in 8 languages on 25 December, each with the right company, amount and date. Speakers of the languages have not checked the wording |
-| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | Done. See "Saaras or Dictate?" |
-| Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
-| Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
+**Why it matters.** RBI's ombudsman offices received 3,67,855 complaints in 2025-26, up 24% in a year ([Moneylife](https://www.moneylife.in/article/digital-payment-failures-and-loan-closure-woes-drive-rbi-ombudsman-complaints-to-368-lakh/82351.html)). Payments were the largest group in RBI's study of the complaints. Of those, about 23% were payments that failed after the money had left the account, and 16% were disputes over cash withdrawals. The rule exists, but you have to know about it, spot two lines weeks apart, count the days and write to the bank. This app does those four things.
 
 ## What the bank may owe you
 
@@ -63,6 +64,16 @@ So the facts no longer depend on an AI. Python writes the first two sentences: w
 You still have to read the letter before you send it. Speakers of the languages have not checked the wording.
 
 ## How it works
+
+```mermaid
+flowchart LR
+    A["Statement<br/>PDF, scan or photo"] --> B["Document AI<br/>reads the rows"]
+    B --> C["Python<br/>checks every balance, counts the days,<br/>works out the amounts"]
+    Q["Your question<br/>typed or spoken"] --> S["Saaras<br/>if spoken"] --> P["Prism<br/>picks the topic"]
+    P --> C
+    C --> V["Bulbul<br/>speaks the answer"]
+    C --> L["Sarvam 105B<br/>writes the request<br/>in the letter"]
+```
 
 1. Document AI reads the rows of the statement.
 2. Python checks that every balance follows from the row before. If one doesn't, something was misread.
@@ -102,6 +113,27 @@ Run on 25 December 2026 in English, Hindi and Tamil. "Dictate, told" is Dictate 
 - **So the app uses both.** Saaras listens first because it is faster and did better in noise than Dictate with the instruction. If Prism is less than 60% sure of the topic, Dictate listens again with the instruction. Going by the log, this would get 15 of the 16 changed questions right. The last one is still wrong, because Prism was 79% sure of the wrong topic.
 
 These are small numbers, and the voice is a computer's. An easier version of the test, run earlier the same day, was a draw at 31 of 32 each. The combined setup has not been tried with a real person's voice yet.
+
+## What works today
+
+| Part | Sarvam product | State |
+|---|---|---|
+| Fake statements with an answer key | - | Done: 30 easy and 18 messy statements |
+| Reading the PDF | Document AI | Works. All 404 rows of the 10 practice statements were read correctly |
+| Finding subscriptions and charges (`money.py`) | none, plain Python | Works on the practice statements. See the scores below |
+| Finding failed payments that came back late (`owed.py`) | none, plain Python | Works on three practice statements that Sarvam read, one of them a phone photo. Not tried on a real person's statement |
+| Writing the letter to the bank | Sarvam 105B | Works on the live site. Python writes the sentences with the dates and amounts, and 105B writes the request. See "The letter" |
+| Checking the letter before you see it | Token Factory (Gemma 4) | A second model reads each letter to the bank and can ask for a new one. Tested with stand-ins |
+| Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
+| Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
+| Tapping a language on the first page to hear the example in it | Bulbul | Each clip is made once and kept until the server restarts |
+| Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
+| Trying again when a recorded question is unclear | Dictate | Dictate works in the comparison below. This step on the web page has only been tested with stand-ins |
+| Turning questions into English before matching them | Sarvam Translate | Works on the live site. See "Why questions are translated first" |
+| Writing a message to cancel a subscription | Sarvam 105B | Works on the live site. Tried in 8 languages on 25 December, each with the right company, amount and date. Speakers of the languages have not checked the wording |
+| Comparing Saaras and Dictate on the same clips | Saaras, Dictate, Bulbul, Prism | Done. See "Saaras or Dictate?" |
+| Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
+| Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
 ## Practice score
 

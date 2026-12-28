@@ -27,7 +27,8 @@ Bakaya reads a bank statement, even from a phone photo. It finds failed payments
 |---|---|
 | **Hackathon** | Sarvam Year-End Hackathon, 25 to 30 December 2026 |
 | **Track** | Save More Money |
-| **State** | Live, and the main feature works. The final score on the 20 test statements has not been run yet |
+| **State** | Live, and the main feature works |
+| **Final score** | On 29 made-up statements kept back until the end: all 1,331 rows read, all 103 subscriptions and all 36 bank charges found, nothing added by mistake. [What that does and doesn't show](#final-score). Finding late money has no score yet |
 | **Sarvam products** | Document AI, Sarvam 105B, Bulbul, Saaras, Prism, Dictate, Sarvam Translate and Token Factory. [What each one does, and how far it was tested](#what-works-today) |
 | **Who does the adding up** | Plain Python, never the AI |
 | **The name** | *Bakaya* means money that is still owed. Usually it's you who owes it. Sometimes it's your bank. The project started as "Where did my money go?", so the repo and the link have that name |
@@ -136,9 +137,26 @@ These are small numbers, and the voice is a computer's. An easier version of the
 | Dubbing the demo video | Dubbing (Content Studio) | Script ready, not run yet |
 | Web page | - | Online: https://where-did-my-money-go-lv99.onrender.com. The first visit can take a minute, because the free server sleeps |
 
+## Final score
+
+29 statements were kept back while the code was written. Each set was scored once, on 28 December 2026, with Document AI reading the files.
+
+| What | 20 easy | 9 messy | Missed | Wrongly added |
+|---|---|---|---|---|
+| Rows read | 823 of 823 | 508 of 508 | 0 | 0 |
+| Subscriptions | 71 of 71 | 32 of 32 | 0 | 0 |
+| Bank charges | 22 of 22 | 14 of 14 | 0 | 0 |
+| Price rise and cancelled flags | 71 of 71 | 32 of 32 | 0 | - |
+
+The messy ones are three clean PDFs, three scans and three phone photos, in three layouts.
+
+**What it shows:** Document AI read every row, even in the scans and photos, and the rules work on statements they were not adjusted to.
+
+**What it doesn't show:** how the app does on a real bank's statement. The same scripts made these and the practice ones, so the wording is familiar. The scans and photos are imitations. **Finding money that came back late is not part of this score.** That was only checked on three statements and small tests. The project's own tests had also opened these 29 files before, to check that no late payment was reported by mistake and that the balances add up, but no rule was changed because of them.
+
 ## Practice score
 
-Run on 24 December 2026, with Document AI reading the PDFs. These are the statements the code was built on, so expect the final score on the other 20 to be lower.
+Run on 24 December 2026, with Document AI reading the PDFs. These are the statements the code was built on.
 
 | What | Correct | Missed | Wrongly added |
 |---|---|---|---|
@@ -162,7 +180,7 @@ Document AI read all 474 rows of the practice set correctly, including the scans
 | Listed as a subscription by mistake | 10 | 0 |
 | Bank charges found | 7 of 18 | 18 of 18 |
 
-The fix was made with these 9 statements, so a perfect score on them proves little. The 9 messy statements kept back are a fairer test, but the same scripts made them, so they can't show how it does on a real bank's wording. They have not been scored yet.
+The fix was made with these 9 statements, so a perfect score on them proves little. The 9 messy statements kept back are a fairer test. They are in the [final score](#final-score).
 
 What changed:
 

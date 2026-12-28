@@ -43,6 +43,8 @@ reading, counting, asked = threading.Lock(), threading.Lock(), deque()
 clips = OrderedDict()  # answers waiting for their word times: id -> (wav, text, language)
 OWN, OWN_ALLOWED = {}, False  # only mine.py changes these
 messages = {}  # letters already written: (statement, company or row, language) -> text
+HELLO = {"en": "Your bank may owe you {m}.", "hi": "बैंक को आपको {m} देने पड़ सकते हैं।"}  # the other nine are in web/words.json
+hellos, greeting = tempfile.TemporaryDirectory(), threading.Lock()
 
 
 def allow_question():
@@ -104,6 +106,24 @@ def page_words():
     """The page's text in nine more languages, with the same month names the voice uses."""
     words = json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8"))
     return {code: {**w, "months": PHRASES[code]["months"].split()} for code, w in words.items()}
+
+
+@app.get("/hello/{language}.wav")
+def hello(language: str):
+    """The first page's example, spoken. The words are fixed and each language is made once, so tapping can't spend credits."""
+    if language not in PHRASES:
+        raise HTTPException(404, "That language isn't available.")
+    clip = Path(hellos.name) / f"{language}.wav"
+    with greeting:
+        if not clip.exists():
+            allow_question()
+            text = HELLO.get(language) or json.loads((HERE / "web" / "words.json").read_text(encoding="utf-8"))[language]["mayowe"]
+            try:
+                speak(text.replace("{m}", "₹1,300"), clip.with_suffix(".part"), client(), language).rename(clip)
+            except (Exception, SystemExit):
+                log.exception("saying hello in %s", language)
+                raise HTTPException(502, "The voice isn't available right now.") from None
+    return FileResponse(clip, media_type="audio/wav", headers={"Cache-Control": "max-age=3600"})  # a file, because iPhones ask for part of a clip first
 
 
 @app.get("/health")

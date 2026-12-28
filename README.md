@@ -30,6 +30,7 @@ Built for the Sarvam Year-End Hackathon, 25 to 30 December 2026. Track: Save Mor
 | Checking the letter before you see it | Token Factory (Gemma 4) | A second model reads each letter to the bank and can ask for a new one. Tested with stand-ins |
 | Speaking the answer in 11 languages | Bulbul | Works in all 11. The check that amounts are spoken correctly has only been run in English and Hindi |
 | Checking that the voice says amounts correctly | Saaras | Works. The first 4 clips, 2 English and 2 Hindi, were all correct |
+| Tapping a language on the first page to hear the example in it | Bulbul | Each clip is made once and kept until the server restarts |
 | Asking a question, typed or recorded, and hearing the answer in 11 languages | Prism, Saaras, Bulbul | One typed question was asked in each language on the live site on 25 December: all 11 were matched to the right topic and answered with the right amount. Recorded questions have not been run on the real service yet |
 | Trying again when a recorded question is unclear | Dictate | Dictate works in the comparison below. This step on the web page has only been tested with stand-ins |
 | Turning questions into English before matching them | Sarvam Translate | Works on the live site. See "Why questions are translated first" |

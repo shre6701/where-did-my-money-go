@@ -176,3 +176,30 @@ def test_a_new_visitor_sees_what_it_is_first(site):
     assert page.index('id="home"') < page.index('id="stage"') and 'href="#try"' in page
     for w in site.get("/words.json").json().values():
         assert all(w[k] for k in ("hero", "why", "start", "s1", "s2", "s3", "sample", "proof")) and "{n}" in w["all"] and "{n}" in w["fee"] and "{p}" in w["sure"] and "₹100" in w["why"] and "5" in w["why"]
+
+
+def test_the_first_page_can_be_heard_in_every_language(site, monkeypatch, tmp_path):
+    said = []
+
+    def speak(text, path, c, language):
+        said.append(text)
+        path.write_bytes(b"clip")
+        return path
+    monkeypatch.setattr(web, "speak", speak)
+    monkeypatch.setattr(web, "hellos", type("Folder", (), {"name": str(tmp_path)}))
+    monkeypatch.setattr(web, "PER_MINUTE", 99)
+    for _ in range(2):
+        assert all(site.get(f"/hello/{code}.wav").content == b"clip" for code in web.PHRASES)
+    assert len(said) == 11 and all("₹1,300" in s and "{" not in s for s in said)  # made once each
+    assert all(s in site.get("/").text for s in web.HELLO.values())  # the page shows the same words
+    assert site.get("/hello/xx.wav").status_code == 404
+    assert site.get("/hello/en.wav", headers={"Range": "bytes=0-1"}).status_code == 206
+
+
+def test_a_failed_hello_is_not_kept(site, monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "hellos", type("Folder", (), {"name": str(tmp_path)}))
+    good = web.speak
+    monkeypatch.setattr(web, "speak", lambda *a: 1 / 0)
+    assert site.get("/hello/en.wav").status_code == 502
+    monkeypatch.setattr(web, "speak", good)
+    assert site.get("/hello/en.wav").content == b"clip"

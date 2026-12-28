@@ -150,9 +150,9 @@ These are small numbers, and the voice is a computer's. An easier version of the
 
 The messy ones are three clean PDFs, three scans and three phone photos, in three layouts.
 
-**What it shows:** Document AI read every row, even in the scans and photos, and the rules work on statements they were not adjusted to.
+**What it shows:** Document AI read every row, even in the scans and photos, and the subscription and charge rules work on statements they were not written for.
 
-**What it doesn't show:** how the app does on a real bank's statement. The same scripts made these and the practice ones, so the wording is familiar. The scans and photos are imitations. **Finding money that came back late is not part of this score.** That was only checked on three statements and small tests. The project's own tests had also opened these 29 files before, to check that no late payment was reported by mistake and that the balances add up, but no rule was changed because of them.
+**What it doesn't show:** how the app does on a real bank's statement. The same scripts made these and the practice ones, so the wording is familiar. The scans and photos are imitations. **Finding money that came back late is not part of this score.** That was only checked on three statements and small tests. The project's own tests had also opened these 29 files before, to check that no late payment was reported by mistake and that the balances add up. They were never scored for subscriptions or charges until this run.
 
 ## Practice score
 

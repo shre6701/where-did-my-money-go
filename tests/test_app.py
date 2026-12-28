@@ -203,3 +203,9 @@ def test_a_failed_hello_is_not_kept(site, monkeypatch, tmp_path):
     assert site.get("/hello/en.wav").status_code == 502
     monkeypatch.setattr(web, "speak", good)
     assert site.get("/hello/en.wav").content == b"clip"
+
+
+def test_the_payments_come_right_after_the_answer(site):
+    page = site.get("/").text
+    assert page.index('id="stage"') < page.index('id="proof"') < page.index('id="form"')
+    assert "#your-own-statement" in page and "\n## Your own statement\n" in (web.HERE / "README.md").read_text(encoding="utf-8")

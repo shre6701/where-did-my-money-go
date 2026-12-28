@@ -222,7 +222,7 @@ The free server forgets what it has read whenever it restarts, and Document AI n
 
 ## The web page
 
-It offers practice statements as phone photos, scans and clean PDFs. It has no upload, so nobody can send a real bank statement to a public demo. Questions are limited to 15 a minute and 200 a day to protect the credits. `render.yaml` holds the settings for hosting it on Render. The key is entered there, never in the code.
+It offers practice statements as phone photos, scans and clean PDFs. It has no upload, so nobody can send a real bank statement to a public demo, and it links to [how to use your own](#your-own-statement) instead. The payments behind an answer are shown right under it. Questions are limited to 15 a minute and 200 a day to protect the credits. `render.yaml` holds the settings for hosting it on Render. The key is entered there, never in the code.
 
 ## The statements are invented
 

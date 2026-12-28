@@ -209,3 +209,8 @@ def test_the_payments_come_right_after_the_answer(site):
     page = site.get("/").text
     assert page.index('id="stage"') < page.index('id="proof"') < page.index('id="form"')
     assert "#your-own-statement" in page and "\n## Your own statement\n" in (web.HERE / "README.md").read_text(encoding="utf-8")
+
+
+def test_a_link_to_the_sample_opens_at_the_top(site):
+    page = site.get("/").text
+    assert '"#try"' in page and 'id="try"' not in page  # an element with that id would make the browser jump past the answer
